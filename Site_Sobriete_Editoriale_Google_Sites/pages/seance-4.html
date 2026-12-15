@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 4 : Réutiliser et encadrer pédagogiquement des ressources ouvertes — Sobriété éditoriale et éco-conception e-learning</title>
+  <style>
+:root {
+  --bg-page: #fafcfb;
+  --bg-surface: #ffffff;
+  --bg-sage: #f1f6f4;
+  --bg-sage-strong: #e1ece8;
+  --bg-slate: #f4f7fa;
+  --bg-slate-strong: #e2e8f0;
+  --bg-amber: #fefce8;
+  --border-light: #cbd5e1;
+  --border-sage: #bfd3cb;
+  --primary: #1f4e43;
+  --primary-dark: #163830;
+  --secondary: #1e3a5f;
+  --accent-teal: #0f766e;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --radius: 6px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --max-width: 1020px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #f59e0b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-sage);
+  padding: 1rem 0 0.75rem 0;
+}
+
+.course-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.site-title {
+  margin: 0 0 0.35rem 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--secondary);
+  line-height: 1.25;
+}
+
+.site-subtitle {
+  margin: 0 0 0.85rem 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 76ch;
+}
+
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-nav a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 4px;
+  color: var(--text-main);
+  background-color: var(--bg-slate);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.course-nav a:hover {
+  background-color: var(--bg-sage);
+  border-color: var(--border-sage);
+}
+
+.course-nav a[aria-current="page"] {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.toc-bar {
+  background-color: var(--bg-sage);
+  border-bottom: 1px solid var(--border-sage);
+  padding: 0.6rem 0;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.toc-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.toc-list a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc-list a:hover {
+  color: var(--secondary);
+}
+
+/* Main Content & Typography */
+main {
+  padding: 1.75rem 0 3rem 0;
+}
+
+.prose {
+  max-width: 76ch;
+}
+
+section.step-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-sage);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.step-header h2 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--primary);
+}
+
+.duration-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary);
+  background-color: var(--bg-slate);
+  border: 1px solid var(--border-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+h3 {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  margin: 1.35rem 0 0.6rem 0;
+}
+
+h4 {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  margin: 1.1rem 0 0.45rem 0;
+}
+
+p {
+  margin: 0 0 0.95rem 0;
+}
+
+ul, ol {
+  margin: 0 0 1.1rem 0;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.42rem;
+}
+
+/* Callout Boxes */
+.callout {
+  border-left: 4px solid var(--primary);
+  background-color: var(--bg-sage);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin: 1.15rem 0;
+}
+
+.callout-slate {
+  border-left-color: var(--secondary);
+  background-color: var(--bg-slate);
+}
+
+.callout-amber {
+  border-left-color: #b45309;
+  background-color: var(--bg-amber);
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 0.45rem 0;
+  font-size: 1rem;
+}
+
+.callout-slate .callout-title {
+  color: var(--secondary);
+}
+
+.callout-amber .callout-title {
+  color: #92400e;
+}
+
+.action-banner {
+  background-color: var(--bg-sage-strong);
+  border: 1px solid var(--border-sage);
+  padding: 0.85rem 1.1rem;
+  border-radius: 4px;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.source-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-light);
+  padding-top: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.card h3, .card h4 {
+  margin-top: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background-color: var(--bg-surface);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--secondary);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-slate);
+  border-bottom: 1px solid var(--border-light);
+}
+
+th, td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Interactive Tabs */
+.tabs-container {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  margin: 1.15rem 0;
+  overflow: hidden;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--bg-slate-strong);
+  padding: 0.5rem 0.6rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: #ffffff;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: #ffffff;
+  color: var(--primary);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 0 #ffffff;
+}
+
+.tabpanel {
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.tab-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Interactive Accordions */
+.accordion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-group {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 0.85rem 0;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.accordion-trigger {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-slate);
+  border: 0;
+  padding: 0.85rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.accordion-trigger:hover {
+  background-color: var(--bg-sage);
+}
+
+.accordion-trigger[aria-expanded="true"] {
+  background-color: var(--bg-sage);
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border-sage);
+}
+
+.accordion-icon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.accordion-panel {
+  padding: 1rem 1.2rem;
+  background-color: #ffffff;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.52rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-slate);
+}
+
+.btn-sm {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Interactive Documentation Tool / Form Workspace */
+.doctool-box {
+  border: 2px solid var(--border-sage);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.doctool-step {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.doctool-step h4 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.field-group {
+  margin-bottom: 0.95rem;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+textarea.ws-input, input.ws-input, select.ws-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+textarea.ws-input:focus, input.ws-input:focus, select.ws-input:focus {
+  border-color: var(--primary);
+}
+
+.counter-bar {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.9rem 1rem;
+  border-radius: 5px;
+  margin-top: 1rem;
+}
+
+.status-msg {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: 0.5rem;
+}
+
+/* Responsive Video Wrapper */
+.video-frame {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-slate);
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+
+.video-ratio {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #0f172a;
+}
+
+.video-ratio iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hotspots Mockup (Séance 1) */
+.hotspot-stage {
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #e2e8f0;
+  margin: 1rem 0;
+}
+
+.hotspot-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #1f4e43;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspot-pin:hover, .hotspot-pin[aria-pressed="true"] {
+  background-color: #b91c1c;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.hotspot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.hotspot-detail {
+  border: 2px solid var(--primary);
+  background-color: var(--bg-sage);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.85rem 0 1.25rem 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--border-sage);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.page-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 640px) {
+  section.step-section {
+    padding: 1.1rem 1rem;
+  }
+  .hotspot-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .skip-link, .course-nav, .toc-bar, .export-toolbar, .accordion-controls, .tab-nav-footer, .page-pager {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  section.step-section {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .accordion-panel[hidden] {
+    display: block !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller directement au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="course-kicker">Séance 4 sur 5 • Durée : 2 heures (120 min)</span>
+      <h1 class="site-title">Séance 4 : Réutiliser et encadrer pédagogiquement des ressources ouvertes</h1>
+      <p class="site-subtitle">Éviter la surproduction grâce à l&#x27;audit juridique et à la scénarisation des REL (120 minutes • 5 étapes)</p>
+      <nav class="course-nav" aria-label="Navigation principale du parcours">
+        <a href="index.html" data-page-id="index" title="Présentation générale du parcours (10 h)">Accueil</a>
+        <a href="seance-1.html" data-page-id="seance-1" title="Diagnostiquer les surcharges (2 h)">Séance 1</a>
+        <a href="seance-2.html" data-page-id="seance-2" title="Sobriété éditoriale (2 h)">Séance 2</a>
+        <a href="seance-3.html" data-page-id="seance-3" title="Arbitrer les formats médias (2 h)">Séance 3</a>
+        <a href="seance-4.html" data-page-id="seance-4" aria-current="page" title="Réutiliser les REL (2 h)">Séance 4</a>
+        <a href="seance-5.html" data-page-id="seance-5" title="Atelier final de remédiation (2 h)">Séance 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Sommaire de la page">
+    <div class="container">
+      <ul class="toc-list">
+        <li class="toc-label">Accès rapide :</li>
+        <li><a href="#etape-4-1">4.1 Cadrage vidéo REL (10 min)</a></li><li><a href="#etape-4-2">4.2 Cas hématologie (25 min)</a></li><li><a href="#etape-4-3">4.3 Activité 4.1 : Audit 4 ressources (40 min)</a></li><li><a href="#etape-4-4">4.4 Activité 4.2 : Scénariser (35 min)</a></li><li><a href="#etape-4-5">4.5 Synthèse opérationnelle (10 min)</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main-content" class="container">
+    
+<section class="step-section" id="etape-4-1">
+  <div class="step-header">
+    <h2>Étape 4.1 — Cadrage vidéo : pourquoi réutiliser des ressources ouvertes ?</h2>
+    <span class="duration-badge">10 minutes</span>
+  </div>
+  <div class="prose">
+    <p>Avant de concevoir une vidéo, un schéma ou un support de cours, le premier réflexe d'éco-conception pédagogique consiste à vérifier si une ressource pertinente existe déjà. Dans un contexte où le temps enseignant et les budgets de production sont limités (Bates, 2022, ch. 11, sect. 11.4.2), réutiliser une ressource ouverte de qualité évite la duplication inutile de contenus numériques et libère du temps pour l'accompagnement des étudiants.</p>
+  </div>
+
+  <div class="video-frame">
+    <div class="video-ratio">
+      <iframe src="https://www.youtube-nocookie.com/embed/nohfJCCJ-BU" title="Ressources éducatives libres (REL) - fabriqueREL (Licence CC BY 4.0)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p style="margin:0.65rem 0 0 0;font-size:0.9rem;"><strong>Source :</strong> fabriqueREL (2021), <em>Ressources éducatives libres (REL)</em>, 3 min 35 s. Licence : <strong>CC BY 4.0</strong>. Lien direct : <a href="https://www.youtube.com/watch?v=nohfJCCJ-BU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=nohfJCCJ-BU</a></p>
+  </div>
+
+  <div class="callout">
+    <p class="callout-title">Trois questions ouvertes d'analyse après visionnage</p>
+    <ol style="margin-bottom:0;">
+      <li>Qu'aurait-il fallu produire si cette ressource n'existait pas ?</li>
+      <li>Quels avantages sa réutilisation apporte-t-elle (temps, qualité visuelle, sécurité juridique) ?</li>
+      <li>Quels risques faut-il vérifier avant de l'intégrer à un cours (distinction entre gratuité d'accès et licence ouverte) ?</li>
+    </ol>
+  </div>
+</section>
+
+<section class="step-section" id="etape-4-2">
+  <div class="step-header">
+    <h2>Étape 4.2 — Étude de cas et observation : l'exemple du cours d'hématologie</h2>
+    <span class="duration-badge">25 minutes</span>
+  </div>
+  <div class="prose">
+    <p>Dans la <strong>Figure 11.4.4</strong> de <em>Teaching in a Digital Age</em> (chapitre 11, section 11.4.1.5), Tony Bates illustre la conception d'un cours universitaire d'introduction à l'hématologie : plutôt que de filmer ses cours magistraux, l'enseignante répartit les ressources selon leur valeur ajoutée.</p>
+  </div>
+
+  <div class="table-wrap" role="region" aria-label="Répartition des ressources dans le cas d'hématologie de Bates" tabindex="0">
+    <table>
+      <caption>Architecture du cours d'hématologie (d'après Bates, 2022, chap. 11, Figure 11.4.4)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Besoin pédagogique</th>
+          <th scope="col">Ressource mobilisée</th>
+          <th scope="col">Rôle de l'enseignante</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Notions de base (formation des cellules sanguines)</th>
+          <td><strong>Vidéos explicatives externes existantes</strong> (ex. Khan Academy Medicine)</td>
+          <td>Sélectionner, vérifier la rigueur médicale et fixer une consigne de visionnage ciblée.</td>
+        </tr>
+        <tr>
+          <th scope="row">Observation visuelle (frottis et cellules)</th>
+          <td><strong>Banques d'images et schémas ouverts</strong></td>
+          <td>Intégrer les visuels avec crédit d'auteur et proposer une grille d'observation.</td>
+        </tr>
+        <tr>
+          <th scope="row">Raisonnement clinique et diagnostic</th>
+          <td><strong>Études de cas et activités conçues sur mesure</strong></td>
+          <td>Concevoir les cas cliniques, guider les échanges et donner des retours personnalisés.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="prose">La Figure 11.4.4 de Bates présente la structure logique sans publier les URL d'origine. Observez ci-dessous un exemple réel issu de la série d'hématologie de <strong>Khan Academy Medicine</strong> (extrait borné à <strong>00:00 – 03:30</strong>, sous-titres activables) :</p>
+
+  <div class="video-frame">
+    <div class="video-ratio">
+      <iframe src="https://www.youtube-nocookie.com/embed/XVWOlKdpF_I?end=210" title="Hematopoiesis - Khan Academy Medicine (Extrait 00:00 à 03:30)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p style="margin:0.65rem 0 0 0;font-size:0.9rem;"><strong>Source vérifiée :</strong> Nauroz Syed, Khan Academy Medicine (2014), <em>Hematopoiesis | Hematologic System Diseases</em> (10 min 08 s, extrait 00:00–03:30). Lien : <a href="https://www.youtube.com/watch?v=XVWOlKdpF_I" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=XVWOlKdpF_I</a></p>
+  </div>
+
+  <div class="callout callout-slate">
+    <p class="callout-title">Fiche mémo : cinq principes de réutilisation raisonnée (Bates, ch. 8 &amp; 11)</p>
+    <ol style="margin-bottom:0;">
+      <li><strong>Le temps enseignant est une ressource à préserver :</strong> le réserver aux activités à forte valeur ajoutée (études de cas, accompagnement, rétroaction).</li>
+      <li><strong>Une ressource existante peut éviter une production redondante :</strong> ne pas refilmer un exposé de base déjà traité avec clarté.</li>
+      <li><strong>La qualité doit être vérifiée :</strong> contrôler l'exactitude scientifique, la clarté pédagogique et la date de mise à jour.</li>
+      <li><strong>La licence doit être contrôlée :</strong> distinguer le simple accès gratuit en ligne des autorisations réelles de téléchargement, modification ou partage.</li>
+      <li><strong>Une ressource externe doit être accompagnée pédagogiquement :</strong> toute ressource intégrée exige une mise en contexte, une consigne d'observation et une activité d'exploitation (Bates, Activité 8.4).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="step-section" id="etape-4-3">
+  <div class="step-header">
+    <h2>Étape 4.3 — Activité 4.1 : Audit de quatre ressources réelles contrastées</h2>
+    <span class="duration-badge">40 minutes (25 min audit + 15 min correction)</span>
+  </div>
+  <div class="tabs-container" data-tabs id="s4-audit">
+  <div class="tablist" role="tablist" aria-label="Critères et fiches d&#x27;audit des 4 ressources">
+    <button type="button" role="tab" id="s4-audit-tab-1" aria-selected="true" aria-controls="s4-audit-panel-1" tabindex="0" class="tab-btn">5 critères d&#x27;audit</button>
+    <button type="button" role="tab" id="s4-audit-tab-2" aria-selected="false" aria-controls="s4-audit-panel-2" tabindex="-1" class="tab-btn">Ressource A : Pairenne (YouTube)</button>
+    <button type="button" role="tab" id="s4-audit-tab-3" aria-selected="false" aria-controls="s4-audit-panel-3" tabindex="-1" class="tab-btn">Ressource B : fabriqueREL (CC BY 4.0)</button>
+    <button type="button" role="tab" id="s4-audit-tab-4" aria-selected="false" aria-controls="s4-audit-panel-4" tabindex="-1" class="tab-btn">Ressource C : Tony Bates (CC BY-NC 4.0)</button>
+    <button type="button" role="tab" id="s4-audit-tab-5" aria-selected="false" aria-controls="s4-audit-panel-5" tabindex="-1" class="tab-btn">Ressource D : Infographies 5 R (CC BY 4.0)</button>
+  </div>
+  <div role="tabpanel" id="s4-audit-panel-1" aria-labelledby="s4-audit-tab-1" class="tabpanel">
+    
+      <h3>Les cinq critères de contrôle d'une ressource externe</h3>
+      <ol>
+        <li><strong>Critère 1 — Fiabilité scientifique et éditoriale :</strong> identifier l'auteur ou l'institution, son expertise reconnue, l'exactitude des contenus et les sources citées.</li>
+        <li><strong>Critère 2 — Pertinence pédagogique :</strong> vérifier l'adéquation directe avec l'objectif d'apprentissage, le niveau du public et la langue d'enseignement, sans digression.</li>
+        <li><strong>Critère 3 — Pérennité technique et mise à jour :</strong> privilégier les portails institutionnels stables (Pressbooks, Canal-U, fabriqueREL) face aux pages personnelles éphémères (Bates, sect. 8.4.5).</li>
+        <li><strong>Critère 4 — Droits juridiques et conditions de licence :</strong> distinguer une ressource simplement <em>publique</em> (consultable en ligne) d'une véritable <em>REL</em> (licence ouverte autorisant copie, modification ou partage). L'absence de mention de licence signifie que tous les droits sont réservés.</li>
+        <li><strong>Critère 5 — Exploitation et encadrement dans Moodle :</strong> prévoir une introduction, une consigne d'observation et une tâche active (Bates, Activité 8.4).</li>
+      </ol>
+    
+    <div class="tab-nav-footer">
+      <span></span>
+      <button type="button" class="btn btn-sm" data-tab-jump="s4-audit-tab-2">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s4-audit-panel-2" aria-labelledby="s4-audit-tab-2" class="tabpanel" hidden>
+    
+      <h3>Ressource A — Vidéo YouTube : <em>Ingénierie pédagogique : la méthode ADDIE expliquée simplement</em></h3>
+      <ul>
+        <li><strong>Auteur / Chaîne :</strong> Aurélien — organisme Pairenne (<a href="https://www.pairenne.com" target="_blank" rel="noopener noreferrer">https://www.pairenne.com</a>)</li>
+        <li><strong>Lien et durée :</strong> <a href="https://www.youtube.com/watch?v=lhmCYuWtw9I" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=lhmCYuWtw9I</a> (9 min 21 s, publiée le 15 juin 2026)</li>
+        <li><strong>Licence affichée :</strong> Aucune licence ouverte indiquée (Licence YouTube standard — tous droits réservés).</li>
+        <li><strong>Particularité relevée :</strong> Contient deux encarts promotionnels commerciaux internes (05:02 et 08:46) invitant à contacter l'organisme prestataire.</li>
+      </ul>
+      <div class="field-group">
+        <label for="s4-aud-a">Votre décision pour la Ressource A (1. Intégration selon licence / 2. Lien externe encadré sans modification / 3. Rejet) et justification</label>
+        <textarea id="s4-aud-a" class="ws-input" rows="3" data-save-key="s4_aud_a" placeholder="Décision retenue et justification (droits, publicité interne, stabilité)..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s4-audit-tab-1">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s4-audit-tab-3">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s4-audit-panel-3" aria-labelledby="s4-audit-tab-3" class="tabpanel" hidden>
+    
+      <h3>Ressource B — Vidéo : <em>Licences Creative Commons et les REL - fabriqueREL</em></h3>
+      <ul>
+        <li><strong>Auteur / Organisme :</strong> fabriqueREL (<a href="https://fabriquerel.org/" target="_blank" rel="noopener noreferrer">https://fabriquerel.org/</a>)</li>
+        <li><strong>Lien et durée :</strong> <a href="https://www.youtube.com/watch?v=MKX7W3mcgIs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=MKX7W3mcgIs</a> (4 min 03 s, publiée le 7 mai 2020)</li>
+        <li><strong>Licence affichée :</strong> Creative Commons Attribution 4.0 International (<strong>CC BY 4.0</strong> — <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/deed.fr</a>).</li>
+        <li><strong>Contexte d'usage :</strong> Expliquer les clauses BY, SA, NC et ND dans un parcours d'autoformation.</li>
+      </ul>
+      <div class="field-group">
+        <label for="s4-aud-b">Votre décision pour la Ressource B et précautions d'attribution</label>
+        <textarea id="s4-aud-b" class="ws-input" rows="3" data-save-key="s4_aud_b" placeholder="Décision retenue et obligations liées à la licence CC BY 4.0..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s4-audit-tab-2">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s4-audit-tab-4">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s4-audit-panel-4" aria-labelledby="s4-audit-tab-4" class="tabpanel" hidden>
+    
+      <h3>Ressource C — Ouvrage : <em>Teaching in a Digital Age</em> (Chapitre 11, sect. 11.4)</h3>
+      <ul>
+        <li><strong>Auteur / Source :</strong> A. W. (Tony) Bates — BCcampus / Pressbooks (3ᵉ éd., 2022)</li>
+        <li><strong>Lien :</strong> <a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a></li>
+        <li><strong>Licence affichée :</strong> Creative Commons Attribution – Pas d'Utilisation Commerciale 4.0 International (<strong>CC BY-NC 4.0</strong> — <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-nc/4.0/deed.fr</a>).</li>
+        <li><strong>Contexte d'usage :</strong> Traduire et adapter une grille pour un module universitaire gratuit, puis envisager une vente dans un catalogue privé payant.</li>
+      </ul>
+      <div class="field-group">
+        <label for="s4-aud-c">Votre décision pour la Ressource C (distinguer usage universitaire gratuit vs catalogue privé payant)</label>
+        <textarea id="s4-aud-c" class="ws-input" rows="3" data-save-key="s4_aud_c" placeholder="Décision selon le cadre non commercial ou commercial..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s4-audit-tab-3">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s4-audit-tab-5">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s4-audit-panel-5" aria-labelledby="s4-audit-tab-5" class="tabpanel" hidden>
+    
+      <h3>Ressource D — Infographies et schémas pédagogiques : <em>Les REL et les 5 R</em></h3>
+      <ul>
+        <li><strong>Auteur / Source :</strong> fabriqueREL — Portail officiel des ressources (<a href="https://fabriquerel.org/ressources/" target="_blank" rel="noopener noreferrer">https://fabriquerel.org/ressources/</a>)</li>
+        <li><strong>Licence affichée :</strong> Creative Commons Attribution 4.0 International (<strong>CC BY 4.0</strong>).</li>
+        <li><strong>Contexte d'usage :</strong> Intégrer directement un schéma récapitulatif des 5 R (retenir, réutiliser, réviser, remixer, redistribuer) dans une page accessible sur mobile.</li>
+      </ul>
+      <div class="field-group">
+        <label for="s4-aud-d">Votre décision pour la Ressource D et précautions d'accessibilité numérique</label>
+        <textarea id="s4-aud-d" class="ws-input" rows="3" data-save-key="s4_aud_d" placeholder="Décision retenue, poids d'image, attribut alt et mention d'attribution..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s4-audit-tab-4">← Onglet précédent</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+
+  <h3>Grille d'auto-correction nuancée (15 min)</h3>
+  <div class="accordion-controls">
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-expand-all="s4-acc">Tout déplier</button>
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-collapse-all="s4-acc">Tout replier</button>
+</div>
+<div class="accordion-group" id="s4-acc">
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s4-acc-btn-1" aria-expanded="false" aria-controls="s4-acc-panel-1">
+        <span>Corrigé Ressource A — Vidéo YouTube ADDIE (Pairenne)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s4-acc-panel-1" role="region" aria-labelledby="s4-acc-btn-1" hidden>
+      
+      <p><strong>Décision recommandée :</strong> <strong>Option 2 (Lien externe encadré, sans droit de modification ni redistribution)</strong> ou <strong>Option 3 (Rejet)</strong> si l'on refuse les séquences promotionnelles.</p>
+      <p><strong>Droits réellement accordés :</strong> Uniquement la consultation en streaming via le lecteur officiel YouTube ou un hyperlien. Aucun droit de téléchargement, de découpage des passages publicitaires (05:02 et 08:46) ni de réhébergement local.</p>
+      <p><strong>Précautions :</strong> Si le lien encadré est retenu, indiquer les repères temporels utiles (00:00 à 05:00 puis 05:28 à 08:40), créditer la chaîne Pairenne et vérifier périodiquement que la vidéo reste en ligne.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s4-acc-btn-2" aria-expanded="false" aria-controls="s4-acc-panel-2">
+        <span>Corrigé Ressource B — Vidéo Licences Creative Commons (fabriqueREL)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s4-acc-panel-2" role="region" aria-labelledby="s4-acc-btn-2" hidden>
+      
+      <p><strong>Décision recommandée :</strong> <strong>Option 1 — Intégration dans le cours selon les conditions de la licence CC BY 4.0.</strong></p>
+      <p><strong>Droits réellement accordés :</strong> Consultation, intégration par lecteur externe ou hébergement local, téléchargement, sous-titrage, traduction, découpage et redistribution (y compris commerciale), sous réserve d'attribution.</p>
+      <p><strong>Précaution obligatoire :</strong> Afficher la mention d'attribution complète (<em>fabriqueREL, 2020, Licences Creative Commons et les REL, licence CC BY 4.0</em>) avec lien vers la ressource et la licence.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s4-acc-btn-3" aria-expanded="false" aria-controls="s4-acc-panel-3">
+        <span>Corrigé Ressource C — Chapitre 11 de Teaching in a Digital Age (Bates, 2022)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s4-acc-panel-3" role="region" aria-labelledby="s4-acc-btn-3" hidden>
+      
+      <p><strong>Décision recommandée :</strong> <strong>Option 1 (Intégration et adaptation autorisées)</strong> dans un cadre universitaire ou associatif non commercial ; <strong>Option 3 (Rejet sans autorisation écrite distincte)</strong> pour un catalogue privé vendu à titre lucratif.</p>
+      <p><strong>Précaution obligatoire :</strong> Citer l'auteur (<em>A. W. Bates, 2022, BCcampus</em>), mentionner la licence CC BY-NC 4.0 et indiquer les traductions ou adaptations réalisées.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s4-acc-btn-4" aria-expanded="false" aria-controls="s4-acc-panel-4">
+        <span>Corrigé Ressource D — Infographies sur les REL et les 5 R (fabriqueREL)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s4-acc-panel-4" role="region" aria-labelledby="s4-acc-btn-4" hidden>
+      
+      <p><strong>Décision recommandée :</strong> <strong>Option 1 — Intégration directe dans le cours selon les conditions de la licence CC BY 4.0.</strong></p>
+      <p><strong>Précautions techniques et d'accessibilité :</strong> Optimiser le poids du fichier image, ajouter un attribut <code>alt</code> descriptif complet (ou une transcription textuelle sous l'image) pour les lecteurs d'écran et afficher le crédit (fabriqueREL, CC BY 4.0).</p>
+    
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-4-4">
+  <div class="step-header">
+    <h2>Étape 4.4 — Activité 4.2 : Scénariser l'encadrement pédagogique d'une ressource</h2>
+    <span class="duration-badge">35 minutes • Livrable 4</span>
+  </div>
+  <p class="prose">Une ressource externe intégrée sans consigne reste un simple lien passif (Bates, sect. 8.4.3 &amp; 8.4.7). Choisissez l'une des ressources ouvertes auditées (Ressource B, C ou D) ou une REL de votre discipline et complétez les 4 étapes ci-dessous.</p>
+
+  <div class="doctool-box" id="s4-doctool">
+    <h3>Outil de scénarisation d'encadrement — Livrable 4 (Séance 4)</h3>
+
+    <div class="doctool-step">
+      <h4>Étape 1 — Présenter la ressource sélectionnée</h4>
+      <div class="field-group">
+        <label for="s4-e1">1. Titre exact, auteur/organisme, lien direct, licence vérifiée et objectif pédagogique associé</label>
+        <textarea id="s4-e1" class="ws-input" rows="4" data-save-key="s4_e1" placeholder="Titre : ... | Auteur : ... | Lien : ... | Licence : ... | Objectif : ..."></textarea>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Étape 2 — Préparer l'apprenant avant la consultation</h4>
+      <div class="field-group">
+        <label for="s4-e2">2. Courte introduction (3 à 5 lignes) situant le contexte et ce qu'il faut particulièrement observer</label>
+        <textarea id="s4-e2" class="ws-input" rows="4" data-save-key="s4_e2" placeholder="Rédigez le texte d'accroche qui apparaîtra au-dessus de la ressource..."></textarea>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Étape 3 — Encadrer la consultation</h4>
+      <div class="field-group">
+        <label for="s4-e3">3. Consigne d'observation guidée pendant la consultation (sans QCM)</label>
+        <textarea id="s4-e3" class="ws-input" rows="4" data-save-key="s4_e3" placeholder="Ex. : Pendant le visionnage, relevez la signification de BY et l'effet des clauses SA, NC et ND..."></textarea>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Étape 4 — Exploiter la ressource après consultation</h4>
+      <div class="field-group">
+        <label for="s4-e4">4. Activité d'exploitation (mise en situation, analyse ou production courte), critères de réussite et mention complète de licence</label>
+        <textarea id="s4-e4" class="ws-input" rows="5" data-save-key="s4_e4" placeholder="Consigne de l'activité active + critères de réussite + mention légale d'attribution..."></textarea>
+      </div>
+    </div>
+
+    <div class="export-toolbar">
+      <button type="button" class="btn" onclick="exportDeliverable('s4-doctool', 'Livrable4_Encadrement_REL_Seance4', 'Livrable 4 — Scénario d encadrement pédagogique d une ressource ouverte (Séance 4)', 's4-export-status')">Télécharger mon scénario (.doc)</button>
+      <button type="button" class="btn btn-secondary" onclick="copyDeliverable('s4-doctool', 'Livrable 4 — Scénario d encadrement pédagogique d une ressource ouverte (Séance 4)', 's4-export-status')">Tout copier dans le presse-papiers</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimer / PDF</button>
+      <button type="button" class="btn btn-secondary" data-toggle-target="s4-corrige-modele" aria-expanded="false">Afficher / masquer le corrigé modèle (Ressource B)</button>
+    </div>
+    <p class="status-msg" id="s4-export-status" aria-live="polite"></p>
+
+    <div id="s4-corrige-modele" class="callout" style="margin-top:1rem;" hidden>
+      <p class="callout-title">Corrigé modèle complet construit à partir de la Ressource B (fabriqueREL)</p>
+      <p><strong>1. Référence :</strong> fabriqueREL (2020), <em>Licences Creative Commons et les REL</em> (<a href="https://www.youtube.com/watch?v=MKX7W3mcgIs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=MKX7W3mcgIs</a>, 4 min 03 s), licence <strong>CC BY 4.0</strong>.</p>
+      <p><strong>2. Introduction (préparation) :</strong> Toute œuvre publiée sur Internet est protégée par défaut par le droit d'auteur, même lorsqu'elle est consultable gratuitement. Visionnez cette capsule de 4 minutes réalisée par la fabriqueREL afin de repérer la logique commune des licences Creative Commons et l'effet de chacune de leurs clauses.</p>
+      <p><strong>3. Consigne d'observation guidée :</strong> Relevez : (a) l'obligation commune à toutes les licences (BY) ; (b) l'effet concret des clauses SA, NC et ND ; (c) à partir de quelle clause une ressource cesse d'être une véritable REL modifiable.</p>
+      <p><strong>4. Activité d'exploitation (mise en situation) :</strong> Vous préparez un module de formation continue vendu à des entreprises privées et repérez trois supports : un schéma sous <code>CC BY-SA 4.0</code>, une étude de cas sous <code>CC BY-NC 4.0</code> et une vidéo sous <code>CC BY-ND 4.0</code> que vous souhaitez raccourcir de moitié. Rédigez en 6 à 8 lignes ce qui est autorisé ou interdit pour chacun.</p>
+      <p style="margin-bottom:0;"><strong>5. Éléments attendus :</strong> Support 1 (<code>CC BY-SA 4.0</code>) : réutilisation et modification autorisées même en contexte commercial, sous réserve de créditer l'auteur et de partager sous la même licence. Support 2 (<code>CC BY-NC 4.0</code>) : interdit dans une formation vendue à titre commercial sans accord écrit distinct. Support 3 (<code>CC BY-ND 4.0</code>) : diffusion intégrale autorisée avec crédit, mais découpage interdit par la clause ND.</p>
+    </div>
+  </div>
+</section>
+
+<section class="step-section" id="etape-4-5">
+  <div class="step-header">
+    <h2>Étape 4.5 — Synthèse opérationnelle : protocole en 5 étapes et repères juridiques</h2>
+    <span class="duration-badge">10 minutes</span>
+  </div>
+  <div class="callout callout-slate">
+    <p class="callout-title">Protocole de réutilisation responsable en cinq étapes</p>
+    <p style="margin-bottom:0;"><strong>[1. RECHERCHER]</strong> Explorer les portails ouverts avant de créer → <strong>[2. ÉVALUER]</strong> Vérifier la qualité scientifique et l'adéquation à l'objectif → <strong>[3. CONTRÔLER LES DROITS]</strong> Lire la licence (BY, SA, NC, ND) et créditer l'auteur → <strong>[4. SÉCURISER]</strong> Vérifier la stabilité du lien et l'accessibilité mobile → <strong>[5. SCÉNARISER]</strong> Rédiger introduction, consigne d'observation et activité active.</p>
+  </div>
+  <div class="prose">
+    <h3>Cinq erreurs juridiques et pédagogiques à éviter</h3>
+    <ol>
+      <li><strong>Confondre gratuité et liberté :</strong> supposer qu'un document accessible sans paiement ou sans mention de licence peut être librement copié (les 5 R de David Wiley : <em>retenir, réutiliser, réviser, remixer, redistribuer</em> exigent une licence ouverte).</li>
+      <li><strong>Télécharger une vidéo YouTube standard :</strong> récupérer le fichier MP4 d'une vidéo sans licence ouverte pour le rediffuser.</li>
+      <li><strong>Oublier la mention d'attribution :</strong> intégrer une ressource Creative Commons sans créditer l'auteur, la source et la licence.</li>
+      <li><strong>Ignorer les clauses NC ou ND :</strong> vendre une formation intégrant une ressource <code>CC BY-NC</code> ou découper/modifier une œuvre sous <code>CC BY-ND</code>.</li>
+      <li><strong>Déposer un lien isolé sans consigne :</strong> publier une ressource externe sans indiquer quoi observer ni quelle tâche réaliser ensuite.</li>
+    </ol>
+  </div>
+  <div class="action-banner">
+    <strong>Cap sur la Séance 5 :</strong> Vous disposez désormais de tous les leviers méthodologiques (diagnostic, écriture sobre, arbitrage média, réutilisation responsable) pour conduire l'atelier final de remédiation.
+  </div>
+</section>
+
+    
+    <nav class="page-pager" aria-label="Navigation entre les séances">
+      <a class="btn btn-secondary" href="seance-3.html" data-page-id="seance-3">← Séance 3 : Arbitrer les formats médias (2 h)</a>
+      <a class="btn" href="seance-5.html" data-page-id="seance-5">Séance 5 : Atelier final de remédiation (2 h) →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.4rem;"><strong>Parcours :</strong> Sobriété éditoriale et éco-conception des dispositifs e-learning (10 heures • 5 séances • Accès libre sans compte).</p>
+      <p style="margin-bottom: 0;"><strong>Référence théorique principale :</strong> Bates, A. W. (Tony) (2022), <em>Teaching in a Digital Age: Third Edition – General</em>, BCcampus / Pressbooks (<a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a>), chapitres 8 et 11, sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+(function() {
+  // Optional Google Sites page URL override map (leave empty for local relative links)
+  var GSITES_URLS = {
+    "index": "",
+    "seance-1": "",
+    "seance-2": "",
+    "seance-3": "",
+    "seance-4": "",
+    "seance-5": ""
+  };
+
+  document.querySelectorAll("a[data-page-id]").forEach(function(link) {
+    var pid = link.getAttribute("data-page-id");
+    if (GSITES_URLS[pid]) {
+      link.setAttribute("href", GSITES_URLS[pid]);
+      link.setAttribute("target", "_top");
+    }
+  });
+
+  // Safe sessionStorage helper (never fails inside sandboxed iframes)
+  var store = {
+    get: function(k) {
+      try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function(k, v) {
+      try { window.sessionStorage.setItem(k, v); } catch (e) {}
+    }
+  };
+
+  // Restore saved workspace inputs
+  document.querySelectorAll(".ws-input[data-save-key]").forEach(function(el) {
+    var saved = store.get(el.getAttribute("data-save-key"));
+    if (saved !== null) {
+      el.value = saved;
+    }
+    el.addEventListener("input", function() {
+      store.set(el.getAttribute("data-save-key"), el.value);
+      updateWordCounter(el);
+    });
+    updateWordCounter(el);
+  });
+
+  function updateWordCounter(el) {
+    var counterId = el.getAttribute("data-counter");
+    if (!counterId) return;
+    var target = document.getElementById(counterId);
+    if (!target) return;
+    var txt = el.value.trim();
+    var words = txt ? txt.split(/\s+/).length : 0;
+    var minW = el.getAttribute("data-min-words");
+    var maxW = el.getAttribute("data-max-words");
+    var speak = el.getAttribute("data-speak-rate");
+    var info = words + " mot" + (words > 1 ? "s" : "");
+    if (minW && maxW) {
+      info += " (cible : " + minW + " à " + maxW + " mots)";
+    } else if (maxW) {
+      info += " (maximum conseillé : " + maxW + " mots)";
+    }
+    if (speak && words > 0) {
+      var secs = Math.round((words / parseFloat(speak)) * 60);
+      var m = Math.floor(secs / 60);
+      var s = secs % 60;
+      info += " • durée orale estimée : ~" + m + " min " + (s < 10 ? "0" : "") + s + " s";
+    }
+    target.textContent = info;
+  }
+
+  // Accessible Tabs
+  document.querySelectorAll("[data-tabs]").forEach(function(tabGroup) {
+    var tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
+    var panels = Array.from(tabGroup.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, focusTab) {
+      tabs.forEach(function(t) {
+        var selected = (t === tab);
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach(function(p) {
+        var show = (p.id === tab.getAttribute("aria-controls"));
+        if (show) {
+          p.removeAttribute("hidden");
+        } else {
+          p.setAttribute("hidden", "");
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+
+    tabs.forEach(function(tab, idx) {
+      tab.addEventListener("click", function() {
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", function(e) {
+        var newIdx = null;
+        if (e.key === "ArrowRight") newIdx = (idx + 1) % tabs.length;
+        if (e.key === "ArrowLeft") newIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") newIdx = 0;
+        if (e.key === "End") newIdx = tabs.length - 1;
+        if (newIdx !== null) {
+          e.preventDefault();
+          activateTab(tabs[newIdx], true);
+        }
+      });
+    });
+
+    tabGroup.querySelectorAll("[data-tab-jump]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetId = btn.getAttribute("data-tab-jump");
+        var targetTab = tabs.find(function(t) { return t.id === targetId; });
+        if (targetTab) {
+          activateTab(targetTab, true);
+          tabGroup.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  });
+
+  // Accessible Accordions
+  document.querySelectorAll(".accordion-trigger").forEach(function(trigger) {
+    trigger.addEventListener("click", function() {
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+      var icon = trigger.querySelector(".accordion-icon");
+      if (icon) icon.textContent = expanded ? "+" : "−";
+      if (panel) {
+        if (expanded) panel.setAttribute("hidden", "");
+        else panel.removeAttribute("hidden");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-expand-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-expand-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "true");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "−";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.removeAttribute("hidden");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-collapse-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-collapse-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "false");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "+";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.setAttribute("hidden", "");
+      });
+    });
+  });
+
+  // Toggleable reveal blocks
+  document.querySelectorAll("[data-toggle-target]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = document.getElementById(btn.getAttribute("data-toggle-target"));
+      if (!target) return;
+      var isHidden = target.hasAttribute("hidden");
+      if (isHidden) {
+        target.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        target.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Global Export / Copy Helper for Documentation Tools
+  window.exportDeliverable = function(containerId, filenameBase, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var htmlParts = [
+      "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>" + escapeHtml(docTitle) + "</title>",
+      "<style>body{font-family:Arial,sans-serif;line-height:1.5;color:#1e293b;max-width:750px;margin:20px auto;}h1{color:#1f4e43;border-bottom:2px solid #1f4e43;padding-bottom:6px;}h2{color:#1e3a5f;margin-top:18px;}.box{border:1px solid #cbd5e1;padding:10px;background:#f8fafc;white-space:pre-wrap;}</style></head><body>",
+      "<h1>" + escapeHtml(docTitle) + "</h1>",
+      "<p><em>Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning — Date : " + new Date().toLocaleDateString("fr-FR") + "</em></p>"
+    ];
+
+    var fields = container.querySelectorAll(".ws-input");
+    fields.forEach(function(f, index) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (index + 1));
+      var val = f.value.trim() || "[Non renseigné]";
+      htmlParts.push("<h2>" + escapeHtml(labelText) + "</h2>");
+      htmlParts.push("<div class='box'>" + escapeHtml(val).replace(/\n/g, "<br>") + "</div>");
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      htmlParts.push("<h2>Matrice de réallocation des modalités et médias</h2>");
+      htmlParts.push("<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;width:100%;font-size:12px;'><tr><th>Objectif / Activité</th><th>Modalité initiale</th><th>Média initial</th><th>Problème</th><th>Modalité proposée</th><th>Média proposé</th><th>Justification</th></tr>");
+      matrixRows.forEach(function(tr) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        htmlParts.push("<tr>" + cells.map(function(c) { return "<td>" + escapeHtml(c) + "</td>"; }).join("") + "</tr>");
+      });
+      htmlParts.push("</table>");
+    }
+
+    htmlParts.push("</body></html>");
+    var fullHtml = htmlParts.join("\n");
+
+    try {
+      var blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filenameBase + ".doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      if (statusEl) {
+        statusEl.textContent = "Fichier « " + filenameBase + ".doc » généré. Si votre navigateur bloque le téléchargement dans un cadre intégré, utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    } catch (e) {
+      if (statusEl) {
+        statusEl.textContent = "Téléchargement direct restreint par ce navigateur : utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    }
+  };
+
+  window.copyDeliverable = function(containerId, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var lines = [docTitle.toUpperCase(), "Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning", "===================================================================="];
+    container.querySelectorAll(".ws-input").forEach(function(f, idx) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (idx + 1));
+      lines.push("\n" + labelText + "\n" + (f.value.trim() || "[Non renseigné]"));
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      lines.push("\nMATRICE DE RÉALLOCATION :");
+      matrixRows.forEach(function(tr, rIdx) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        lines.push("Ligne " + (rIdx + 1) + " : " + cells.join(" | "));
+      });
+    }
+
+    var textToCopy = lines.join("\n");
+
+    function fallbackCopy(str) {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Impossible d'accéder automatiquement au presse-papiers. Utilisez le bouton « Imprimer / Enregistrer en PDF ».";
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(function() {
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      }).catch(function() {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();
+
+</script>
+</body>
+</html>

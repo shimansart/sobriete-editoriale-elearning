@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Maquette du module témoin surchargé — Introduction à la gestion de projet agile (Séance 1)</title>
+  <desc id="svgDesc">Maquette d'un module e-learning fictif comportant six zones illustrant des surcharges médiatiques et obstacles techniques : bannière animée lourde (Zone 1), vidéo magistrale de 45 min (Zone 2), trois fichiers redondants (Zone 3), texte dense sur trois colonnes étroites (Zone 4), simulateur 3D en anglais (Zone 5) et lien vidéo externe brut de 1 h 15 (Zone 6).</desc>
+
+  <defs>
+    <!-- Motif géométrique chargé pour la Zone 1 -->
+    <pattern id="busyBannerPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#d97706"/>
+      <circle cx="15" cy="15" r="14" fill="#ec4899" opacity="0.75"/>
+      <polygon points="30,5 55,50 5,50" fill="#3b82f6" opacity="0.75"/>
+      <rect x="35" y="10" width="20" height="20" fill="#10b981" opacity="0.75"/>
+    </pattern>
+  </defs>
+
+  <!-- Fond général navigateur -->
+  <rect x="0" y="0" width="1200" height="850" fill="#e2e8f0"/>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 1 : EN-TÊTE PLEINE LARGEUR (y: 0 - 130 px) - Hotspot 1 (50%, 8%) -->
+  <!-- ===================================================================== -->
+  <rect x="0" y="0" width="1200" height="34" fill="#1e293b"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#10b981"/>
+  <text x="72" y="22" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#f8fafc">Cours Moodle : Introduction à la gestion de projet agile — Séance 1</text>
+
+  <rect x="0" y="34" width="1200" height="96" fill="url(#busyBannerPattern)"/>
+  <!-- Voile clair réduisant volontairement le contraste du titre blanc -->
+  <rect x="0" y="34" width="1200" height="96" fill="#ffffff" opacity="0.32"/>
+  <text x="600" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="1">BIENVENUE DANS L'UNIVERS AGILE 360° !</text>
+  <!-- Badge GIF animé 4,2 Mo -->
+  <rect x="965" y="46" width="210" height="28" rx="4" fill="#b91c1c"/>
+  <text x="1070" y="65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">[GIF ANIMÉ • 4,2 Mo]</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 2 : COLONNE PRINCIPALE GAUCHE HAUT (x: 30-760, y: 150-440)       -->
+  <!-- Lecteur vidéo 45 min - Hotspot 2 (33%, 34%)                           -->
+  <!-- ===================================================================== -->
+  <rect x="30" y="150" width="730" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="176" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">1. Regardez le cours enregistré en amphi</text>
+
+  <!-- Cadre vidéo sombre -->
+  <rect x="48" y="188" width="694" height="196" fill="#1e293b"/>
+  <!-- Tableau blanc éloigné dans l'amphi -->
+  <rect x="275" y="212" width="240" height="95" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <line x1="290" y1="230" x2="495" y2="230" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="244" x2="460" y2="244" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="258" x2="480" y2="258" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="272" x2="430" y2="272" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="286" x2="470" y2="286" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Silhouette minuscule de l'enseignant -->
+  <circle cx="242" cy="268" r="10" fill="#64748b"/>
+  <path d="M225,315 C225,288 259,288 259,315 Z" fill="#64748b"/>
+
+  <!-- Bouton Lecture central -->
+  <circle cx="395" cy="282" r="26" fill="#0f172a" opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+  <polygon points="389,270 389,294 409,282" fill="#ffffff"/>
+
+  <!-- Badge HD 480 Mo -->
+  <rect x="575" y="198" width="155" height="24" rx="4" fill="#b91c1c"/>
+  <text x="652" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">1080p HD • 480 Mo</text>
+
+  <!-- Barre de contrôle vidéo -->
+  <rect x="48" y="354" width="694" height="30" fill="#0f172a"/>
+  <polygon points="62,362 62,376 74,369" fill="#ffffff"/>
+  <rect x="88" y="366" width="495" height="6" rx="3" fill="#475569"/>
+  <rect x="88" y="366" width="12" height="6" rx="3" fill="#ef4444"/>
+  <text x="598" y="373" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#f8fafc">00:00 / 45:18</text>
+
+  <text x="48" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Captation intégrale du cours magistral en amphithéâtre (sans découpage ni consigne)</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 3 : COLONNE LATÉRALE DROITE HAUT (x: 790-1170, y: 150-440)       -->
+  <!-- 3 fichiers redondants - Hotspot 3 (82%, 34%)                          -->
+  <!-- ===================================================================== -->
+  <rect x="790" y="150" width="380" height="290" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="808" y="178" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">Supports du cours (même contenu)</text>
+  <text x="808" y="198" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Total pièces jointes : 74 Mo</text>
+
+  <!-- Fichier 1 : PPTX -->
+  <rect x="808" y="212" width="344" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="818" y="223" width="40" height="40" rx="4" fill="#d97706"/>
+  <text x="838" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">PPTX</text>
+  <text x="870" y="239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Diaporama_brut_42_slides.pptx</text>
+  <text x="870" y="258" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">18 Mo • 42 diapositives brutes</text>
+
+  <!-- Fichier 2 : PDF scanné -->
+  <rect x="808" y="284" width="344" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="818" y="295" width="40" height="40" rx="4" fill="#b91c1c"/>
+  <text x="838" y="320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">PDF</text>
+  <text x="870" y="311" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Polycopie_scanne_24p.pdf</text>
+  <text x="870" y="330" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">14 Mo • Image non sélectionnable</text>
+
+  <!-- Fichier 3 : MP3 -->
+  <rect x="808" y="356" width="344" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="818" y="367" width="40" height="40" rx="4" fill="#2563eb"/>
+  <text x="838" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">MP3</text>
+  <text x="870" y="383" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Audio_brut_amphi_45min.mp3</text>
+  <text x="870" y="402" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">42 Mo • Enregistrement non monté</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 4 : COLONNE PRINCIPALE GAUCHE BAS (x: 30-760, y: 465-720)        -->
+  <!-- Texte compact 3 colonnes étroites - Hotspot 4 (33%, 70%)              -->
+  <!-- ===================================================================== -->
+  <rect x="30" y="465" width="730" height="255" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="490" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">2. Cadre théorique (650 mots sans intertitre ni liste — 3 colonnes fixes)</text>
+
+  <!-- 3 colonnes étroites simulées -->
+  <rect x="48" y="502" width="220" height="202" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="285" y="502" width="220" height="202" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="522" y="502" width="220" height="202" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">
+    <!-- Colonne 1 -->
+    <text x="56" y="518">La gestion de projet agile repose sur</text>
+    <text x="56" y="532">un ensemble de principes itératifs et</text>
+    <text x="56" y="546">incrémentaux définis dans le manifeste</text>
+    <text x="56" y="560">de 2001 (voir annexe) qui privilégie</text>
+    <text x="56" y="574">les individus et leurs interactions</text>
+    <text x="56" y="588">plutôt que les processus et les outils</text>
+    <text x="56" y="602">rigides dans les organisations complexes</text>
+    <text x="56" y="616">soumises à des changements fréquents</text>
+    <text x="56" y="630">de périmètre fonctionnel (voir annexe).</text>
+    <text x="56" y="644">Contrairement au modèle en cascade</text>
+    <text x="56" y="658">séquentiel où chaque phase doit être</text>
+    <text x="56" y="672">entièrement validée avant d'engager</text>
+    <text x="56" y="686">la suivante sans retour en arrière...</text>
+
+    <!-- Colonne 2 -->
+    <text x="293" y="518">Dans le cadre méthodologique Scrum</text>
+    <text x="293" y="532">l'équipe s'organise autour de trois</text>
+    <text x="293" y="546">rôles distincts sans hiérarchie interne</text>
+    <text x="293" y="560">le Product Owner chargé de maximiser</text>
+    <text x="293" y="574">la valeur du produit et de prioriser</text>
+    <text x="293" y="588">le carnet de produit (voir annexe),</text>
+    <text x="293" y="602">le Scrum Master garant de l'application</text>
+    <text x="293" y="616">du cadre empirique et de la levée</text>
+    <text x="293" y="630">des obstacles opérationnels quotidiens,</text>
+    <text x="293" y="644">et l'équipe de réalisation pluridisci-</text>
+    <text x="293" y="658">plinaire qui livre un incrément fini</text>
+    <text x="293" y="672">à chaque itération courte de deux à</text>
+    <text x="293" y="686">quatre semaines appelée sprint...</text>
+
+    <!-- Colonne 3 -->
+    <text x="530" y="518">Les événements rituels ponctuent</text>
+    <text x="530" y="532">chaque cycle de travail afin d'assurer</text>
+    <text x="530" y="546">la transparence, l'inspection régulière</text>
+    <text x="530" y="560">et l'adaptation continue des livrables</text>
+    <text x="530" y="574">(voir annexe) : planification de sprint,</text>
+    <text x="530" y="588">mêlée quotidienne de quinze minutes,</text>
+    <text x="530" y="602">revue de sprint avec les parties</text>
+    <text x="530" y="616">prenantes et rétrospective d'équipe</text>
+    <text x="530" y="630">visant l'amélioration des pratiques.</text>
+    <text x="530" y="644">L'ensemble des indicateurs d'avancement</text>
+    <text x="530" y="658">est consolidé dans des graphiques de</text>
+    <text x="530" y="672">suivi détaillés présentés séparément</text>
+    <text x="530" y="686">dans les documents complémentaires...</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 5 : COLONNE LATÉRALE DROITE BAS (x: 790-1170, y: 465-720)        -->
+  <!-- Simulateur 3D externe en anglais - Hotspot 5 (82%, 70%)               -->
+  <!-- ===================================================================== -->
+  <rect x="790" y="465" width="380" height="255" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <rect x="790" y="465" width="380" height="32" rx="6" fill="#334155"/>
+  <text x="806" y="486" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#f8fafc">Agile Enterprise Simulator 3D (English only)</text>
+
+  <!-- Roue de chargement bloquée à 35% -->
+  <circle cx="980" cy="560" r="26" fill="none" stroke="#334155" stroke-width="6"/>
+  <path d="M980,534 A26,26 0 0,1 1004,570" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <text x="980" y="565" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#38bdf8">35%</text>
+
+  <text x="980" y="612" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#e2e8f0">Chargement des textures WebGL...</text>
+  <rect x="850" y="628" width="260" height="26" rx="4" fill="#b91c1c"/>
+  <text x="980" y="645" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">Écran 1920×1080 requis</text>
+  <text x="980" y="684" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">Application externe (iframe) • Sans consigne</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 6 : BANDEAU PIED DE PAGE (x: 30-1170, y: 740-825)                -->
+  <!-- Lien externe brut 1 h 15 - Hotspot 6 (50%, 92%)                       -->
+  <!-- ===================================================================== -->
+  <rect x="30" y="740" width="1140" height="85" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="50" y="766" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">Pour aller plus loin :</text>
+  <text x="50" y="790" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2563eb" text-decoration="underline">http://perso-videos-diverses.example/conf-agile-1h15</text>
+  <text x="50" y="811" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Conférence externe de 1 h 15 (aucune question associée • hébergement personnel non pérenne)</text>
+</svg>

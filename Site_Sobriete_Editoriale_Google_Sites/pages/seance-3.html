@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 3 : Arbitrer le choix des formats médias — Sobriété éditoriale et éco-conception e-learning</title>
+  <style>
+:root {
+  --bg-page: #fafcfb;
+  --bg-surface: #ffffff;
+  --bg-sage: #f1f6f4;
+  --bg-sage-strong: #e1ece8;
+  --bg-slate: #f4f7fa;
+  --bg-slate-strong: #e2e8f0;
+  --bg-amber: #fefce8;
+  --border-light: #cbd5e1;
+  --border-sage: #bfd3cb;
+  --primary: #1f4e43;
+  --primary-dark: #163830;
+  --secondary: #1e3a5f;
+  --accent-teal: #0f766e;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --radius: 6px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --max-width: 1020px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #f59e0b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-sage);
+  padding: 1rem 0 0.75rem 0;
+}
+
+.course-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.site-title {
+  margin: 0 0 0.35rem 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--secondary);
+  line-height: 1.25;
+}
+
+.site-subtitle {
+  margin: 0 0 0.85rem 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 76ch;
+}
+
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-nav a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 4px;
+  color: var(--text-main);
+  background-color: var(--bg-slate);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.course-nav a:hover {
+  background-color: var(--bg-sage);
+  border-color: var(--border-sage);
+}
+
+.course-nav a[aria-current="page"] {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.toc-bar {
+  background-color: var(--bg-sage);
+  border-bottom: 1px solid var(--border-sage);
+  padding: 0.6rem 0;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.toc-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.toc-list a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc-list a:hover {
+  color: var(--secondary);
+}
+
+/* Main Content & Typography */
+main {
+  padding: 1.75rem 0 3rem 0;
+}
+
+.prose {
+  max-width: 76ch;
+}
+
+section.step-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-sage);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.step-header h2 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--primary);
+}
+
+.duration-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary);
+  background-color: var(--bg-slate);
+  border: 1px solid var(--border-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+h3 {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  margin: 1.35rem 0 0.6rem 0;
+}
+
+h4 {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  margin: 1.1rem 0 0.45rem 0;
+}
+
+p {
+  margin: 0 0 0.95rem 0;
+}
+
+ul, ol {
+  margin: 0 0 1.1rem 0;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.42rem;
+}
+
+/* Callout Boxes */
+.callout {
+  border-left: 4px solid var(--primary);
+  background-color: var(--bg-sage);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin: 1.15rem 0;
+}
+
+.callout-slate {
+  border-left-color: var(--secondary);
+  background-color: var(--bg-slate);
+}
+
+.callout-amber {
+  border-left-color: #b45309;
+  background-color: var(--bg-amber);
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 0.45rem 0;
+  font-size: 1rem;
+}
+
+.callout-slate .callout-title {
+  color: var(--secondary);
+}
+
+.callout-amber .callout-title {
+  color: #92400e;
+}
+
+.action-banner {
+  background-color: var(--bg-sage-strong);
+  border: 1px solid var(--border-sage);
+  padding: 0.85rem 1.1rem;
+  border-radius: 4px;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.source-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-light);
+  padding-top: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.card h3, .card h4 {
+  margin-top: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background-color: var(--bg-surface);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--secondary);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-slate);
+  border-bottom: 1px solid var(--border-light);
+}
+
+th, td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Interactive Tabs */
+.tabs-container {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  margin: 1.15rem 0;
+  overflow: hidden;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--bg-slate-strong);
+  padding: 0.5rem 0.6rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: #ffffff;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: #ffffff;
+  color: var(--primary);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 0 #ffffff;
+}
+
+.tabpanel {
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.tab-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Interactive Accordions */
+.accordion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-group {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 0.85rem 0;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.accordion-trigger {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-slate);
+  border: 0;
+  padding: 0.85rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.accordion-trigger:hover {
+  background-color: var(--bg-sage);
+}
+
+.accordion-trigger[aria-expanded="true"] {
+  background-color: var(--bg-sage);
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border-sage);
+}
+
+.accordion-icon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.accordion-panel {
+  padding: 1rem 1.2rem;
+  background-color: #ffffff;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.52rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-slate);
+}
+
+.btn-sm {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Interactive Documentation Tool / Form Workspace */
+.doctool-box {
+  border: 2px solid var(--border-sage);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.doctool-step {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.doctool-step h4 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.field-group {
+  margin-bottom: 0.95rem;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+textarea.ws-input, input.ws-input, select.ws-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+textarea.ws-input:focus, input.ws-input:focus, select.ws-input:focus {
+  border-color: var(--primary);
+}
+
+.counter-bar {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.9rem 1rem;
+  border-radius: 5px;
+  margin-top: 1rem;
+}
+
+.status-msg {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: 0.5rem;
+}
+
+/* Responsive Video Wrapper */
+.video-frame {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-slate);
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+
+.video-ratio {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #0f172a;
+}
+
+.video-ratio iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hotspots Mockup (Séance 1) */
+.hotspot-stage {
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #e2e8f0;
+  margin: 1rem 0;
+}
+
+.hotspot-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #1f4e43;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspot-pin:hover, .hotspot-pin[aria-pressed="true"] {
+  background-color: #b91c1c;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.hotspot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.hotspot-detail {
+  border: 2px solid var(--primary);
+  background-color: var(--bg-sage);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.85rem 0 1.25rem 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--border-sage);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.page-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 640px) {
+  section.step-section {
+    padding: 1.1rem 1rem;
+  }
+  .hotspot-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .skip-link, .course-nav, .toc-bar, .export-toolbar, .accordion-controls, .tab-nav-footer, .page-pager {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  section.step-section {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .accordion-panel[hidden] {
+    display: block !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller directement au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="course-kicker">Séance 3 sur 5 • Durée : 2 heures (120 min)</span>
+      <h1 class="site-title">Séance 3 : Arbitrer le choix des formats médias</h1>
+      <p class="site-subtitle">Croiser représentation, structure et compétences visées selon Tony Bates (120 minutes • 5 étapes)</p>
+      <nav class="course-nav" aria-label="Navigation principale du parcours">
+        <a href="index.html" data-page-id="index" title="Présentation générale du parcours (10 h)">Accueil</a>
+        <a href="seance-1.html" data-page-id="seance-1" title="Diagnostiquer les surcharges (2 h)">Séance 1</a>
+        <a href="seance-2.html" data-page-id="seance-2" title="Sobriété éditoriale (2 h)">Séance 2</a>
+        <a href="seance-3.html" data-page-id="seance-3" aria-current="page" title="Arbitrer les formats médias (2 h)">Séance 3</a>
+        <a href="seance-4.html" data-page-id="seance-4" title="Réutiliser les REL (2 h)">Séance 4</a>
+        <a href="seance-5.html" data-page-id="seance-5" title="Atelier final de remédiation (2 h)">Séance 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Sommaire de la page">
+    <div class="container">
+      <ul class="toc-list">
+        <li class="toc-label">Accès rapide :</li>
+        <li><a href="#etape-3-1">3.1 Problématisation (15 min)</a></li><li><a href="#etape-3-2">3.2 Explorateur 4 médias (35 min)</a></li><li><a href="#etape-3-3">3.3 Activité 3.1 : 5 scénarios (35 min)</a></li><li><a href="#etape-3-4">3.4 Activité 3.2 : Reconception REL (25 min)</a></li><li><a href="#etape-3-5">3.5 Synthèse et arbre de décision (10 min)</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main-content" class="container">
+    
+<section class="step-section" id="etape-3-1">
+  <div class="step-header">
+    <h2>Étape 3.1 — Problématisation : pourquoi le média le plus léger n'est pas toujours le plus pertinent</h2>
+    <span class="duration-badge">15 minutes</span>
+  </div>
+  <div class="prose">
+    <p>Un concepteur e-learning doit éviter deux écueils symétriques : la fascination audiovisuelle (filmer systématiquement chaque cours) et le réductionnisme du « tout-texte » (bannir toute vidéo même lorsqu'il faut montrer un geste dangereux, comme la consignation électrique d'une armoire haute tension).</p>
+    <h3>Les trois axes d'analyse pédagogique de Tony Bates (2022, ch. 8, sect. 8.1.3 &amp; 8.6)</h3>
+    <ol>
+      <li><strong>Axe 1 — La représentation du contenu (concret contre abstrait) :</strong> systèmes symboliques de Salomon (1979, cité par Bates). La vidéo montre le concret et le mouvement ; le texte manipule les concepts abstraits.</li>
+      <li><strong>Axe 2 — La structure du contenu (linéarité contre simultanéité) :</strong> flux temporel séquentiel (audio, vidéo) contre exploration simultanée ou ramifiée (schéma fixe, tableau, simulation).</li>
+      <li><strong>Axe 3 — Le développement des compétences (intellectuelles, psychomotrices et affectives) :</strong> relier le format à la nature de l'apprentissage visé (Krathwohl, 2002 ; Marton &amp; Säljö, 1976, cités par Bates).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="step-section" id="etape-3-2">
+  <div class="step-header">
+    <h2>Étape 3.2 — Exploration comparative des affordances des quatre médias</h2>
+    <span class="duration-badge">35 minutes</span>
+  </div>
+  <div class="tabs-container" data-tabs id="s3-media">
+  <div class="tablist" role="tablist" aria-label="Affordances des quatre médias selon Bates">
+    <button type="button" role="tab" id="s3-media-tab-1" aria-selected="true" aria-controls="s3-media-panel-1" tabindex="0" class="tab-btn">1. Le Texte</button>
+    <button type="button" role="tab" id="s3-media-tab-2" aria-selected="false" aria-controls="s3-media-panel-2" tabindex="-1" class="tab-btn">2. L&#x27;Audio</button>
+    <button type="button" role="tab" id="s3-media-tab-3" aria-selected="false" aria-controls="s3-media-panel-3" tabindex="-1" class="tab-btn">3. La Vidéo + 6 critères</button>
+    <button type="button" role="tab" id="s3-media-tab-4" aria-selected="false" aria-controls="s3-media-panel-4" tabindex="-1" class="tab-btn">4. L&#x27;Informatique (Computing)</button>
+    <button type="button" role="tab" id="s3-media-tab-5" aria-selected="false" aria-controls="s3-media-panel-5" tabindex="-1" class="tab-btn">5. Tableau comparatif final</button>
+  </div>
+  <div role="tabpanel" id="s3-media-panel-1" aria-labelledby="s3-media-tab-1" class="tabpanel">
+    
+      <h3>1. Le texte : abstraction, argumentation et permanence (Bates, 2022, sect. 8.2)</h3>
+      <ul>
+        <li><strong>Ce que ce média permet particulièrement bien :</strong> formuler des concepts abstraits et des généralisations ; déployer une argumentation logique séquentielle ; distinguer explicitement les preuves (<em>evidence</em>) des conclusions ; offrir une permanence totale permettant la relecture, l'annotation et l'analyse critique asynchrone à un rythme choisi par l'apprenant.</li>
+        <li><strong>Objectifs pertinents :</strong> comprendre une théorie ou un cadre réglementaire ; analyser de manière critique un raisonnement ou une étude de cas écrite ; comparer des concepts ; consulter une procédure de référence stable.</li>
+        <li><strong>Limites :</strong> exige un niveau de littératie élevé ; peine à montrer un mouvement continu, une évolution dynamique en temps réel ou un geste psychomoteur complexe ; risque de décourager la lecture s'il est présenté en blocs compacts sans hiérarchie.</li>
+        <li><strong>Quand il devient superflu :</strong> lorsqu'on répète par écrit mot pour mot ce qu'un schéma clair ou un tableau comparatif montre déjà d'un seul regard, ou lorsqu'on décrit en trois pages un geste manuel qu'une courte vidéo démontre en trente secondes.</li>
+        <li><strong>Question de décision :</strong> <em>« Mon objectif demande-t-il à l'apprenant d'analyser, de comparer ou de relire à son rythme un raisonnement abstrait dont les preuves doivent rester vérifiables ? »</em></li>
+      </ul>
+    
+    <div class="tab-nav-footer">
+      <span></span>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-media-tab-2">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-media-panel-2" aria-labelledby="s3-media-tab-2" class="tabpanel" hidden>
+    
+      <h3>2. L'audio : voix, proximité et guidage visuel (Bates, 2022, sect. 8.3)</h3>
+      <ul>
+        <li><strong>Ce que ce média permet particulièrement bien :</strong> transmettre la voix humaine, l'intonation et un sentiment de proximité avec l'enseignant (Durbridge, 1984, cité par Bates) ; guider pas à pas l'observation d'un schéma, d'un graphique ou d'un objet réel sans surcharger l'écran ; faire entendre des phénomènes sonores authentiques (langues, musique, diagnostic acoustique) avec une production simple et une bande passante nettement inférieure à la vidéo (sect. 8.3.4).</li>
+        <li><strong>Objectifs pertinents :</strong> commenter et expliquer un graphique complexe ou un schéma fixe (sect. 8.3.2) ; introduire une séance ou donner un retour collectif chaleureux ; entraîner l'écoute critique ou la prononciation.</li>
+        <li><strong>Limites :</strong> défilement linéaire difficile à parcourir d'un coup d'œil sans repères écrits ; inaccessibilité totale pour les personnes sourdes ou malentendantes en l'absence de <strong>transcription textuelle intégrale</strong> ; incapacité à montrer le mouvement sans support visuel associé.</li>
+        <li><strong>Quand il devient superflu :</strong> lorsqu'une capsule audio se contente de lire à voix haute un texte déjà affiché à l'écran (redondance inutile qui ralentit la lecture).</li>
+        <li><strong>Question de décision :</strong> <em>« La voix suffit-elle à guider l'attention sur un support fixe ou à transmettre une nuance humaine sans avoir besoin d'images animées ? »</em></li>
+      </ul>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-media-tab-1">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-media-tab-3">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-media-panel-3" aria-labelledby="s3-media-tab-3" class="tabpanel" hidden>
+    
+      <h3>3. La vidéo : dynamisme, démonstration et les six critères de Bates (sect. 8.4)</h3>
+      <ul>
+        <li><strong>Ce que ce média permet particulièrement bien (sect. 8.4.1) :</strong> montrer le mouvement, les changements temporels et les phénomènes dynamiques ; rendre visibles des expériences dangereuses, coûteuses ou inaccessibles ; démontrer avec précision des gestes techniques et procédures psychomotrices ; incarner des situations humaines authentiques (langage corporel, contexte réel, portée affective).</li>
+        <li><strong>Limites (sect. 8.4.2 – 8.4.3) :</strong> coût et temps de production élevés ; difficulté de mise à jour ; consommation de bande passante nettement supérieure au texte et à l'audio ; risque de visionnage passif sans activité d'analyse associée (Activity 8.4) ; nécessité de sous-titres synchronisés et d'une alternative textuelle.</li>
+        <li><strong>Quand elle devient superflue :</strong> lorsqu'elle consiste uniquement à filmer un enseignant lisant ses diapositives (« tête parlante » ou diaporama commenté statique sans mouvement utile).</li>
+      </ul>
+      <div class="callout callout-slate">
+        <p class="callout-title">Les six critères de sélection d'une vidéo selon Tony Bates (sect. 8.4.4)</p>
+        <ol style="margin-bottom:0;">
+          <li><strong>Pertinence directe</strong> pour le sujet enseigné, sans digression accessoire.</li>
+          <li><strong>Démonstration claire</strong> d'un sujet ou d'une notion, reliée à l'objectif d'apprentissage.</li>
+          <li><strong>Format court</strong> et allant à l'essentiel (<em>short and to the point</em>).</li>
+          <li><strong>Bonne qualité de réalisation</strong> (image, présentation et son).</li>
+          <li><strong>Apport spécifique</strong> que l'enseignant ne pourrait pas produire facilement lui-même.</li>
+          <li><strong>Disponibilité légale pour une utilisation non commerciale :</strong> licence ouverte autorisant l'usage non commercial (ex. CC BY ou CC BY-NC), abonnement institutionnel ou lien officiel autorisé.</li>
+        </ol>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-media-tab-2">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-media-tab-4">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-media-panel-4" aria-labelledby="s3-media-tab-4" class="tabpanel" hidden>
+    
+      <h3>4. L'informatique (computing) : interactivité, variables et simulations (sect. 8.5)</h3>
+      <ul>
+        <li><strong>Ce que ce média permet particulièrement bien (sect. 8.5.1 – 8.5.2) :</strong> offrir une interaction bidirectionnelle authentique où l'apprenant agit sur le système ; permettre la manipulation simultanée de variables interdépendantes dans des simulations ; fournir des rétroactions immédiates et personnalisées ; déployer des parcours ramifiés de prise de décision ; soutenir la réflexivité et la collaboration (e-portfolios, espaces d'échange).</li>
+        <li><strong>Objectifs pertinents :</strong> comprendre le fonctionnement d'un système complexe à variables interdépendantes ; s'exercer à prendre des décisions professionnelles et en observer les conséquences sans risque réel.</li>
+        <li><strong>Limites (sect. 8.5.3) :</strong> coût et complexité élevés de développement et de maintenance ; risque d'obsolescence logicielle ; exigences matérielles et de bande passante plus fortes ; difficultés fréquentes d'accessibilité clavier et lecteur d'écran.</li>
+        <li><strong>Quand elle devient superflue :</strong> lorsqu'on développe une interaction lourde pour simplement faire cliquer l'apprenant afin de révéler trois phrases de texte linéaire.</li>
+        <li><strong>Question de décision :</strong> <em>« L'apprenant a-t-il besoin d'agir sur des variables, de tester des hypothèses ou de recevoir une rétroaction adaptative que ni le texte, ni l'audio, ni la vidéo ne peuvent fournir ? »</em></li>
+      </ul>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-media-tab-3">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-media-tab-5">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-media-panel-5" aria-labelledby="s3-media-tab-5" class="tabpanel" hidden>
+    
+      <h3>5. Tableau comparatif complet des quatre médias (Bates, 2022, ch. 8)</h3>
+      <div class="table-wrap" role="region" aria-label="Tableau comparatif des quatre médias" tabindex="0">
+        <table>
+          <caption>Synthèse des affordances, limites et conditions de sobriété des 4 médias</caption>
+          <thead>
+            <tr>
+              <th scope="col">Critère d'analyse</th>
+              <th scope="col">Texte</th>
+              <th scope="col">Audio</th>
+              <th scope="col">Vidéo</th>
+              <th scope="col">Informatique (Computing)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. Représentation du contenu</th>
+              <td><strong>Abstrait et conceptuel :</strong> idées générales, définitions, théories, données chiffrées.</td>
+              <td><strong>Sonore et vocal :</strong> parole humaine, intonation, langues, sons authentiques.</td>
+              <td><strong>Concret et dynamique :</strong> images animées, mouvement dans le temps, gestes.</td>
+              <td><strong>Modélisé et paramétrable :</strong> représentations multiples réagissant aux actions.</td>
+            </tr>
+            <tr>
+              <th scope="row">2. Structure du contenu</th>
+              <td><strong>Séquentielle et permanente :</strong> progression linéaire mais relecture libre instantanée.</td>
+              <td><strong>Linéaire et temporelle :</strong> déroulement continu dans le temps.</td>
+              <td><strong>Linéaire et temporelle :</strong> déroulement continu imposé par le flux.</td>
+              <td><strong>Non linéaire et simultanée :</strong> exploration libre de variables interdépendantes.</td>
+            </tr>
+            <tr>
+              <th scope="row">3. Compétences visées</th>
+              <td><strong>Intellectuelles :</strong> analyse critique, synthèse, argumentation logique.</td>
+              <td><strong>Écoute et attention guidée :</strong> compréhension orale, observation guidée d'un visuel fixe.</td>
+              <td><strong>Psychomotrices et affectives :</strong> reproduction de gestes, observation dynamique, empathie.</td>
+              <td><strong>Résolution de problèmes complexes :</strong> manipulation de variables, prise de décision.</td>
+            </tr>
+            <tr>
+              <th scope="row">4. Exigences techniques</th>
+              <td>Très faibles : affichage universel, bande passante minimale.</td>
+              <td>Faibles : microphone standard ; bande passante nettement inférieure à la vidéo.</td>
+              <td>Élevées : captation/montage soignés, bande passante importante.</td>
+              <td>Très élevées : développement, compatibilité navigateurs/mobiles, maintenance.</td>
+            </tr>
+            <tr>
+              <th scope="row">5. Conditions de sobriété</th>
+              <td>Hiérarchiser par titres courts, préserver les preuves, compléter par tableaux/schémas fixes.</td>
+              <td>Capsules courtes (≤ 3–4 min), couplées à un visuel fixe + <strong>transcription intégrale</strong>.</td>
+              <td>Réserver au mouvement/geste indispensable (6 critères de Bates) + sous-titres et activité.</td>
+              <td>Réserver à l'action sur des variables ; doubler les graphiques d'un tableau accessible.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-media-tab-4">← Onglet précédent</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-3-3">
+  <div class="step-header">
+    <h2>Étape 3.3 — Activité 3.1 : Matrice de décision sur cinq scénarios</h2>
+    <span class="duration-badge">35 minutes (20 min analyse + 15 min correction)</span>
+  </div>
+  <p class="prose">Pour chacun des cinq scénarios ci-dessous, formulez votre arbitrage en trois lignes (média retenu, rejet des alternatives, précaution de sobriété et d'accessibilité), puis dépliez les corrigés nuancés.</p>
+  <div class="tabs-container" data-tabs id="s3-scen">
+  <div class="tablist" role="tablist" aria-label="Cinq scénarios d&#x27;arbitrage médiatique">
+    <button type="button" role="tab" id="s3-scen-tab-1" aria-selected="true" aria-controls="s3-scen-panel-1" tabindex="0" class="tab-btn">Scénario 1 : Geste dangereux</button>
+    <button type="button" role="tab" id="s3-scen-tab-2" aria-selected="false" aria-controls="s3-scen-panel-2" tabindex="-1" class="tab-btn">Scénario 2 : Graphique économique</button>
+    <button type="button" role="tab" id="s3-scen-tab-3" aria-selected="false" aria-controls="s3-scen-panel-3" tabindex="-1" class="tab-btn">Scénario 3 : Texte argumentatif</button>
+    <button type="button" role="tab" id="s3-scen-tab-4" aria-selected="false" aria-controls="s3-scen-panel-4" tabindex="-1" class="tab-btn">Scénario 4 : Simulation multi-variables</button>
+    <button type="button" role="tab" id="s3-scen-tab-5" aria-selected="false" aria-controls="s3-scen-panel-5" tabindex="-1" class="tab-btn">Scénario 5 : Témoignage vécu</button>
+  </div>
+  <div role="tabpanel" id="s3-scen-panel-1" aria-labelledby="s3-scen-tab-1" class="tabpanel">
+    
+      <h3>Scénario 1 / 5 — Procédure de purge d'un circuit hydraulique sous pression</h3>
+      <p><strong>Contexte :</strong> Techniciens de maintenance industrielle intervenant sur des presses hydrauliques. Objectif : exécuter dans l'ordre exact la décompression et la purge manuelle avant ouverture de vanne (risque de jet d'huile sous haute pression). Consultation sur tablettes d'atelier en Wi-Fi interne avant atelier pratique sur machine réelle ; certains opérateurs ont un niveau de littératie académique modeste.</p>
+      <div class="field-group">
+        <label for="s3-sc1">Votre arbitrage en 3 lignes (1. Média(s) retenu(s) ; 2. Rejet des alternatives ; 3. Sobriété/accessibilité)</label>
+        <textarea id="s3-sc1" class="ws-input" rows="3" data-save-key="s3_sc1" placeholder="Ligne 1 : ...&#10;Ligne 2 : ...&#10;Ligne 3 : ..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <span></span>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-scen-tab-2">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-scen-panel-2" aria-labelledby="s3-scen-tab-2" class="tabpanel" hidden>
+    
+      <h3>Scénario 2 / 5 — Lecture critique d'une courbe d'élasticité-prix en licence</h3>
+      <p><strong>Contexte :</strong> Cours d'introduction à l'économie à distance (240 étudiants de L1). Objectif : interpréter un graphique croisant trois courbes (prix énergétique, demande court terme, demande long terme sur 10 ans) avec deux points d'inflexion. L'enseignant ne maîtrise pas le montage vidéo ; plusieurs étudiants consultent sur smartphone ou connexion rurale instable.</p>
+      <div class="field-group">
+        <label for="s3-sc2">Votre arbitrage en 3 lignes (1. Média(s) retenu(s) ; 2. Rejet des alternatives ; 3. Sobriété/accessibilité)</label>
+        <textarea id="s3-sc2" class="ws-input" rows="3" data-save-key="s3_sc2" placeholder="Ligne 1 : ...&#10;Ligne 2 : ...&#10;Ligne 3 : ..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-scen-tab-1">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-scen-tab-3">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-scen-panel-3" aria-labelledby="s3-scen-tab-3" class="tabpanel" hidden>
+    
+      <h3>Scénario 3 / 5 — Examen critique d'un arrêt juridique et d'une doctrine</h3>
+      <p><strong>Contexte :</strong> Master de droit public. Comparer deux extraits d'arrêts du Conseil d'État (600 mots chacun), identifier la rupture d'interprétation sur le principe de proportionnalité et rédiger une note argumentée de 2 pages. L'enseignante envisageait une vidéo de 25 minutes où elle lirait les deux arrêts à voix haute.</p>
+      <div class="field-group">
+        <label for="s3-sc3">Votre arbitrage en 3 lignes (1. Média(s) retenu(s) ; 2. Rejet des alternatives ; 3. Sobriété/accessibilité)</label>
+        <textarea id="s3-sc3" class="ws-input" rows="3" data-save-key="s3_sc3" placeholder="Ligne 1 : ...&#10;Ligne 2 : ...&#10;Ligne 3 : ..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-scen-tab-2">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-scen-tab-4">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-scen-panel-4" aria-labelledby="s3-scen-tab-4" class="tabpanel" hidden>
+    
+      <h3>Scénario 4 / 5 — Gestion de l'équilibre écologique d'un bassin versant</h3>
+      <p><strong>Contexte :</strong> Formation d'ingénieurs agronomes. Comprendre comment 4 variables interdépendantes (prélèvements d'irrigation, assolement, couverture végétale, pluviométrie) déterminent simultanément le débit d'étiage et les nitrates sur 5 ans. Les étudiants doivent tester des scénarios d'arbitrage et observer les effets combinés en temps réel.</p>
+      <div class="field-group">
+        <label for="s3-sc4">Votre arbitrage en 3 lignes (1. Média(s) retenu(s) ; 2. Rejet des alternatives ; 3. Sobriété/accessibilité)</label>
+        <textarea id="s3-sc4" class="ws-input" rows="3" data-save-key="s3_sc4" placeholder="Ligne 1 : ...&#10;Ligne 2 : ...&#10;Ligne 3 : ..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-scen-tab-3">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s3-scen-tab-5">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s3-scen-panel-5" aria-labelledby="s3-scen-tab-5" class="tabpanel" hidden>
+    
+      <h3>Scénario 5 / 5 — Retour d'expérience d'une patiente partenaire sur l'annonce diagnostique</h3>
+      <p><strong>Contexte :</strong> Diplôme universitaire pour internes en médecine et cadres infirmiers. Développer une compétence affective et relationnelle (empathie, écoute active) à partir du témoignage authentique de 4 minutes d'une patiente partenaire. Arbitrage entre capsule audio seule et vidéo sobre en plan fixe.</p>
+      <div class="field-group">
+        <label for="s3-sc5">Votre arbitrage en 3 lignes (1. Média(s) retenu(s) ; 2. Rejet des alternatives ; 3. Sobriété/accessibilité)</label>
+        <textarea id="s3-sc5" class="ws-input" rows="3" data-save-key="s3_sc5" placeholder="Ligne 1 : ...&#10;Ligne 2 : ...&#10;Ligne 3 : ..."></textarea>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s3-scen-tab-4">← Onglet précédent</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+
+  <h3>Analyses corrigées et conditions de bascule par scénario (15 min)</h3>
+  <div class="accordion-controls">
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-expand-all="s3-acc">Tout déplier</button>
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-collapse-all="s3-acc">Tout replier</button>
+</div>
+<div class="accordion-group" id="s3-acc">
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s3-acc-btn-1" aria-expanded="false" aria-controls="s3-acc-panel-1">
+        <span>Corrigé Scénario 1 — Geste de sécurité dangereux (Vidéo démonstrative courte + fiche mémo)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s3-acc-panel-1" role="region" aria-labelledby="s3-acc-btn-1" hidden>
+      
+      <p><strong>1. Arbitrage recommandé :</strong> Une <strong>courte vidéo démonstrative ciblée (2 à 3 minutes maximum)</strong> filmée en gros plan sur les vannes et le manomètre, complétée par une <strong>fiche récapitulative fixe illustrée</strong>.</p>
+      <p><strong>2. Justification :</strong> L'objectif vise une <strong>compétence psychomotrice critique</strong> sur un phénomène dynamique (Bates, sect. 8.4.1). Le texte seul ne montre pas la posture des mains ni le sifflement de purge ; l'audio seul ne montre pas l'espace physique ; la simulation 3D est disproportionnée avant un atelier sur machine réelle.</p>
+      <p><strong>3. Condition de bascule :</strong> Si l'atelier pratique sur machine était supprimé (formation 100 % à distance), une simulation interactive de procédure deviendrait pertinente.</p>
+      <p><strong>4. Sobriété et accessibilité :</strong> Supprimer tout générique, ajouter des sous-titres décrivant aussi les repères sonores et fournir une alternative textuelle à la fiche mémo.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s3-acc-btn-2" aria-expanded="false" aria-controls="s3-acc-panel-2">
+        <span>Corrigé Scénario 2 — Graphique économique (Visuel fixe haute lisibilité + capsule audio commentée)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s3-acc-panel-2" role="region" aria-labelledby="s3-acc-btn-2" hidden>
+      
+      <p><strong>1. Arbitrage recommandé :</strong> Un <strong>graphique fixe structuré</strong> (repères numérotés 1, 2, 3) associé à une <strong>courte capsule audio commentée (3 à 4 minutes)</strong> et sa <strong>transcription textuelle intégrale</strong>.</p>
+      <p><strong>2. Justification :</strong> L'image fixe présente simultanément les trois courbes, tandis que la voix guide pas à pas le regard sans obliger l'étudiant à quitter le graphique des yeux (Bates, sect. 8.3.2), tout en consommant très peu de bande passante en zone rurale (sect. 8.3.4).</p>
+      <p><strong>3. Condition de bascule :</strong> S'il fallait faire construire dynamiquement les courbes en modifiant l'élasticité-prix, un outil graphique interactif (<em>computing</em>) se justifierait.</p>
+      <p><strong>4. Sobriété et accessibilité :</strong> Différencier les courbes par des motifs de traits (plein, tirets, pointillés) et non par la seule couleur, et fournir la transcription intégrale.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s3-acc-btn-3" aria-expanded="false" aria-controls="s3-acc-panel-3">
+        <span>Corrigé Scénario 3 — Texte argumentatif juridique (Texte hiérarchisé + tableau comparatif fixe)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s3-acc-panel-3" role="region" aria-labelledby="s3-acc-btn-3" hidden>
+      
+      <p><strong>1. Arbitrage recommandé :</strong> Un <strong>support textuel structuré</strong> présentant les deux extraits annotés + un <strong>tableau comparatif fixe</strong> opposant les critères des deux arrêts.</p>
+      <p><strong>2. Justification :</strong> Seul le texte écrit offre la <strong>permanence</strong> indispensable pour relire plusieurs fois une phrase juridique complexe et confronter les preuves aux conclusions (Bates, sect. 8.2.1.2). Une vidéo de 25 minutes lisant les arrêts à voix haute imposerait un rythme lent et superflu.</p>
+      <p><strong>3. Condition de bascule :</strong> Pour analyser la rhétorique d'une plaidoirie orale en salle d'audience, un extrait audio ou vidéo d'audience réelle deviendrait pertinent.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s3-acc-btn-4" aria-expanded="false" aria-controls="s3-acc-panel-4">
+        <span>Corrigé Scénario 4 — Bassin versant (Simulation interactive paramétrable + guide textuel)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s3-acc-panel-4" role="region" aria-labelledby="s3-acc-btn-4" hidden>
+      
+      <p><strong>1. Arbitrage recommandé :</strong> Une <strong>simulation interactive légère (<em>computing</em>)</strong> à 4 curseurs paramétrables avec graphique actualisé en temps réel et protocole écrit d'expérimentation.</p>
+      <p><strong>2. Justification :</strong> Archétype de l'affordance unique de l'informatique (Bates, sect. 8.5.2) : tester des relations non linéaires entre variables interdépendantes avec rétroaction immédiate.</p>
+      <p><strong>3. Condition de bascule :</strong> Si l'objectif se limitait à comparer deux relevés historiques déjà mesurés, un tableau fixe et un graphique commenté suffiraient.</p>
+      <p><strong>4. Sobriété et accessibilité :</strong> Calculs légers sans moteur 3D inutile, navigation clavier complète et tableau chiffré actualisé lisible par lecteur d'écran.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s3-acc-btn-5" aria-expanded="false" aria-controls="s3-acc-panel-5">
+        <span>Corrigé Scénario 5 — Témoignage vécu (Comparaison Audio vs Vidéo sobre)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s3-acc-panel-5" role="region" aria-labelledby="s3-acc-btn-5" hidden>
+      
+      <p><strong>1. Deux options défendables :</strong> <strong>Option A (privilégiée en sobriété) :</strong> capsule audio authentique de 4 min + transcription intégrale. <strong>Option B :</strong> captation vidéo sobre en plan fixe rapproché + sous-titres synchronisés.</p>
+      <p><strong>2. Analyse :</strong> L'audio seul porte directement les inflexions et silences de la voix (sect. 8.3.2) tout en préservant l'intimité souhaitée par la patiente ; la vidéo sobre ajoute l'observation du visage et du langage non verbal (sect. 8.4.1). Le texte seul ferait perdre la charge affective de la voix.</p>
+      <p><strong>3. Condition de bascule :</strong> Si l'anonymat visuel est requis, l'audio seul s'impose ; si l'analyse porte sur les postures non verbales d'une consultation simulée, la vidéo devient indispensable.</p>
+    
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-3-4">
+  <div class="step-header">
+    <h2>Étape 3.4 — Activité 3.2 : Reconception sobre d'une vidéo pédagogique (REL UCLouvain)</h2>
+    <span class="duration-badge">25 minutes • Livrable 3</span>
+  </div>
+  <div class="prose">
+    <p>Dans cet atelier pratique, vous travaillez à partir d'une <strong>véritable Ressource Éducative Libre (REL)</strong> publiée par le Louvain Learning Lab (UCLouvain) sous licence <strong>Creative Commons CC BY-NC-SA</strong> : <em>Structurer et segmenter le scénario d'apprentissage de votre cours</em> (Damien Vellut, 2018, 6 min 23 s). Cette vidéo expose 2 mécanismes cognitifs et 4 principes de structuration sur un flux linéaire continu sans geste technique : votre objectif est de la reconcevoir en un <strong>schéma fixe unique</strong>, une <strong>capsule audio de 3 minutes maximum</strong> et sa <strong>transcription intégrale accessible</strong>.</p>
+  </div>
+
+  <div class="video-frame">
+    <div class="video-ratio">
+      <iframe src="https://www.youtube-nocookie.com/embed/FRHUhc_enMg" title="Structurer et segmenter le scénario d'apprentissage de votre cours — Louvain Learning Lab (CC BY-NC-SA)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p style="margin:0.65rem 0 0.3rem 0;font-size:0.9rem;"><strong>Source et licence :</strong> Vellut, D. (2018). <em>Structurer et segmenter votre scénario d'apprentissage</em>. Louvain Learning Lab, UCLouvain. Licence <strong>CC BY-NC-SA</strong>. Lien direct : <a href="https://www.youtube.com/watch?v=FRHUhc_enMg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=FRHUhc_enMg</a></p>
+    <p style="margin:0;font-size:0.86rem;color:var(--text-muted);"><em>Astuce :</em> Sur YouTube, cliquez sur « … Plus » puis « Afficher la transcription » pour consulter le texte horodaté complet.</p>
+  </div>
+
+  <div class="callout callout-slate">
+    <p class="callout-title">Trame séquentielle et repères horodatés de la vidéo (6 min 23 s)</p>
+    <ul style="margin-bottom:0;">
+      <li><strong>[00:00:16] Accroche :</strong> devinette sur le cerveau humain (poids, neurones, consommation énergétique).</li>
+      <li><strong>[00:01:01] Fondement 1 — La mémoire de travail :</strong> rôle de mémoire tampon (Baddeley et Mayer), métaphore de l'entonnoir et surcharge cognitive.</li>
+      <li><strong>[00:02:16] Fondement 2 — La courbe de l'oubli :</strong> travaux d'Hermann Ebbinghaus (1885) montrant ~40 % d'oubli après 20 minutes et ~80 % après 30 jours sans consolidation.</li>
+      <li><strong>[00:03:00] Piste 1 — Structurer en arborescence :</strong> organiser du général au particulier en modules et sous-modules digestes.</li>
+      <li><strong>[00:03:31] Piste 2 — Distribuer séquentiellement :</strong> une seule idée principale à la fois par capsule ou écran.</li>
+      <li><strong>[00:03:57] Piste 3 — Associer visuel et verbal :</strong> principe multimédia de Richard Mayer (visuel + verbal favorise davantage le rappel qu'un canal unique).</li>
+      <li><strong>[00:04:46] Piste 4 — Réactiver régulièrement :</strong> 3 à 5 réactivations espacées (exercices, feedbacks, échanges) pour ancrer en mémoire à long terme.</li>
+      <li><strong>[00:05:37] Clôture et licence :</strong> renvoi vers le <em>Carnet de l'enseignant</em> de l'UCLouvain et mention CC BY-NC-SA.</li>
+    </ul>
+  </div>
+
+  <div class="doctool-box" id="s3-doctool">
+    <h3>Outil de reconception sobre — Livrable 3 (Séance 3)</h3>
+
+    <div class="doctool-step">
+      <h4>Production 1 — Description du schéma fixe unique</h4>
+      <div class="field-group">
+        <label for="s3-p1">1. Message central, organisation spatiale (2 colonnes / flèches causales), textes lisibles sans audio et mention CC BY-NC-SA</label>
+        <textarea id="s3-p1" class="ws-input" rows="5" data-save-key="s3_p1" data-counter="s3-c1" placeholder="Message central : ...&#10;Colonne gauche (2 limites mémoire) → Colonne droite (4 règles) + mention CC BY-NC-SA..."></textarea>
+        <div class="counter-bar" id="s3-c1">0 mot</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Production 2 — Conducteur de la capsule audio (3 minutes maximum, ~380 à 420 mots)</h4>
+      <p class="field-hint">Intégrez entre crochets <code>[Regardez...]</code> les repères de guidage visuel vers votre schéma fixe. Ne lisez pas mot à mot le texte du schéma.</p>
+      <div class="field-group">
+        <label for="s3-p2">2. Texte prononçable au microphone avec repères de guidage visuel</label>
+        <textarea id="s3-p2" class="ws-input" rows="8" data-save-key="s3_p2" data-counter="s3-c2" data-min-words="350" data-max-words="430" data-speak-rate="140" placeholder="Bonjour. Pour qu'un cours en ligne soit réellement retenu... [Regardez la colonne de gauche du schéma]..."></textarea>
+        <div class="counter-bar" id="s3-c2">0 mot (cible : 350 à 430 mots)</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Production 3 — Transcription textuelle intégrale et accessible (Bates, sect. 8.3.4)</h4>
+      <div class="field-group">
+        <label for="s3-p3">3. Transcription intégrale incluant la description d'ensemble du schéma et l'attribution CC BY-NC-SA</label>
+        <textarea id="s3-p3" class="ws-input" rows="6" data-save-key="s3_p3" data-counter="s3-c3" placeholder="[Description d'ensemble du schéma : ...] Texte intégral de la narration... Source adaptée : Vellut, D. (2018), UCLouvain, CC BY-NC-SA."></textarea>
+        <div class="counter-bar" id="s3-c3">0 mot</div>
+      </div>
+    </div>
+
+    <div class="export-toolbar">
+      <button type="button" class="btn" onclick="exportDeliverable('s3-doctool', 'Livrable3_Reconception_Sobre_Seance3', 'Livrable 3 — Dossier de reconception sobre d une vidéo pédagogique (Séance 3)', 's3-export-status')">Télécharger mon dossier (.doc)</button>
+      <button type="button" class="btn btn-secondary" onclick="copyDeliverable('s3-doctool', 'Livrable 3 — Dossier de reconception sobre d une vidéo pédagogique (Séance 3)', 's3-export-status')">Tout copier dans le presse-papiers</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimer / PDF</button>
+      <button type="button" class="btn btn-secondary" data-toggle-target="s3-corrige-modele" aria-expanded="false">Afficher / masquer le corrigé modèle et le schéma SVG</button>
+    </div>
+    <p class="status-msg" id="s3-export-status" aria-live="polite"></p>
+
+    <div id="s3-corrige-modele" class="callout" style="margin-top:1rem;" hidden>
+      <p class="callout-title">Corrigé modèle intégral — Reconception sobre de la vidéo UCLouvain (2 min 45 s / 398 mots)</p>
+      <div style="margin:0.85rem 0;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="svgS3Title svgS3Desc" style="max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px;background:#ffffff;">
+  <title id="svgS3Title">Schéma fixe modèle — Structurer et segmenter un cours selon le fonctionnement de la mémoire</title>
+  <desc id="svgS3Desc">Schéma synoptique en deux colonnes : à gauche deux limites naturelles de la mémoire (mémoire de travail limitée selon Baddeley et Mayer, courbe de l'oubli rapide selon Ebbinghaus 1885 avec 40 pour cent d'oubli après 20 minutes et 80 pour cent après 30 jours) ; à droite quatre règles de scénarisation pédagogique (arborescence, distribution séquentielle d'une idée par support, association visuel et verbal selon Mayer, et 3 à 5 réactivations régulières). Adaptation sous licence CC BY-NC-SA d'après Damien Vellut (2018), Louvain Learning Lab, UCLouvain.</desc>
+  <rect x="0" y="0" width="960" height="440" fill="#fafcfb"/>
+  <rect x="0" y="0" width="960" height="46" fill="#1e3a5f"/>
+  <text x="480" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">Structurer et segmenter un cours selon le fonctionnement de la mémoire</text>
+
+  <!-- Colonne Gauche -->
+  <rect x="24" y="64" width="380" height="325" rx="6" fill="#f1f6f4" stroke="#1f4e43" stroke-width="2"/>
+  <rect x="24" y="64" width="380" height="36" rx="6" fill="#1f4e43"/>
+  <text x="214" y="87" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">1. Deux limites naturelles de la mémoire</text>
+
+  <rect x="40" y="114" width="348" height="122" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="54" y="138" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1f4e43">Mémoire de travail limitée (Baddeley &amp; Mayer)</text>
+  <text x="54" y="160" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Fonctionne comme un entonnoir à capacité réduite.</text>
+  <text x="54" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Un afflux simultané d'informations crée un blocage :</text>
+  <text x="66" y="199" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">→ Surcharge cognitive et arrêt du traitement.</text>
+
+  <rect x="40" y="250" width="348" height="124" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="54" y="274" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1f4e43">Courbe de l'oubli rapide (Ebbinghaus, 1885)</text>
+  <text x="54" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Sans consolidation active après la découverte :</text>
+  <text x="54" y="317" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">• ~40 % d'oubli après 20 minutes</text>
+  <text x="54" y="337" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">• ~80 % d'oubli après 30 jours</text>
+
+  <!-- Flèches centrales -->
+  <line x1="406" y1="175" x2="462" y2="175" stroke="#1f4e43" stroke-width="3"/>
+  <polygon points="462,169 474,175 462,181" fill="#1f4e43"/>
+  <line x1="406" y1="312" x2="462" y2="312" stroke="#1f4e43" stroke-width="3"/>
+  <polygon points="462,306 474,312 462,318" fill="#1f4e43"/>
+
+  <!-- Colonne Droite -->
+  <rect x="478" y="64" width="458" height="325" rx="6" fill="#f4f7fa" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="478" y="64" width="458" height="36" rx="6" fill="#1e3a5f"/>
+  <text x="707" y="87" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">2. Quatre règles de scénarisation pédagogique</text>
+
+  <rect x="494" y="112" width="426" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="508" y="134" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e3a5f">Règle 1 — Structurer en arborescence</text>
+  <text x="508" y="154" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Organiser du général au particulier (modules → sous-modules digestes).</text>
+
+  <rect x="494" y="178" width="426" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="508" y="200" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e3a5f">Règle 2 — Distribuer séquentiellement</text>
+  <text x="508" y="220" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Ne présenter qu'une seule idée principale par capsule ou écran.</text>
+
+  <rect x="494" y="244" width="426" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="508" y="266" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e3a5f">Règle 3 — Associer visuel et verbal (Richard Mayer)</text>
+  <text x="508" y="286" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Combiner un schéma fixe synthétique et une explication orale complémentaire.</text>
+
+  <rect x="494" y="314" width="426" height="60" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="508" y="336" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#0f766e">Règle 4 — Réactiver régulièrement</text>
+  <text x="508" y="356" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Planifier 3 à 5 réactivations espacées (exercices, feedbacks, échanges).</text>
+
+  <text x="480" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#475569">Adaptation pédagogique sous licence CC BY-NC-SA d'après Damien Vellut (2018), Louvain Learning Lab, UCLouvain.</text>
+</svg>
+      </div>
+      <h4>Conducteur audio modèle (398 mots — durée estimée : 2 min 45 s)</h4>
+      <p><strong>[00:00 – 00:40]</strong> Bonjour. Pour qu'un cours en ligne soit réellement retenu par vos apprenants, sa structure doit s'adapter au fonctionnement naturel de leur mémoire. <em>[Regardez la colonne de gauche du schéma intitulée « Deux limites naturelles de la mémoire ».]</em> D'abord, comme l'ont montré Baddeley et Mayer, notre mémoire de travail agit comme un entonnoir : si l'on verse trop d'informations en même temps, un bouchon se forme et bloque l'apprentissage, c'est la surcharge cognitive. Ensuite, les travaux d'Hermann Ebbinghaus montrent que nous oublions naturellement très vite : près de 40 % des informations disparaissent après vingt minutes, et jusqu'à 80 % au bout de trente jours.</p>
+      <p><strong>[00:40 – 01:55]</strong> <em>[Suivez maintenant les flèches vers les trois premières règles dans la colonne de droite.]</em> Pour éviter d'engorger la mémoire de travail, appliquez trois principes simples. Premièrement, <em>[observez la Règle 1]</em>, construisez votre cours comme une arborescence logique : partez toujours de la vue d'ensemble avant d'aborder les détails, en découpant vos chapitres en unités courtes. Deuxièmement, <em>[descendez sur la Règle 2]</em>, ne traitez qu'une seule idée principale par support : mieux vaut laisser l'apprenant sur sa faim que de noyer votre message sous des détails secondaires. Troisièmement, <em>[regardez la Règle 3]</em>, appuyez-vous sur le principe multimédia de Richard Mayer : les études montrent que l'on mémorise nettement mieux lorsque l'information combine un repère visuel et une explication verbale plutôt qu'un seul canal.</p>
+      <p><strong>[01:55 – 02:45]</strong> <em>[Observez enfin la Règle 4 en bas à droite, reliée à la courbe de l'oubli.]</em> Rendre un contenu digeste ne suffit pas pour qu'il s'ancre dans la mémoire à long terme. Il faut obligatoirement programmer des réactivations régulières : exercices d'application, retours formatifs ou discussions entre pairs. Les recherches indiquent qu'il faut généralement trois à cinq réactivations espacées pour stabiliser durablement un apprentissage. En articulant ces quatre règles sur une structure visuelle claire comme celle-ci, vous concevez des parcours à la fois plus efficaces et plus sobres.</p>
+      <p style="margin-bottom:0;"><strong>Mention d'attribution obligatoire (CC BY-NC-SA) :</strong> Ressource adaptée de Damien Vellut (2018), <em>Structurer et segmenter votre scénario d'apprentissage</em>, Louvain Learning Lab, UCLouvain (<a href="https://youtu.be/FRHUhc_enMg" target="_blank" rel="noopener noreferrer">https://youtu.be/FRHUhc_enMg</a>), partagée selon les mêmes conditions sous licence CC BY-NC-SA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="step-section" id="etape-3-5">
+  <div class="step-header">
+    <h2>Étape 3.5 — Synthèse et arbre de décision médiatique</h2>
+    <span class="duration-badge">10 minutes</span>
+  </div>
+  <div class="callout callout-slate">
+    <p class="callout-title">Arbre de décision en quatre étapes pour arbitrer le choix d'un média</p>
+    <ol style="margin-bottom:0;">
+      <li><strong>Étape A — L'objectif exige-t-il que l'apprenant modifie plusieurs variables ou teste des hypothèses en temps réel ?</strong><br>→ <strong>OUI :</strong> Dispositif informatique interactif léger (<em>computing</em>), doublé d'un tableau de données accessibles. | <strong>NON :</strong> Passer à l'Étape B.</li>
+      <li><strong>Étape B — L'objectif exige-t-il de voir un mouvement continu, un geste technique, une évolution temporelle ou une situation humaine incarnée ?</strong><br>→ <strong>OUI :</strong> Vérifier les <strong>6 critères de Bates (sect. 8.4.4)</strong> et choisir une vidéo courte sous-titrée avec activité. | <strong>NON :</strong> Passer à l'Étape C.</li>
+      <li><strong>Étape C — L'apprenant doit-il explorer un graphique complexe, un schéma spatial ou entendre une voix humaine ?</strong><br>→ <strong>OUI :</strong> Combiner un <strong>visuel fixe annoté</strong> avec une <strong>capsule audio courte (≤ 3–4 min)</strong> et sa <strong>transcription intégrale</strong>. | <strong>NON :</strong> Passer à l'Étape D.</li>
+      <li><strong>Étape D — L'objectif porte-t-il sur l'analyse critique d'un raisonnement abstrait ou d'une comparaison de critères ?</strong><br>→ <strong>OUI :</strong> Privilégier un <strong>texte structuré hiérarchisé</strong> complété par un <strong>tableau comparatif fixe</strong>.</li>
+    </ol>
+  </div>
+  <div class="action-banner">
+    <strong>Transition vers la Séance 4 :</strong> Avant même de produire un nouveau support, la démarche la plus sobre consiste à réutiliser et encadrer une ressource ouverte existante — comme vous venez de le faire avec la vidéo sous licence CC BY-NC-SA de l'UCLouvain.
+  </div>
+</section>
+
+    
+    <nav class="page-pager" aria-label="Navigation entre les séances">
+      <a class="btn btn-secondary" href="seance-2.html" data-page-id="seance-2">← Séance 2 : Sobriété éditoriale (2 h)</a>
+      <a class="btn" href="seance-4.html" data-page-id="seance-4">Séance 4 : Réutiliser les REL (2 h) →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.4rem;"><strong>Parcours :</strong> Sobriété éditoriale et éco-conception des dispositifs e-learning (10 heures • 5 séances • Accès libre sans compte).</p>
+      <p style="margin-bottom: 0;"><strong>Référence théorique principale :</strong> Bates, A. W. (Tony) (2022), <em>Teaching in a Digital Age: Third Edition – General</em>, BCcampus / Pressbooks (<a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a>), chapitres 8 et 11, sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+(function() {
+  // Optional Google Sites page URL override map (leave empty for local relative links)
+  var GSITES_URLS = {
+    "index": "",
+    "seance-1": "",
+    "seance-2": "",
+    "seance-3": "",
+    "seance-4": "",
+    "seance-5": ""
+  };
+
+  document.querySelectorAll("a[data-page-id]").forEach(function(link) {
+    var pid = link.getAttribute("data-page-id");
+    if (GSITES_URLS[pid]) {
+      link.setAttribute("href", GSITES_URLS[pid]);
+      link.setAttribute("target", "_top");
+    }
+  });
+
+  // Safe sessionStorage helper (never fails inside sandboxed iframes)
+  var store = {
+    get: function(k) {
+      try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function(k, v) {
+      try { window.sessionStorage.setItem(k, v); } catch (e) {}
+    }
+  };
+
+  // Restore saved workspace inputs
+  document.querySelectorAll(".ws-input[data-save-key]").forEach(function(el) {
+    var saved = store.get(el.getAttribute("data-save-key"));
+    if (saved !== null) {
+      el.value = saved;
+    }
+    el.addEventListener("input", function() {
+      store.set(el.getAttribute("data-save-key"), el.value);
+      updateWordCounter(el);
+    });
+    updateWordCounter(el);
+  });
+
+  function updateWordCounter(el) {
+    var counterId = el.getAttribute("data-counter");
+    if (!counterId) return;
+    var target = document.getElementById(counterId);
+    if (!target) return;
+    var txt = el.value.trim();
+    var words = txt ? txt.split(/\s+/).length : 0;
+    var minW = el.getAttribute("data-min-words");
+    var maxW = el.getAttribute("data-max-words");
+    var speak = el.getAttribute("data-speak-rate");
+    var info = words + " mot" + (words > 1 ? "s" : "");
+    if (minW && maxW) {
+      info += " (cible : " + minW + " à " + maxW + " mots)";
+    } else if (maxW) {
+      info += " (maximum conseillé : " + maxW + " mots)";
+    }
+    if (speak && words > 0) {
+      var secs = Math.round((words / parseFloat(speak)) * 60);
+      var m = Math.floor(secs / 60);
+      var s = secs % 60;
+      info += " • durée orale estimée : ~" + m + " min " + (s < 10 ? "0" : "") + s + " s";
+    }
+    target.textContent = info;
+  }
+
+  // Accessible Tabs
+  document.querySelectorAll("[data-tabs]").forEach(function(tabGroup) {
+    var tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
+    var panels = Array.from(tabGroup.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, focusTab) {
+      tabs.forEach(function(t) {
+        var selected = (t === tab);
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach(function(p) {
+        var show = (p.id === tab.getAttribute("aria-controls"));
+        if (show) {
+          p.removeAttribute("hidden");
+        } else {
+          p.setAttribute("hidden", "");
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+
+    tabs.forEach(function(tab, idx) {
+      tab.addEventListener("click", function() {
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", function(e) {
+        var newIdx = null;
+        if (e.key === "ArrowRight") newIdx = (idx + 1) % tabs.length;
+        if (e.key === "ArrowLeft") newIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") newIdx = 0;
+        if (e.key === "End") newIdx = tabs.length - 1;
+        if (newIdx !== null) {
+          e.preventDefault();
+          activateTab(tabs[newIdx], true);
+        }
+      });
+    });
+
+    tabGroup.querySelectorAll("[data-tab-jump]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetId = btn.getAttribute("data-tab-jump");
+        var targetTab = tabs.find(function(t) { return t.id === targetId; });
+        if (targetTab) {
+          activateTab(targetTab, true);
+          tabGroup.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  });
+
+  // Accessible Accordions
+  document.querySelectorAll(".accordion-trigger").forEach(function(trigger) {
+    trigger.addEventListener("click", function() {
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+      var icon = trigger.querySelector(".accordion-icon");
+      if (icon) icon.textContent = expanded ? "+" : "−";
+      if (panel) {
+        if (expanded) panel.setAttribute("hidden", "");
+        else panel.removeAttribute("hidden");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-expand-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-expand-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "true");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "−";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.removeAttribute("hidden");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-collapse-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-collapse-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "false");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "+";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.setAttribute("hidden", "");
+      });
+    });
+  });
+
+  // Toggleable reveal blocks
+  document.querySelectorAll("[data-toggle-target]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = document.getElementById(btn.getAttribute("data-toggle-target"));
+      if (!target) return;
+      var isHidden = target.hasAttribute("hidden");
+      if (isHidden) {
+        target.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        target.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Global Export / Copy Helper for Documentation Tools
+  window.exportDeliverable = function(containerId, filenameBase, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var htmlParts = [
+      "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>" + escapeHtml(docTitle) + "</title>",
+      "<style>body{font-family:Arial,sans-serif;line-height:1.5;color:#1e293b;max-width:750px;margin:20px auto;}h1{color:#1f4e43;border-bottom:2px solid #1f4e43;padding-bottom:6px;}h2{color:#1e3a5f;margin-top:18px;}.box{border:1px solid #cbd5e1;padding:10px;background:#f8fafc;white-space:pre-wrap;}</style></head><body>",
+      "<h1>" + escapeHtml(docTitle) + "</h1>",
+      "<p><em>Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning — Date : " + new Date().toLocaleDateString("fr-FR") + "</em></p>"
+    ];
+
+    var fields = container.querySelectorAll(".ws-input");
+    fields.forEach(function(f, index) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (index + 1));
+      var val = f.value.trim() || "[Non renseigné]";
+      htmlParts.push("<h2>" + escapeHtml(labelText) + "</h2>");
+      htmlParts.push("<div class='box'>" + escapeHtml(val).replace(/\n/g, "<br>") + "</div>");
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      htmlParts.push("<h2>Matrice de réallocation des modalités et médias</h2>");
+      htmlParts.push("<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;width:100%;font-size:12px;'><tr><th>Objectif / Activité</th><th>Modalité initiale</th><th>Média initial</th><th>Problème</th><th>Modalité proposée</th><th>Média proposé</th><th>Justification</th></tr>");
+      matrixRows.forEach(function(tr) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        htmlParts.push("<tr>" + cells.map(function(c) { return "<td>" + escapeHtml(c) + "</td>"; }).join("") + "</tr>");
+      });
+      htmlParts.push("</table>");
+    }
+
+    htmlParts.push("</body></html>");
+    var fullHtml = htmlParts.join("\n");
+
+    try {
+      var blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filenameBase + ".doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      if (statusEl) {
+        statusEl.textContent = "Fichier « " + filenameBase + ".doc » généré. Si votre navigateur bloque le téléchargement dans un cadre intégré, utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    } catch (e) {
+      if (statusEl) {
+        statusEl.textContent = "Téléchargement direct restreint par ce navigateur : utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    }
+  };
+
+  window.copyDeliverable = function(containerId, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var lines = [docTitle.toUpperCase(), "Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning", "===================================================================="];
+    container.querySelectorAll(".ws-input").forEach(function(f, idx) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (idx + 1));
+      lines.push("\n" + labelText + "\n" + (f.value.trim() || "[Non renseigné]"));
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      lines.push("\nMATRICE DE RÉALLOCATION :");
+      matrixRows.forEach(function(tr, rIdx) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        lines.push("Ligne " + (rIdx + 1) + " : " + cells.join(" | "));
+      });
+    }
+
+    var textToCopy = lines.join("\n");
+
+    function fallbackCopy(str) {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Impossible d'accéder automatiquement au presse-papiers. Utilisez le bouton « Imprimer / Enregistrer en PDF ».";
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(function() {
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      }).catch(function() {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();
+
+</script>
+</body>
+</html>

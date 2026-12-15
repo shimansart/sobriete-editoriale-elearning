@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="svgS3Title svgS3Desc" style="max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px;background:#ffffff;">
+  <title id="svgS3Title">Schéma fixe modèle — Structurer et segmenter un cours selon le fonctionnement de la mémoire</title>
+  <desc id="svgS3Desc">Schéma synoptique en deux colonnes : à gauche deux limites naturelles de la mémoire (mémoire de travail limitée selon Baddeley et Mayer, courbe de l'oubli rapide selon Ebbinghaus 1885 avec 40 pour cent d'oubli après 20 minutes et 80 pour cent après 30 jours) ; à droite quatre règles de scénarisation pédagogique (arborescence, distribution séquentielle d'une idée par support, association visuel et verbal selon Mayer, et 3 à 5 réactivations régulières). Adaptation sous licence CC BY-NC-SA d'après Damien Vellut (2018), Louvain Learning Lab, UCLouvain.</desc>
+  <rect x="0" y="0" width="960" height="440" fill="#fafcfb"/>
+  <rect x="0" y="0" width="960" height="46" fill="#1e3a5f"/>
+  <text x="480" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">Structurer et segmenter un cours selon le fonctionnement de la mémoire</text>
+
+  <!-- Colonne Gauche -->
+  <rect x="24" y="64" width="380" height="325" rx="6" fill="#f1f6f4" stroke="#1f4e43" stroke-width="2"/>
+  <rect x="24" y="64" width="380" height="36" rx="6" fill="#1f4e43"/>
+  <text x="214" y="87" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">1. Deux limites naturelles de la mémoire</text>
+
+  <rect x="40" y="114" width="348" height="122" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="54" y="138" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1f4e43">Mémoire de travail limitée (Baddeley &amp; Mayer)</text>
+  <text x="54" y="160" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Fonctionne comme un entonnoir à capacité réduite.</text>
+  <text x="54" y="180" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">• Un afflux simultané d'informations crée un blocage :</text>
+  <text x="66" y="199" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">→ Surcharge cognitive et arrêt du traitement.</text>
+
+  <rect x="40" y="250" width="348" height="124" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="54" y="274" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1f4e43">Courbe de l'oubli rapide (Ebbinghaus, 1885)</text>
+  <text x="54" y="296" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#1e293b">Sans consolidation active après la découverte :</text>
+  <text x="54" y="317" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">• ~40 % d'oubli après 20 minutes</text>
+  <text x="54" y="337" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">• ~80 % d'oubli après 30 jours</text>
+
+  <!-- Flèches centrales -->
+  <line x1="406" y1="175" x2="462" y2="175" stroke="#1f4e43" stroke-width="3"/>
+  <polygon points="462,169 474,175 462,181" fill="#1f4e43"/>
+  <line x1="406" y1="312" x2="462" y2="312" stroke="#1f4e43" stroke-width="3"/>
+  <polygon points="462,306 474,312 462,318" fill="#1f4e43"/>
+
+  <!-- Colonne Droite -->
+  <rect x="478" y="64" width="458" height="325" rx="6" fill="#f4f7fa" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="478" y="64" width="458" height="36" rx="6" fill="#1e3a5f"/>
+  <text x="707" y="87" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">2. Quatre règles de scénarisation pédagogique</text>
+
+  <rect x="494" y="112" width="426" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="508" y="134" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e3a5f">Règle 1 — Structurer en arborescence</text>
+  <text x="508" y="154" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Organiser du général au particulier (modules → sous-modules digestes).</text>
+
+  <rect x="494" y="178" width="426" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="508" y="200" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e3a5f">Règle 2 — Distribuer séquentiellement</text>
+  <text x="508" y="220" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Ne présenter qu'une seule idée principale par capsule ou écran.</text>
+
+  <rect x="494" y="244" width="426" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="508" y="266" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e3a5f">Règle 3 — Associer visuel et verbal (Richard Mayer)</text>
+  <text x="508" y="286" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Combiner un schéma fixe synthétique et une explication orale complémentaire.</text>
+
+  <rect x="494" y="314" width="426" height="60" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="508" y="336" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#0f766e">Règle 4 — Réactiver régulièrement</text>
+  <text x="508" y="356" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">Planifier 3 à 5 réactivations espacées (exercices, feedbacks, échanges).</text>
+
+  <text x="480" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#475569">Adaptation pédagogique sous licence CC BY-NC-SA d'après Damien Vellut (2018), Louvain Learning Lab, UCLouvain.</text>
+</svg>

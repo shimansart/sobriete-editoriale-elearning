@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobriété éditoriale et éco-conception des dispositifs e-learning — Sobriété éditoriale et éco-conception e-learning</title>
+  <style>
+:root {
+  --bg-page: #fafcfb;
+  --bg-surface: #ffffff;
+  --bg-sage: #f1f6f4;
+  --bg-sage-strong: #e1ece8;
+  --bg-slate: #f4f7fa;
+  --bg-slate-strong: #e2e8f0;
+  --bg-amber: #fefce8;
+  --border-light: #cbd5e1;
+  --border-sage: #bfd3cb;
+  --primary: #1f4e43;
+  --primary-dark: #163830;
+  --secondary: #1e3a5f;
+  --accent-teal: #0f766e;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --radius: 6px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --max-width: 1020px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #f59e0b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-sage);
+  padding: 1rem 0 0.75rem 0;
+}
+
+.course-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.site-title {
+  margin: 0 0 0.35rem 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--secondary);
+  line-height: 1.25;
+}
+
+.site-subtitle {
+  margin: 0 0 0.85rem 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 76ch;
+}
+
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-nav a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 4px;
+  color: var(--text-main);
+  background-color: var(--bg-slate);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.course-nav a:hover {
+  background-color: var(--bg-sage);
+  border-color: var(--border-sage);
+}
+
+.course-nav a[aria-current="page"] {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.toc-bar {
+  background-color: var(--bg-sage);
+  border-bottom: 1px solid var(--border-sage);
+  padding: 0.6rem 0;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.toc-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.toc-list a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc-list a:hover {
+  color: var(--secondary);
+}
+
+/* Main Content & Typography */
+main {
+  padding: 1.75rem 0 3rem 0;
+}
+
+.prose {
+  max-width: 76ch;
+}
+
+section.step-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-sage);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.step-header h2 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--primary);
+}
+
+.duration-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary);
+  background-color: var(--bg-slate);
+  border: 1px solid var(--border-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+h3 {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  margin: 1.35rem 0 0.6rem 0;
+}
+
+h4 {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  margin: 1.1rem 0 0.45rem 0;
+}
+
+p {
+  margin: 0 0 0.95rem 0;
+}
+
+ul, ol {
+  margin: 0 0 1.1rem 0;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.42rem;
+}
+
+/* Callout Boxes */
+.callout {
+  border-left: 4px solid var(--primary);
+  background-color: var(--bg-sage);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin: 1.15rem 0;
+}
+
+.callout-slate {
+  border-left-color: var(--secondary);
+  background-color: var(--bg-slate);
+}
+
+.callout-amber {
+  border-left-color: #b45309;
+  background-color: var(--bg-amber);
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 0.45rem 0;
+  font-size: 1rem;
+}
+
+.callout-slate .callout-title {
+  color: var(--secondary);
+}
+
+.callout-amber .callout-title {
+  color: #92400e;
+}
+
+.action-banner {
+  background-color: var(--bg-sage-strong);
+  border: 1px solid var(--border-sage);
+  padding: 0.85rem 1.1rem;
+  border-radius: 4px;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.source-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-light);
+  padding-top: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.card h3, .card h4 {
+  margin-top: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background-color: var(--bg-surface);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--secondary);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-slate);
+  border-bottom: 1px solid var(--border-light);
+}
+
+th, td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Interactive Tabs */
+.tabs-container {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  margin: 1.15rem 0;
+  overflow: hidden;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--bg-slate-strong);
+  padding: 0.5rem 0.6rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: #ffffff;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: #ffffff;
+  color: var(--primary);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 0 #ffffff;
+}
+
+.tabpanel {
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.tab-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Interactive Accordions */
+.accordion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-group {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 0.85rem 0;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.accordion-trigger {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-slate);
+  border: 0;
+  padding: 0.85rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.accordion-trigger:hover {
+  background-color: var(--bg-sage);
+}
+
+.accordion-trigger[aria-expanded="true"] {
+  background-color: var(--bg-sage);
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border-sage);
+}
+
+.accordion-icon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.accordion-panel {
+  padding: 1rem 1.2rem;
+  background-color: #ffffff;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.52rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-slate);
+}
+
+.btn-sm {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Interactive Documentation Tool / Form Workspace */
+.doctool-box {
+  border: 2px solid var(--border-sage);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.doctool-step {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.doctool-step h4 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.field-group {
+  margin-bottom: 0.95rem;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+textarea.ws-input, input.ws-input, select.ws-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+textarea.ws-input:focus, input.ws-input:focus, select.ws-input:focus {
+  border-color: var(--primary);
+}
+
+.counter-bar {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.9rem 1rem;
+  border-radius: 5px;
+  margin-top: 1rem;
+}
+
+.status-msg {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: 0.5rem;
+}
+
+/* Responsive Video Wrapper */
+.video-frame {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-slate);
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+
+.video-ratio {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #0f172a;
+}
+
+.video-ratio iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hotspots Mockup (Séance 1) */
+.hotspot-stage {
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #e2e8f0;
+  margin: 1rem 0;
+}
+
+.hotspot-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #1f4e43;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspot-pin:hover, .hotspot-pin[aria-pressed="true"] {
+  background-color: #b91c1c;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.hotspot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.hotspot-detail {
+  border: 2px solid var(--primary);
+  background-color: var(--bg-sage);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.85rem 0 1.25rem 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--border-sage);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.page-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 640px) {
+  section.step-section {
+    padding: 1.1rem 1rem;
+  }
+  .hotspot-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .skip-link, .course-nav, .toc-bar, .export-toolbar, .accordion-controls, .tab-nav-footer, .page-pager {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  section.step-section {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .accordion-panel[hidden] {
+    display: block !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller directement au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="course-kicker">Accueil du parcours • 10 heures (5 séances)</span>
+      <h1 class="site-title">Sobriété éditoriale et éco-conception des dispositifs e-learning</h1>
+      <p class="site-subtitle">Parcours complet de formation de formateurs et concepteurs pédagogiques (10 heures • 5 séances • Accès libre sans compte)</p>
+      <nav class="course-nav" aria-label="Navigation principale du parcours">
+        <a href="index.html" data-page-id="index" aria-current="page" title="Présentation générale du parcours (10 h)">Accueil</a>
+        <a href="seance-1.html" data-page-id="seance-1" title="Diagnostiquer les surcharges (2 h)">Séance 1</a>
+        <a href="seance-2.html" data-page-id="seance-2" title="Sobriété éditoriale (2 h)">Séance 2</a>
+        <a href="seance-3.html" data-page-id="seance-3" title="Arbitrer les formats médias (2 h)">Séance 3</a>
+        <a href="seance-4.html" data-page-id="seance-4" title="Réutiliser les REL (2 h)">Séance 4</a>
+        <a href="seance-5.html" data-page-id="seance-5" title="Atelier final de remédiation (2 h)">Séance 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Sommaire de la page">
+    <div class="container">
+      <ul class="toc-list">
+        <li class="toc-label">Accès rapide :</li>
+        <li><a href="#presentation">Présentation générale</a></li><li><a href="#objectifs">Objectifs et compétences</a></li><li><a href="#architecture">Architecture des 5 séances (10 h)</a></li><li><a href="#mode-emploi">Mode d&#x27;emploi sans compte</a></li><li><a href="#livrables">Les 5 livrables</a></li><li><a href="#bibliographie">Références et traçabilité</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main-content" class="container">
+    
+<section class="step-section" id="presentation">
+  <div class="step-header">
+    <h2>1. Présentation générale du parcours</h2>
+    <span class="duration-badge">Volume total : 10 heures (600 min) • 5 séances</span>
+  </div>
+  <div class="prose">
+    <p><strong>Ce cours forme les professionnels de l'éducation à concevoir des parcours e-learning plus légers, durables et centrés sur l'essentiel.</strong></p>
+    <p>La généralisation du numérique éducatif s'accompagne fréquemment d'une inflation médiatique : captations vidéo systématiques de cours magistraux, empilement de ressources multimédias redondantes ou déploiement d'outils complexes sans plus-value pédagogique démontrée. Comme le souligne Tony Bates (2022), l'intégration des médias est trop souvent pensée comme un simple <em>supplément</em> ajouté après coup plutôt que comme une décision fondée sur les caractéristiques pédagogiques propres de chaque support et sur les conditions réelles d'accès des apprenants.</p>
+    <p>Plutôt que d'opposer efficacité pédagogique et sobriété numérique, ce parcours montre comment l'allègement structurel et technique d'un dispositif améliore directement la clarté du message, l'accessibilité sur smartphone et connexion modeste, ainsi que la soutenabilité du travail enseignant.</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <h3>Public cible</h3>
+      <p style="margin-bottom:0;">Enseignants, formateurs, ingénieurs pédagogiques, concepteurs e-learning et responsables de dispositifs numériques de formation.</p>
+    </div>
+    <div class="card">
+      <h3>Prérequis</h3>
+      <p style="margin-bottom:0;">Connaissances élémentaires en scénarisation pédagogique et pratique courante d'un environnement numérique d'apprentissage.</p>
+    </div>
+    <div class="card">
+      <h3>Modalité d'accès</h3>
+      <p style="margin-bottom:0;">Autoformation guidée en accès libre sans authentification ni suivi individuel : activités interactives locales, sans QCM ni notation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="step-section" id="objectifs">
+  <div class="step-header">
+    <h2>2. Objectifs pédagogiques officiels et compétences visées</h2>
+    <span class="duration-badge">5 objectifs • 5 compétences (C1 à C5)</span>
+  </div>
+
+  <h3>Objectif général</h3>
+  <p class="prose">Concevoir, évaluer et remédier un dispositif de formation numérique ou hybride selon des principes de sobriété éditoriale et médiatique, en articulant pertinence pédagogique, économie de moyens de production, accessibilité technique et réutilisation raisonnée de ressources ouvertes.</p>
+
+  <h3>Les cinq objectifs pédagogiques et périmètre documentaire</h3>
+  <ol class="prose">
+    <li><strong>Diagnostiquer la surcharge cognitive et l'impact technique et environnemental d'un module e-learning existant</strong> <em>(Séance 1 &amp; Séance 5)</em> : repérage des médias superflus, des redondances, des contraintes de bande passante et d'affichage mobile documentés par Bates (2022).</li>
+    <li><strong>Appliquer les principes de sobriété éditoriale pour hiérarchiser, condenser et clarifier les contenus pédagogiques</strong> <em>(Séance 2 &amp; Séance 5)</em> : opérationnalisation pédagogique des propriétés du texte structuré et des graphiques fixes établies par Bates (chapitre 8, section 8.2).</li>
+    <li><strong>Arbitrer le choix des formats médias selon leur pertinence pédagogique et leur poids numérique</strong> <em>(Séance 3 &amp; Séance 5)</em> : analyse comparative des affordances et contraintes de bande passante du texte, de l'audio, de la vidéo et de l'informatique (chapitre 8, sections 8.1 à 8.6).</li>
+    <li><strong>Éco-concevoir un parcours en recherchant, réutilisant et adaptant des Ressources Éducatives Libres (REL)</strong> <em>(Séance 4 &amp; Séance 5)</em> : arbitrage entre création et réutilisation, vérification des licences Creative Commons, contrôle de la pérennité des liens et scénarisation d'encadrement pédagogique.</li>
+    <li><strong>Remédier et alléger une séquence pédagogique réelle issue de sa pratique professionnelle</strong> <em>(Séance 5)</em> : application intégrale de la méthode en 5 étapes et des 10 questions de conception de Bates (chapitre 11, section 11.4).</li>
+  </ol>
+
+  <h3>Référentiel des cinq compétences visées</h3>
+  <div class="table-wrap" role="region" aria-label="Tableau des cinq compétences visées" tabindex="0">
+    <table>
+      <caption>Compétences développées tout au long des 10 heures de formation</caption>
+      <thead>
+        <tr>
+          <th scope="col" style="width:14%;">Code</th>
+          <th scope="col" style="width:28%;">Intitulé</th>
+          <th scope="col" style="width:58%;">Capacité opérationnelle visée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">C1</th>
+          <td><strong>Audit critique</strong></td>
+          <td>Analyser l'architecture éditoriale, médiatique et modale d'une séquence existante pour en identifier les redondances et obstacles techniques.</td>
+        </tr>
+        <tr>
+          <th scope="row">C2</th>
+          <td><strong>Structuration éditoriale sobre</strong></td>
+          <td>Rédiger et hiérarchiser des contenus écrits clairs, argumentés et complétés par des graphiques fixes pertinents sans perte de preuves.</td>
+        </tr>
+        <tr>
+          <th scope="row">C3</th>
+          <td><strong>Arbitrage inter-médias</strong></td>
+          <td>Sélectionner la combinaison de médias la plus sobre et la plus efficace au regard des objectifs d'apprentissage et des contraintes de débit.</td>
+        </tr>
+        <tr>
+          <th scope="row">C4</th>
+          <td><strong>Réutilisation responsable</strong></td>
+          <td>Évaluer la qualité scientifique, la licence juridique et la pérennité d'une ressource externe et scénariser son accompagnement pédagogique.</td>
+        </tr>
+        <tr>
+          <th scope="row">C5</th>
+          <td><strong>Ingénierie de remédiation</strong></td>
+          <td>Refondre une séquence réelle en justifiant chaque choix de réduction, de substitution médiatique et de répartition présentiel / distance.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step-section" id="architecture">
+  <div class="step-header">
+    <h2>3. Architecture détaillée des cinq séances (10 heures / 600 minutes)</h2>
+    <span class="duration-badge">5 × 120 min = 600 min</span>
+  </div>
+  <p class="prose">Le parcours suit une progression logique en cinq étapes : <strong>Observer → Diagnostiquer et condenser → Arbitrer → Réutiliser → Remédier</strong>.</p>
+
+  <div class="table-wrap" role="region" aria-label="Architecture chronologique des cinq séances" tabindex="0">
+    <table>
+      <caption>Planification générale et minutage des 5 séances du parcours</caption>
+      <thead>
+        <tr>
+          <th scope="col" style="width:14%;">Séance</th>
+          <th scope="col" style="width:32%;">Titre et intention pédagogique</th>
+          <th scope="col" style="width:30%;">Activités pratiques</th>
+          <th scope="col" style="width:12%;">Durée</th>
+          <th scope="col" style="width:12%;">Accès</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Séance 1</th>
+          <td><strong>Diagnostiquer les surcharges médiatiques et les obstacles techniques d'un module e-learning</strong></td>
+          <td>Inspection interactive d'un module témoin (6 points sensibles) + Fiche de pré-diagnostic guidé en 5 rubriques.</td>
+          <td>120 min (2 h)</td>
+          <td><a href="seance-1.html" data-page-id="seance-1">Ouvrir S1</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 2</th>
+          <td><strong>Appliquer les principes de sobriété éditoriale pour hiérarchiser, condenser et clarifier les contenus</strong></td>
+          <td>Comparaison critique de 3 traitements (1 196 / 82 / 352 mots) + Atelier de condensation d'un texte de 704 mots avec tableau fixe.</td>
+          <td>120 min (2 h)</td>
+          <td><a href="seance-2.html" data-page-id="seance-2">Ouvrir S2</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 3</th>
+          <td><strong>Arbitrer le choix des formats médias selon leur pertinence pédagogique et leur poids numérique</strong></td>
+          <td>Explorateur comparatif (Texte, Audio, Vidéo, Informatique) + 5 scénarios d'arbitrage + Reconception sobre d'une vidéo REL (UCLouvain).</td>
+          <td>120 min (2 h)</td>
+          <td><a href="seance-3.html" data-page-id="seance-3">Ouvrir S3</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 4</th>
+          <td><strong>Réutiliser et encadrer pédagogiquement des ressources ouvertes existantes pour éviter la surproduction</strong></td>
+          <td>Étude de cas d'hématologie (Bates Fig. 11.4.4) + Audit juridique/pédagogique de 4 ressources réelles + Scénario d'encadrement.</td>
+          <td>120 min (2 h)</td>
+          <td><a href="seance-4.html" data-page-id="seance-4">Ouvrir S4</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 5</th>
+          <td><strong>Remédier et alléger une séquence pédagogique réelle issue de sa pratique professionnelle</strong></td>
+          <td>Atelier final unifié (méthode en 5 étapes et 10 questions de Bates) sur séquence réelle ou cas témoin <em>Droit du travail</em> + Grille critériée.</td>
+          <td>120 min (2 h)</td>
+          <td><a href="seance-5.html" data-page-id="seance-5">Ouvrir S5</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap" role="region" aria-label="Répartition du budget temps par étape" tabindex="0">
+    <table>
+      <caption>Ventilation détaillée des 600 minutes par étape pédagogique</caption>
+      <thead>
+        <tr>
+          <th scope="col">Séance</th>
+          <th scope="col">Étape 1</th>
+          <th scope="col">Étape 2</th>
+          <th scope="col">Étape 3</th>
+          <th scope="col">Étape 4</th>
+          <th scope="col">Étape 5</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Séance 1</th>
+          <td>15 min</td>
+          <td>30 min</td>
+          <td>35 min</td>
+          <td>30 min</td>
+          <td>10 min</td>
+          <td><strong>120 min</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 2</th>
+          <td>15 min</td>
+          <td>30 min</td>
+          <td>35 min</td>
+          <td>30 min</td>
+          <td>10 min</td>
+          <td><strong>120 min</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 3</th>
+          <td>15 min</td>
+          <td>35 min</td>
+          <td>35 min</td>
+          <td>25 min</td>
+          <td>10 min</td>
+          <td><strong>120 min</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 4</th>
+          <td>15 min</td>
+          <td>30 min</td>
+          <td>35 min</td>
+          <td>30 min</td>
+          <td>10 min</td>
+          <td><strong>120 min</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 5</th>
+          <td>15 min</td>
+          <td>75 min (Audit + Plan)</td>
+          <td>20 min (Auto-contrôle)</td>
+          <td>10 min (Synthèse)</td>
+          <td>—</td>
+          <td><strong>120 min</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">TOTAL</th>
+          <td><strong>75 min</strong></td>
+          <td><strong>200 min</strong></td>
+          <td><strong>160 min</strong></td>
+          <td><strong>125 min</strong></td>
+          <td><strong>40 min</strong></td>
+          <td><strong>600 min (10 h)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step-section" id="mode-emploi">
+  <div class="step-header">
+    <h2>4. Mode d'emploi de l'accès ouvert sans compte</h2>
+    <span class="duration-badge">Aucun compte requis • Sauvegarde locale</span>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Deux règles simples pour travailler sereinement sans authentification</p>
+    <ol style="margin-bottom:0;">
+      <li><strong>Aucune donnée n'est envoyée sur un serveur distant :</strong> pour respecter vos données personnelles et fonctionner en accès libre, les formulaires interactifs conservent temporairement vos notes dans la session locale de votre navigateur tant que l'onglet reste ouvert.</li>
+      <li><strong>Exportez systématiquement chaque livrable en local :</strong> à la fin de chaque atelier de production (Séances 1 à 5), utilisez les boutons <strong>« Télécharger (.doc) »</strong>, <strong>« Tout copier dans le presse-papiers »</strong> ou <strong>« Imprimer / Enregistrer en PDF »</strong> avant de fermer votre navigateur.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="step-section" id="livrables">
+  <div class="step-header">
+    <h2>5. Inventaire des cinq productions attendues (Portfolio personnel)</h2>
+    <span class="duration-badge">5 livrables exportables</span>
+  </div>
+  <div class="table-wrap" role="region" aria-label="Liste des cinq livrables du parcours" tabindex="0">
+    <table>
+      <caption>Les 5 livrables constituant votre portfolio d'éco-conception pédagogique</caption>
+      <thead>
+        <tr>
+          <th scope="col" style="width:14%;">Séance</th>
+          <th scope="col" style="width:36%;">Production attendue</th>
+          <th scope="col" style="width:50%;">Critères d'auto-évaluation observables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Séance 1</th>
+          <td><strong>Livrable 1 :</strong> Fiche de pré-diagnostic guidé en 5 rubriques (Activité 1.2)</td>
+          <td>Les 5 questions de Bates (sect. 8.1.2) sont renseignées ; les médias sans fonction pédagogique unique et les obstacles de débit ou d'écran mobile sont identifiés.</td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 2</th>
+          <td><strong>Livrable 2 :</strong> Texte condensé (250–300 mots) et tableau comparatif fixe (Activité 2.2)</td>
+          <td>Réduction d'au moins 50 % de la longueur initiale tout en conservant l'idée directrice, les preuves chiffrées (sect. 8.2.1.2) et un tableau fixe légendé (sect. 8.2.2).</td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 3</th>
+          <td><strong>Livrable 3 :</strong> Dossier de reconception sobre d'une vidéo pédagogique (Activité 3.2)</td>
+          <td>Remplacement d'une vidéo linéaire par un schéma fixe lisible, un conducteur audio court (≤ 3 min) guidant l'observation (sect. 8.3.2) et une transcription intégrale (sect. 8.3.4).</td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 4</th>
+          <td><strong>Livrable 4 :</strong> Scénario d'encadrement pédagogique d'une ressource ouverte (Activité 4.2)</td>
+          <td>Vérification de la licence Creative Commons et de la pérennité du lien ; rédaction d'une mise en contexte, d'une consigne d'observation et d'une activité d'exploitation (sect. 8.4.3 &amp; 8.4.7).</td>
+        </tr>
+        <tr>
+          <th scope="row">Séance 5</th>
+          <td><strong>Livrable 5 :</strong> Dossier complet d'audit et de remédiation sobre d'une séquence réelle (Activité 5.1)</td>
+          <td>Audit fondé sur les 10 questions de Bates (sect. 11.4.4) ; plan de remédiation argumenté couvrant modalités (Fig. 11.4.4), textes, médias et accessibilité, auto-évalué sur 4 dimensions.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step-section" id="bibliographie">
+  <div class="step-header">
+    <h2>6. Cadre théorique, ressources complémentaires et rigueur documentaire</h2>
+    <span class="duration-badge">Transparence épistémologique</span>
+  </div>
+  <div class="prose">
+    <h3>Référence théorique principale</h3>
+    <ul>
+      <li><strong>Bates, A. W. (Tony) (2022).</strong> <em>Teaching in a Digital Age: Third Edition – General</em>. Vancouver, B.C. : Tony Bates Associates Ltd / BCcampus (Pressbooks). Chapitre 8 (<em>Pedagogical differences between media</em>) et Chapitre 11 (<em>Modes of delivery</em>). Disponible sous licence <strong>Creative Commons Attribution – Pas d'Utilisation Commerciale 4.0 International (CC BY-NC 4.0)</strong> : <a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a></li>
+    </ul>
+
+    <h3>Ressources complémentaires mobilisées</h3>
+    <ul>
+      <li><strong>fabriqueREL :</strong> Guides et ressources sur les Ressources Éducatives Libres et les licences ouvertes (licence CC BY 4.0) — <a href="https://fabriquerel.org/ressources/" target="_blank" rel="noopener noreferrer">https://fabriquerel.org/ressources/</a></li>
+      <li><strong>Creative Commons :</strong> Description officielle des licences et clauses BY, SA, NC, ND — <a href="https://creativecommons.org/share-your-work/cclicenses/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/share-your-work/cclicenses/</a></li>
+      <li><strong>Louvain Learning Lab (UCLouvain) :</strong> Capsule vidéo REL de Damien Vellut (2018), <em>Structurer et segmenter votre scénario d'apprentissage</em> (licence CC BY-NC-SA) — <a href="https://www.youtube.com/watch?v=FRHUhc_enMg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=FRHUhc_enMg</a></li>
+    </ul>
+
+    <h3>Distinction épistémologique et limites assumées</h3>
+    <p>Par souci de rigueur scientifique, ce parcours distingue explicitement les concepts directement issus de Tony Bates (2022, chapitres 8 et 11), les citations secondaires présentes dans son ouvrage (Salomon, 1979 ; Schramm, 1977 ; Marton &amp; Säljö, 1976 ; Durbridge, 1984 ; Krathwohl, 2002 ; Means et al., 2010 ; Tamim et al., 2011) et les outils opérationnels créés spécifiquement pour cette formation (grilles d'audit, études de cas, arbres de décision et ateliers de reconception). Les chapitres non extraits de l'ouvrage (modèle SECTIONS au chapitre 10, tendances REL au chapitre 12, assurance qualité au chapitre 13) ainsi que les métriques environnementales chiffrées (ACV, gCO₂e) ne sont jamais invoqués comme des données établies par la source.</p>
+  </div>
+  <div class="action-banner">
+    <strong>Prêt(e) à démarrer ?</strong> Cliquez sur <strong>« Séance 1 : Diagnostiquer les surcharges (2 h) »</strong> ci-dessous pour entamer la première étape du parcours.
+  </div>
+</section>
+
+    
+    <nav class="page-pager" aria-label="Navigation entre les séances">
+      <span></span>
+      <a class="btn" href="seance-1.html" data-page-id="seance-1">Séance 1 : Diagnostiquer les surcharges (2 h) →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.4rem;"><strong>Parcours :</strong> Sobriété éditoriale et éco-conception des dispositifs e-learning (10 heures • 5 séances • Accès libre sans compte).</p>
+      <p style="margin-bottom: 0;"><strong>Référence théorique principale :</strong> Bates, A. W. (Tony) (2022), <em>Teaching in a Digital Age: Third Edition – General</em>, BCcampus / Pressbooks (<a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a>), chapitres 8 et 11, sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+(function() {
+  // Optional Google Sites page URL override map (leave empty for local relative links)
+  var GSITES_URLS = {
+    "index": "",
+    "seance-1": "",
+    "seance-2": "",
+    "seance-3": "",
+    "seance-4": "",
+    "seance-5": ""
+  };
+
+  document.querySelectorAll("a[data-page-id]").forEach(function(link) {
+    var pid = link.getAttribute("data-page-id");
+    if (GSITES_URLS[pid]) {
+      link.setAttribute("href", GSITES_URLS[pid]);
+      link.setAttribute("target", "_top");
+    }
+  });
+
+  // Safe sessionStorage helper (never fails inside sandboxed iframes)
+  var store = {
+    get: function(k) {
+      try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function(k, v) {
+      try { window.sessionStorage.setItem(k, v); } catch (e) {}
+    }
+  };
+
+  // Restore saved workspace inputs
+  document.querySelectorAll(".ws-input[data-save-key]").forEach(function(el) {
+    var saved = store.get(el.getAttribute("data-save-key"));
+    if (saved !== null) {
+      el.value = saved;
+    }
+    el.addEventListener("input", function() {
+      store.set(el.getAttribute("data-save-key"), el.value);
+      updateWordCounter(el);
+    });
+    updateWordCounter(el);
+  });
+
+  function updateWordCounter(el) {
+    var counterId = el.getAttribute("data-counter");
+    if (!counterId) return;
+    var target = document.getElementById(counterId);
+    if (!target) return;
+    var txt = el.value.trim();
+    var words = txt ? txt.split(/\s+/).length : 0;
+    var minW = el.getAttribute("data-min-words");
+    var maxW = el.getAttribute("data-max-words");
+    var speak = el.getAttribute("data-speak-rate");
+    var info = words + " mot" + (words > 1 ? "s" : "");
+    if (minW && maxW) {
+      info += " (cible : " + minW + " à " + maxW + " mots)";
+    } else if (maxW) {
+      info += " (maximum conseillé : " + maxW + " mots)";
+    }
+    if (speak && words > 0) {
+      var secs = Math.round((words / parseFloat(speak)) * 60);
+      var m = Math.floor(secs / 60);
+      var s = secs % 60;
+      info += " • durée orale estimée : ~" + m + " min " + (s < 10 ? "0" : "") + s + " s";
+    }
+    target.textContent = info;
+  }
+
+  // Accessible Tabs
+  document.querySelectorAll("[data-tabs]").forEach(function(tabGroup) {
+    var tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
+    var panels = Array.from(tabGroup.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, focusTab) {
+      tabs.forEach(function(t) {
+        var selected = (t === tab);
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach(function(p) {
+        var show = (p.id === tab.getAttribute("aria-controls"));
+        if (show) {
+          p.removeAttribute("hidden");
+        } else {
+          p.setAttribute("hidden", "");
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+
+    tabs.forEach(function(tab, idx) {
+      tab.addEventListener("click", function() {
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", function(e) {
+        var newIdx = null;
+        if (e.key === "ArrowRight") newIdx = (idx + 1) % tabs.length;
+        if (e.key === "ArrowLeft") newIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") newIdx = 0;
+        if (e.key === "End") newIdx = tabs.length - 1;
+        if (newIdx !== null) {
+          e.preventDefault();
+          activateTab(tabs[newIdx], true);
+        }
+      });
+    });
+
+    tabGroup.querySelectorAll("[data-tab-jump]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetId = btn.getAttribute("data-tab-jump");
+        var targetTab = tabs.find(function(t) { return t.id === targetId; });
+        if (targetTab) {
+          activateTab(targetTab, true);
+          tabGroup.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  });
+
+  // Accessible Accordions
+  document.querySelectorAll(".accordion-trigger").forEach(function(trigger) {
+    trigger.addEventListener("click", function() {
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+      var icon = trigger.querySelector(".accordion-icon");
+      if (icon) icon.textContent = expanded ? "+" : "−";
+      if (panel) {
+        if (expanded) panel.setAttribute("hidden", "");
+        else panel.removeAttribute("hidden");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-expand-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-expand-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "true");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "−";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.removeAttribute("hidden");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-collapse-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-collapse-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "false");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "+";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.setAttribute("hidden", "");
+      });
+    });
+  });
+
+  // Toggleable reveal blocks
+  document.querySelectorAll("[data-toggle-target]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = document.getElementById(btn.getAttribute("data-toggle-target"));
+      if (!target) return;
+      var isHidden = target.hasAttribute("hidden");
+      if (isHidden) {
+        target.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        target.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Global Export / Copy Helper for Documentation Tools
+  window.exportDeliverable = function(containerId, filenameBase, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var htmlParts = [
+      "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>" + escapeHtml(docTitle) + "</title>",
+      "<style>body{font-family:Arial,sans-serif;line-height:1.5;color:#1e293b;max-width:750px;margin:20px auto;}h1{color:#1f4e43;border-bottom:2px solid #1f4e43;padding-bottom:6px;}h2{color:#1e3a5f;margin-top:18px;}.box{border:1px solid #cbd5e1;padding:10px;background:#f8fafc;white-space:pre-wrap;}</style></head><body>",
+      "<h1>" + escapeHtml(docTitle) + "</h1>",
+      "<p><em>Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning — Date : " + new Date().toLocaleDateString("fr-FR") + "</em></p>"
+    ];
+
+    var fields = container.querySelectorAll(".ws-input");
+    fields.forEach(function(f, index) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (index + 1));
+      var val = f.value.trim() || "[Non renseigné]";
+      htmlParts.push("<h2>" + escapeHtml(labelText) + "</h2>");
+      htmlParts.push("<div class='box'>" + escapeHtml(val).replace(/\n/g, "<br>") + "</div>");
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      htmlParts.push("<h2>Matrice de réallocation des modalités et médias</h2>");
+      htmlParts.push("<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;width:100%;font-size:12px;'><tr><th>Objectif / Activité</th><th>Modalité initiale</th><th>Média initial</th><th>Problème</th><th>Modalité proposée</th><th>Média proposé</th><th>Justification</th></tr>");
+      matrixRows.forEach(function(tr) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        htmlParts.push("<tr>" + cells.map(function(c) { return "<td>" + escapeHtml(c) + "</td>"; }).join("") + "</tr>");
+      });
+      htmlParts.push("</table>");
+    }
+
+    htmlParts.push("</body></html>");
+    var fullHtml = htmlParts.join("\n");
+
+    try {
+      var blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filenameBase + ".doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      if (statusEl) {
+        statusEl.textContent = "Fichier « " + filenameBase + ".doc » généré. Si votre navigateur bloque le téléchargement dans un cadre intégré, utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    } catch (e) {
+      if (statusEl) {
+        statusEl.textContent = "Téléchargement direct restreint par ce navigateur : utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    }
+  };
+
+  window.copyDeliverable = function(containerId, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var lines = [docTitle.toUpperCase(), "Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning", "===================================================================="];
+    container.querySelectorAll(".ws-input").forEach(function(f, idx) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (idx + 1));
+      lines.push("\n" + labelText + "\n" + (f.value.trim() || "[Non renseigné]"));
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      lines.push("\nMATRICE DE RÉALLOCATION :");
+      matrixRows.forEach(function(tr, rIdx) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        lines.push("Ligne " + (rIdx + 1) + " : " + cells.join(" | "));
+      });
+    }
+
+    var textToCopy = lines.join("\n");
+
+    function fallbackCopy(str) {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Impossible d'accéder automatiquement au presse-papiers. Utilisez le bouton « Imprimer / Enregistrer en PDF ».";
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(function() {
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      }).catch(function() {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();
+
+</script>
+</body>
+</html>

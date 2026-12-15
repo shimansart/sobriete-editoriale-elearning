@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="svgS5Title svgS5Desc" style="max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px;background:#ffffff;">
+  <title id="svgS5Title">Schéma fixe — Les quatre étapes de la procédure disciplinaire de premier niveau</title>
+  <desc id="svgS5Desc">Schéma en quatre étapes séquentielles : Étape 1 Constater des faits datés et vérifiables (prescription de 2 mois) ; Étape 2 Qualifier (rappel à l'ordre vs sanction formelle) ; Étape 3 Convoquer et tenir l'entretien préalable obligatoire (règlement intérieur) ; Étape 4 Notifier l'avertissement écrit factuel sans vice de forme.</desc>
+  <rect x="0" y="0" width="960" height="300" fill="#fafcfb"/>
+  <rect x="0" y="0" width="960" height="42" fill="#1f4e43"/>
+  <text x="480" y="27" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Procédure disciplinaire de premier niveau — Les 4 étapes clés sans vice de forme</text>
+
+  <rect x="24" y="64" width="205" height="190" rx="6" fill="#ffffff" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="24" y="64" width="205" height="34" rx="6" fill="#1e3a5f"/>
+  <text x="126" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1. Constater les faits</text>
+  <text x="36" y="120" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">• Relever des faits précis,</text>
+  <text x="44" y="138" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">datés et vérifiables.</text>
+  <text x="36" y="164" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">• Délai légal : 2 mois max</text>
+  <text x="44" y="182" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">à compter de la</text>
+  <text x="44" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">connaissance des faits.</text>
+
+  <polygon points="235,155 252,155 252,148 263,159 252,170 252,163 235,163" fill="#1f4e43"/>
+
+  <rect x="268" y="64" width="205" height="190" rx="6" fill="#ffffff" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="268" y="64" width="205" height="34" rx="6" fill="#1e3a5f"/>
+  <text x="370" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2. Qualifier la mesure</text>
+  <text x="280" y="120" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">• Rappel à l'ordre :</text>
+  <text x="288" y="138" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">observation sans effet</text>
+  <text x="288" y="156" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">disciplinaire.</text>
+  <text x="280" y="182" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1f4e43">• Avertissement écrit :</text>
+  <text x="288" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">sanction formelle</text>
+  <text x="288" y="218" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">(Code du travail).</text>
+
+  <polygon points="479,155 496,155 496,148 507,159 496,170 496,163 479,163" fill="#1f4e43"/>
+
+  <rect x="512" y="64" width="205" height="190" rx="6" fill="#ffffff" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="512" y="64" width="205" height="34" rx="6" fill="#1e3a5f"/>
+  <text x="614" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3. Entretien préalable</text>
+  <text x="524" y="120" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">• Obligatoire avant tout</text>
+  <text x="532" y="138" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">avertissement écrit</text>
+  <text x="524" y="158" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">(règlement intérieur).</text>
+  <text x="524" y="184" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">• Utiliser la trame RH</text>
+  <text x="532" y="202" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">de convocation.</text>
+
+  <polygon points="723,155 740,155 740,148 751,159 740,170 740,163 723,163" fill="#1f4e43"/>
+
+  <rect x="756" y="64" width="180" height="190" rx="6" fill="#f1f6f4" stroke="#0f766e" stroke-width="2"/>
+  <rect x="756" y="64" width="180" height="34" rx="6" fill="#0f766e"/>
+  <text x="846" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">4. Notifier par écrit</text>
+  <text x="768" y="120" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">• S'appuyer sur la trame</text>
+  <text x="776" y="138" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">officielle RH validée.</text>
+  <text x="768" y="164" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">• Énoncer uniquement</text>
+  <text x="776" y="182" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">des faits objectifs</text>
+  <text x="776" y="200" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1e293b">(aucun jugement).</text>
+
+  <text x="480" y="282" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#475569">Support visuel fixe remplaçant la vidéo de 28 min (320 Mo) et le PDF scanné de 14 pages dans la séquence remédiée (Séance 5).</text>
+</svg>

@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 2 : Appliquer les principes de sobriété éditoriale — Sobriété éditoriale et éco-conception e-learning</title>
+  <style>
+:root {
+  --bg-page: #fafcfb;
+  --bg-surface: #ffffff;
+  --bg-sage: #f1f6f4;
+  --bg-sage-strong: #e1ece8;
+  --bg-slate: #f4f7fa;
+  --bg-slate-strong: #e2e8f0;
+  --bg-amber: #fefce8;
+  --border-light: #cbd5e1;
+  --border-sage: #bfd3cb;
+  --primary: #1f4e43;
+  --primary-dark: #163830;
+  --secondary: #1e3a5f;
+  --accent-teal: #0f766e;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --radius: 6px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --max-width: 1020px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #f59e0b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-sage);
+  padding: 1rem 0 0.75rem 0;
+}
+
+.course-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.site-title {
+  margin: 0 0 0.35rem 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--secondary);
+  line-height: 1.25;
+}
+
+.site-subtitle {
+  margin: 0 0 0.85rem 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 76ch;
+}
+
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-nav a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 4px;
+  color: var(--text-main);
+  background-color: var(--bg-slate);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.course-nav a:hover {
+  background-color: var(--bg-sage);
+  border-color: var(--border-sage);
+}
+
+.course-nav a[aria-current="page"] {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.toc-bar {
+  background-color: var(--bg-sage);
+  border-bottom: 1px solid var(--border-sage);
+  padding: 0.6rem 0;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.toc-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.toc-list a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc-list a:hover {
+  color: var(--secondary);
+}
+
+/* Main Content & Typography */
+main {
+  padding: 1.75rem 0 3rem 0;
+}
+
+.prose {
+  max-width: 76ch;
+}
+
+section.step-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-sage);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.step-header h2 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--primary);
+}
+
+.duration-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary);
+  background-color: var(--bg-slate);
+  border: 1px solid var(--border-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+h3 {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  margin: 1.35rem 0 0.6rem 0;
+}
+
+h4 {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  margin: 1.1rem 0 0.45rem 0;
+}
+
+p {
+  margin: 0 0 0.95rem 0;
+}
+
+ul, ol {
+  margin: 0 0 1.1rem 0;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.42rem;
+}
+
+/* Callout Boxes */
+.callout {
+  border-left: 4px solid var(--primary);
+  background-color: var(--bg-sage);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin: 1.15rem 0;
+}
+
+.callout-slate {
+  border-left-color: var(--secondary);
+  background-color: var(--bg-slate);
+}
+
+.callout-amber {
+  border-left-color: #b45309;
+  background-color: var(--bg-amber);
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 0.45rem 0;
+  font-size: 1rem;
+}
+
+.callout-slate .callout-title {
+  color: var(--secondary);
+}
+
+.callout-amber .callout-title {
+  color: #92400e;
+}
+
+.action-banner {
+  background-color: var(--bg-sage-strong);
+  border: 1px solid var(--border-sage);
+  padding: 0.85rem 1.1rem;
+  border-radius: 4px;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.source-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-light);
+  padding-top: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.card h3, .card h4 {
+  margin-top: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background-color: var(--bg-surface);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--secondary);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-slate);
+  border-bottom: 1px solid var(--border-light);
+}
+
+th, td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Interactive Tabs */
+.tabs-container {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  margin: 1.15rem 0;
+  overflow: hidden;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--bg-slate-strong);
+  padding: 0.5rem 0.6rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: #ffffff;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: #ffffff;
+  color: var(--primary);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 0 #ffffff;
+}
+
+.tabpanel {
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.tab-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Interactive Accordions */
+.accordion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-group {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 0.85rem 0;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.accordion-trigger {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-slate);
+  border: 0;
+  padding: 0.85rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.accordion-trigger:hover {
+  background-color: var(--bg-sage);
+}
+
+.accordion-trigger[aria-expanded="true"] {
+  background-color: var(--bg-sage);
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border-sage);
+}
+
+.accordion-icon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.accordion-panel {
+  padding: 1rem 1.2rem;
+  background-color: #ffffff;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.52rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-slate);
+}
+
+.btn-sm {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Interactive Documentation Tool / Form Workspace */
+.doctool-box {
+  border: 2px solid var(--border-sage);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.doctool-step {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.doctool-step h4 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.field-group {
+  margin-bottom: 0.95rem;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+textarea.ws-input, input.ws-input, select.ws-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+textarea.ws-input:focus, input.ws-input:focus, select.ws-input:focus {
+  border-color: var(--primary);
+}
+
+.counter-bar {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.9rem 1rem;
+  border-radius: 5px;
+  margin-top: 1rem;
+}
+
+.status-msg {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: 0.5rem;
+}
+
+/* Responsive Video Wrapper */
+.video-frame {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-slate);
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+
+.video-ratio {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #0f172a;
+}
+
+.video-ratio iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hotspots Mockup (Séance 1) */
+.hotspot-stage {
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #e2e8f0;
+  margin: 1rem 0;
+}
+
+.hotspot-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #1f4e43;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspot-pin:hover, .hotspot-pin[aria-pressed="true"] {
+  background-color: #b91c1c;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.hotspot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.hotspot-detail {
+  border: 2px solid var(--primary);
+  background-color: var(--bg-sage);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.85rem 0 1.25rem 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--border-sage);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.page-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 640px) {
+  section.step-section {
+    padding: 1.1rem 1rem;
+  }
+  .hotspot-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .skip-link, .course-nav, .toc-bar, .export-toolbar, .accordion-controls, .tab-nav-footer, .page-pager {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  section.step-section {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .accordion-panel[hidden] {
+    display: block !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller directement au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="course-kicker">Séance 2 sur 5 • Durée : 2 heures (120 min)</span>
+      <h1 class="site-title">Séance 2 : Appliquer les principes de sobriété éditoriale</h1>
+      <p class="site-subtitle">Hiérarchiser, condenser et clarifier les contenus sans perdre la rigueur démonstrative (120 minutes)</p>
+      <nav class="course-nav" aria-label="Navigation principale du parcours">
+        <a href="index.html" data-page-id="index" title="Présentation générale du parcours (10 h)">Accueil</a>
+        <a href="seance-1.html" data-page-id="seance-1" title="Diagnostiquer les surcharges (2 h)">Séance 1</a>
+        <a href="seance-2.html" data-page-id="seance-2" aria-current="page" title="Sobriété éditoriale (2 h)">Séance 2</a>
+        <a href="seance-3.html" data-page-id="seance-3" title="Arbitrer les formats médias (2 h)">Séance 3</a>
+        <a href="seance-4.html" data-page-id="seance-4" title="Réutiliser les REL (2 h)">Séance 4</a>
+        <a href="seance-5.html" data-page-id="seance-5" title="Atelier final de remédiation (2 h)">Séance 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Sommaire de la page">
+    <div class="container">
+      <ul class="toc-list">
+        <li class="toc-label">Accès rapide :</li>
+        <li><a href="#etape-2-1">2.1 Introduction (15 min)</a></li><li><a href="#etape-2-2">2.2 Affordances du texte (30 min)</a></li><li><a href="#etape-2-3">2.3 Activité 2.1 : 3 versions (35 min)</a></li><li><a href="#etape-2-4">2.4 Activité 2.2 : Condensation (30 min)</a></li><li><a href="#etape-2-5">2.5 Synthèse (10 min)</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main-content" class="container">
+    
+<section class="step-section" id="etape-2-1">
+  <div class="step-header">
+    <h2>Étape 2.1 — Introduction : supprimer le bruit rédactionnel sans appauvrir le sens</h2>
+    <span class="duration-badge">15 minutes</span>
+  </div>
+  <div class="prose">
+    <p><em>Précision méthodologique :</em> L'expression « sobriété éditoriale » désigne notre cadre pédagogique de conception : écrire de façon structurée, précise et économe en longueur superflue, tout en préservant l'intégralité du raisonnement intellectuel.</p>
+    <ul>
+      <li><strong>Ce qui relève du bruit rédactionnel (à éliminer ou fusionner) :</strong> les répétitions d'une même idée sous trois formulations synonymes, les formules introductives creuses (« Il est important de noter à cet égard que… »), les digressions anecdotiques sans lien avec l'objectif et les tournures passives alambiquées.</li>
+      <li><strong>Ce qui est nécessaire à la compréhension (à préserver impérativement) :</strong> la définition explicite des concepts clés, les relations de cause à effet, les <strong>preuves empiriques ou théoriques</strong>, les <strong>exemples concrets</strong> et les <strong>limites d'application</strong> d'une règle.</li>
+    </ul>
+  </div>
+  <div class="callout callout-slate">
+    <p class="callout-title">Exemple contrasté : expliquer le choix d'un format audio</p>
+    <p><strong>1. Version avec bruit rédactionnel (89 mots) :</strong> « Dans le cadre d'une réflexion approfondie sur les dispositifs de formation à distance, il convient de souligner que le recours à un enregistrement audio constitue une option particulièrement intéressante et pertinente lorsqu'un enseignant souhaite guider l'observation d'un support visuel… »</p>
+    <p><strong>2. Version appauvrie par coupe aveugle (14 mots) :</strong> « Utilisez l'audio pour commenter un schéma. C'est plus efficace que le texte écrit. » <em>(Perte de la preuve et du mécanisme.)</em></p>
+    <p style="margin-bottom:0;"><strong>3. Version sobre et rigoureuse (41 mots) :</strong> « L'audio commenté est pertinent pour guider l'analyse d'un graphique complexe affiché à l'écran : l'apprenant observe l'image tout en écoutant les explications, sans devoir interrompre son exploration visuelle pour lire un bloc de texte situé à côté. »</p>
+  </div>
+</section>
+
+<section class="step-section" id="etape-2-2">
+  <div class="step-header">
+    <h2>Étape 2.2 — Étude guidée : affordances du texte et des graphiques fixes</h2>
+    <span class="duration-badge">30 minutes • 4 chapitres</span>
+  </div>
+  <div class="tabs-container" data-tabs id="s2-book">
+  <div class="tablist" role="tablist" aria-label="Chapitres sur le texte et les graphiques fixes">
+    <button type="button" role="tab" id="s2-book-tab-1" aria-selected="true" aria-controls="s2-book-panel-1" tabindex="0" class="tab-btn">Chapitre 1 : Propriétés du texte</button>
+    <button type="button" role="tab" id="s2-book-tab-2" aria-selected="false" aria-controls="s2-book-panel-2" tabindex="-1" class="tab-btn">Chapitre 2 : Les 4 repères académiques</button>
+    <button type="button" role="tab" id="s2-book-tab-3" aria-selected="false" aria-controls="s2-book-panel-3" tabindex="-1" class="tab-btn">Chapitre 3 : Graphiques fixes</button>
+    <button type="button" role="tab" id="s2-book-tab-4" aria-selected="false" aria-controls="s2-book-panel-4" tabindex="-1" class="tab-btn">Chapitre 4 : Limites et piège du résumé</button>
+  </div>
+  <div role="tabpanel" id="s2-book-panel-1" aria-labelledby="s2-book-tab-1" class="tabpanel">
+    
+      <h3>1. Les propriétés éducatives particulières du texte (Bates, 2022, ch. 8, sect. 8.2.1.2)</h3>
+      <p>Loin d'être un simple « parent pauvre » du multimédia, le texte écrit possède cinq affordances pédagogiques irremplaçables pour l'enseignement supérieur et la formation professionnelle :</p>
+      <ol>
+        <li><strong>L'abstraction :</strong> une photographie ou une vidéo montre toujours un objet ou une situation particulière. Seul le langage écrit permet de formuler des concepts abstraits sans existence matérielle visible (« élasticité-prix de la demande », « souveraineté juridique », « charge cognitive »).</li>
+        <li><strong>La généralisation :</strong> à partir de plusieurs observations singulières, le texte permet d'énoncer des lois, des principes généraux et des catégories applicables à un ensemble de situations.</li>
+        <li><strong>La structuration logique de l'argumentation :</strong> grâce à la syntaxe, aux connecteurs logiques (<em>si… alors, cependant, en revanche, par conséquent</em>) et à la hiérarchisation par titres et paragraphes, le texte organise la pensée de façon linéaire et explicite.</li>
+        <li><strong>La séparation des preuves et des conclusions :</strong> à l'écrit, une rédaction rigoureuse distingue clairement les données ou preuves (<em>evidence</em>) des conclusions interprétatives qui en sont tirées, permettant au lecteur de vérifier si la conclusion est réellement fondée.</li>
+        <li><strong>La permanence et le contrôle asynchrone :</strong> contrairement à la parole orale qui disparaît aussitôt énoncée, le texte écrit demeure stable sous les yeux du lecteur, qui maîtrise son rythme de relecture et d'annotation.</li>
+      </ol>
+      <div class="callout">
+        <p class="callout-title">Question réflexive (3 min)</p>
+        <p style="margin-bottom:0;">Parmi ces cinq propriétés, laquelle est la plus gravement compromise lorsqu'un enseignant remplace un support écrit structuré par l'enregistrement vidéo non chapitré de son cours oral ? <em>(Repère : la permanence et la séparation explicite entre preuves et conclusions.)</em></p>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <span></span>
+      <button type="button" class="btn btn-sm" data-tab-jump="s2-book-tab-2">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s2-book-panel-2" aria-labelledby="s2-book-tab-2" class="tabpanel" hidden>
+    
+      <h3>2. Structurer un savoir académique rigoureux : quatre repères de rédaction</h3>
+      <p><em>Note de transparence documentaire :</em> Dans la section 8.2.1.2, Tony Bates (2022) met en évidence le rôle central du texte pour l'abstraction, la généralisation, la structuration logique linéaire, la séparation entre preuves et conclusions et la permanence de l'examen critique. Pour guider concrètement l'écriture éditoriale, notre scénario pédagogique opérationnalise ces exigences à travers quatre critères complémentaires :</p>
+      <ol>
+        <li><strong>La codification :</strong> le savoir est formulé dans un langage symbolique partagé, avec des termes définis sans ambiguïté et employés de manière constante. <em>En pratique :</em> ne remplacez jamais un concept précis par un synonyme approximatif sous prétexte de faire plus court.</li>
+        <li><strong>La transparence :</strong> le lecteur peut identifier à chaque étape d'où provient une information, quelles sont les preuves avancées et quel raisonnement conduit à la conclusion. <em>En pratique :</em> conservez les références sources et les connecteurs logiques.</li>
+        <li><strong>La reproductibilité :</strong> lorsqu'un texte décrit une méthode ou un protocole d'analyse, il fournit suffisamment de paramètres explicites pour qu'un autre apprenant puisse appliquer la même démarche et vérifier le résultat.</li>
+        <li><strong>La communicabilité :</strong> le savoir est organisé (titres explicites, progression logique, paragraphes courts) de manière à être compris et discuté sans nécessiter la présence orale de l'auteur.</li>
+      </ol>
+      <div class="callout">
+        <p class="callout-title">Question réflexive (2 min)</p>
+        <p style="margin-bottom:0;">Lorsqu'un résumé écrit uniquement : <em>« Une étude récente prouve que les quiz améliorent la mémorisation »</em> sans citer l'étude ni la méthode de mesure, quels critères sont bafoués ? <em>(Repère : la transparence et la reproductibilité.)</em></p>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s2-book-tab-1">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s2-book-tab-3">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s2-book-panel-3" aria-labelledby="s2-book-tab-3" class="tabpanel" hidden>
+    
+      <h3>3. Les possibilités offertes par les graphiques fixes (still graphics — sect. 8.2.2)</h3>
+      <p>Le texte écrit est linéaire : les mots se succèdent un par un. Lorsqu'il faut décrire une organisation spatiale, une hiérarchie ou une comparaison multi-critères répétitive, un <strong>graphique fixe</strong> (schéma, diagramme, tableau structuré, carte conceptuelle) remplit quatre fonctions majeures :</p>
+      <ul>
+        <li><strong>Visualiser instantanément des relations spatiales ou structurelles :</strong> un schéma montre d'un coup d'œil comment les éléments s'emboîtent.</li>
+        <li><strong>Comparer plusieurs critères sans répétition syntaxique :</strong> un tableau à double entrée évite de répéter seize fois les mêmes tournures de phrases.</li>
+        <li><strong>Préserver le contrôle temporel de l'apprenant :</strong> un schéma fixe reste immobile et laisse le temps de comparer deux zones à son rythme.</li>
+        <li><strong>Alléger le transfert technique :</strong> les ressources visuelles fixes légères consomment beaucoup moins de bande passante que la vidéo ou les simulations (Bates, sect. 8.3.4).</li>
+      </ul>
+      <div class="callout callout-slate">
+        <p class="callout-title">Condition d'efficacité et d'accessibilité</p>
+        <p style="margin-bottom:0;">Un graphique fixe ne doit jamais être purement décoratif : il doit être <strong>annoncé dans le texte</strong>, accompagné d'une <strong>légende explicite</strong>, doté d'une <strong>alternative textuelle (alt)</strong> et suivi d'un commentaire guidant l'observation.</p>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s2-book-tab-2">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s2-book-tab-4">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s2-book-panel-4" aria-labelledby="s2-book-tab-4" class="tabpanel" hidden>
+    
+      <h3>4. Les limites du texte et le piège du résumé décontextualisé (sect. 8.2.3 – 8.2.5)</h3>
+      <h4>Limites structurelles du média textuel</h4>
+      <ul>
+        <li><strong>Exigence d'un niveau élevé de littératie :</strong> un texte académique dense peut constituer une barrière pour des publics peu familiers avec la lecture longue ou étudiant dans une langue seconde.</li>
+        <li><strong>Difficulté à représenter les processus dynamiques et les gestes :</strong> le texte décrit difficilement un mouvement continu ou un geste technique manuel.</li>
+        <li><strong>Risque de passivité face au « mur de texte » :</strong> un bloc continu sans questions ni structure visuelle incite au survol superficiel (Bates, Activité 8.2).</li>
+      </ul>
+      <h4>Le piège du résumé décontextualisé</h4>
+      <p>Réduire un cours à une suite de puces ultra-courtes provoque trois pertes critiques : disparition des <strong>preuves</strong>, perte des <strong>études de cas</strong> et effacement des <strong>conditions d'application</strong>. Un écrit sobre se situe à égale distance du texte continu verbeux et du résumé télégraphique sec.</p>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s2-book-tab-3">← Onglet précédent</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-2-3">
+  <div class="step-header">
+    <h2>Étape 2.3 — Activité 2.1 : Comparaison critique de trois traitements éditoriaux</h2>
+    <span class="duration-badge">35 minutes (20 min lecture + 15 min correction)</span>
+  </div>
+  <div class="prose">
+    <p>Comparez ci-dessous trois versions présentant strictement les <strong>mêmes faits et données</strong> sur l'efficacité de la rétroaction écrite formative (120 copies en licence d'économie, 72 % vs 64 %, 4 paramètres clés, limite de 2 à 3 priorités). Évaluez chacune selon la hiérarchie visuelle, la préservation des preuves, l'économie rédactionnelle et l'autonomie critique, puis dépliez l'auto-correction.</p>
+  </div>
+  <div class="tabs-container" data-tabs id="s2-comp">
+  <div class="tablist" role="tablist" aria-label="Comparaison des versions A, B et C">
+    <button type="button" role="tab" id="s2-comp-tab-1" aria-selected="true" aria-controls="s2-comp-panel-1" tabindex="0" class="tab-btn">Version A : Texte verbeux (1 196 mots)</button>
+    <button type="button" role="tab" id="s2-comp-tab-2" aria-selected="false" aria-controls="s2-comp-panel-2" tabindex="-1" class="tab-btn">Version B : Résumé sec (82 mots)</button>
+    <button type="button" role="tab" id="s2-comp-tab-3" aria-selected="false" aria-controls="s2-comp-panel-3" tabindex="-1" class="tab-btn">Version C : Écrit hiérarchisé + tableau (352 mots)</button>
+  </div>
+  <div role="tabpanel" id="s2-comp-panel-1" aria-labelledby="s2-comp-tab-1" class="tabpanel">
+    
+      <p><span class="duration-badge">Version A • 1 196 mots • Texte continu sans intertitres ni tableau</span></p>
+      <p>Dans le cadre global de la réflexion pédagogique contemporaine consacrée à l'accompagnement des apprenants engagés dans des parcours de formation à distance ou hybrides, la question de la manière dont les enseignants rédigent leurs commentaires d'évaluation occupe une place tout à fait centrale et mérite une attention particulièrement soutenue. En effet, il convient de souligner dès le départ de cette analyse que, dans un environnement numérique où les échanges en face à face sont par définition beaucoup moins fréquents que dans une salle de cours traditionnelle, le texte écrit constitue très souvent le principal vecteur par lequel l'enseignant communique son jugement professionnel sur le travail accompli par l'étudiant. Toutefois, il apparaît clairement à l'observation des pratiques courantes que le simple fait d'écrire quelques mots en marge d'une copie numérique ou dans un espace de dépôt de devoirs sur une plateforme pédagogique ne suffit absolument pas, en soi, à garantir que l'apprenant va effectivement progresser dans sa maîtrise des savoirs et des méthodes disciplinaires. Pour dire les choses autrement et reformuler cette idée fondamentale, la rétroaction écrite à caractère formatif ne produit véritablement des effets positifs sur les apprentissages à distance que lorsqu'elle est rigoureusement structurée autour de critères d'évaluation explicites et résolument orientée vers les actions futures que l'étudiant devra mettre en œuvre, plutôt que d'être réduite à une simple note chiffrée accompagnée d'une appréciation globale et imprécise.</p>
+      <p>Pour bien comprendre l'ampleur de ce phénomène pédagogique et mesurer concrètement les conséquences des différentes manières de rédiger un retour écrit, il est très éclairant d'examiner les résultats d'une observation menée sur un ensemble de cent vingt copies intermédiaires rédigées par des étudiants inscrits en licence d'économie dans le cadre d'un enseignement suivi à distance. Lorsque les étudiants concernés par cette analyse ont reçu uniquement une note chiffrée sur vingt points accompagnée d'un commentaire très général et peu détaillé du type « Travail superficiel, approfondissez l'analyse », on a pu constater que soixante-douze pour cent d'entre eux ont reproduit exactement les mêmes erreurs de méthode et d'argumentation lors de la rédaction du devoir final quelques semaines plus tard. À l'inverse, dans le groupe où les enseignants avaient pris le soin de rédiger une rétroaction écrite structurée qui séparait clairement le constat précis de l'écart observé par rapport aux attentes et la formulation d'une piste concrète de correction, le taux de correction effective constaté dans les copies finales a atteint soixante-quatre pour cent. Cette comparaison chiffrée montre sans ambiguïté que la forme rédactionnelle et la précision logique du commentaire écrit déterminent directement la capacité de l'apprenant à transformer une critique en amélioration réelle de sa production intellectuelle.</p>
+      <p>Au-delà de ce constat général, l'analyse approfondie de ces pratiques permet d'identifier quatre paramètres essentiels qui conditionnent l'efficacité d'une rétroaction écrite formative dans un dispositif à distance, à commencer tout d'abord par la question fondamentale du délai de retour des copies corrigées. En effet, pour qu'un commentaire écrit puisse être lu avec attention et relié mentalement au travail fourni, il est indispensable qu'il soit transmis à l'apprenant dans un délai rapide, idéalement inférieur à sept jours ouvrés après le dépôt du devoir, c'est-à-dire à un moment où la tâche réalisée et les difficultés rencontrées lors de la rédaction sont encore suffisamment présentes à l'esprit de l'étudiant. À l'opposé, lorsque les retours écrits parviennent aux étudiants au-delà d'un délai de trois semaines, le lien cognitif avec l'exercice initial s'est largement effacé et le commentaire rédigé par l'enseignant est très rarement réinvesti dans la suite du parcours, quelle que soit par ailleurs la qualité intrinsèque des remarques formulées par le correcteur.</p>
+      <p>Le deuxième paramètre qu'il convient d'examiner avec la plus grande attention concerne la précision du diagnostic formulé dans le texte de la rétroaction, par opposition aux jugements globaux qui portent sur l'ensemble du devoir ou sur les qualités supposées de l'udiant. Concrètement, lorsqu'un correcteur écrit simplement dans la marge qu'un paragraphe est confus ou que l'argumentation manque de rigueur, l'apprenant ne dispose d'aucun repère objectif lui permettant de localiser l'origine exacte du problème dans son texte. Une rétroaction écrite rigoureuse doit au contraire cibler un passage précis de la production et expliciter clairement la nature de l'écart constaté, par exemple en indiquant à l'étudiant que son hypothèse économique initiale n'est pas reliée aux données chiffrées présentées dans le deuxième tableau de son devoir. En formulant ainsi un constat factuel et localisé, l'enseignant permet au lecteur de comprendre immédiatement sur quel élément précis porte l'analyse critique sans se sentir jugé globalement sur sa valeur personnelle.</p>
+      <p>Le troisième paramètre déterminant réside dans l'ancrage explicite de chaque commentaire écrit dans les critères d'évaluation qui ont été préalablement annoncés et expliqués aux étudiants avant la réalisation du travail demandé. Trop souvent, les remarques rédigées sur les copies apparaissent aux yeux des apprenants comme des préférences subjectives ou imprévisibles du correcteur parce qu'elles ne font aucun lien visible avec le référentiel de l'exercice. Pour éviter cette incompréhension et renforcer la transparence de l'évaluation, chaque observation formulée par écrit doit renvoyer directement à un critère précis de la grille d'évaluation communiquée en amont du travail, qu'il s'agisse de la pertinence de la problématisation, de la mobilisation exacte des concepts théoriques du cours ou de la qualité de l'interprétation des données empiriques.</p>
+      <p>Le quatrième paramètre indispensable à l'efficacité d'une rétroaction écrite consiste à accompagner systématiquement le constat critique d'une piste d'action réalisable et opérationnelle que l'étudiant pourra appliquer concrètement dès la révision suivante ou lors du prochain devoir du module. Il ne suffit pas en effet d'indiquer à l'apprenant ce qui fait défaut dans sa copie actuelle ; encore faut-il lui montrer comment franchir l'étape suivante sans pour autant rédiger le texte à sa place. Par exemple, plutôt que de laisser l'étudiant seul face à une remarque signalant un manque de lien entre théorie et données, l'enseignant formulera une consigne d'action précise en lui demandant d'ajouter une phrase reliant le taux d'inflation cité dans son introduction à l'évolution constatée du pouvoir d'achat sur la période étudiée.</p>
+      <p>Enfin, pour conclure cette présentation détaillée des conditions d'efficacité de la rétroaction écrite formative à distance, il importe de signaler une limite pratique essentielle que tout concepteur ou enseignant doit garder à l'esprit au moment de rédiger ses commentaires. Une rétroaction écrite qui deviendrait excessivement longue, touffue ou saturée de corrections exhaustives portant simultanément sur tous les détails de forme et de fond risquerait fortement de décourager la lecture et de provoquer une véritable surcharge cognitive chez l'apprenant, qui ne saurait plus par où commencer sa révision. C'est pourquoi il est vivement recommandé de sélectionner et de hiérarchiser les remarques en se limitant volontairement à deux ou trois priorités d'amélioration majeures par copie, afin de préserver la lisibilité du message et de maximiser les chances que l'étudiant s'engage activement dans la correction de son travail.</p>
+    
+    <div class="tab-nav-footer">
+      <span></span>
+      <button type="button" class="btn btn-sm" data-tab-jump="s2-comp-tab-2">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s2-comp-panel-2" aria-labelledby="s2-comp-tab-2" class="tabpanel" hidden>
+    
+      <p><span class="duration-badge">Version B • 82 mots (−93 %) • Liste télégraphique décontextualisée</span></p>
+      <h4>Principes clés de la rétroaction écrite formative en formation à distance :</h4>
+      <ul>
+        <li>Éviter de donner uniquement une note chiffrée ou une appréciation générale.</li>
+        <li>Transmettre les commentaires dans un délai court après la remise du devoir.</li>
+        <li>Formuler un diagnostic précis plutôt qu'un jugement global sur le travail.</li>
+        <li>Relier chaque remarque aux critères de la grille d'évaluation.</li>
+        <li>Proposer une piste d'action concrète pour améliorer la production suivante.</li>
+        <li>Limiter le nombre de corrections pour éviter la surcharge.</li>
+      </ul>
+      <div class="callout callout-amber">
+        <p class="callout-title">Question d'observation</p>
+        <p style="margin-bottom:0;">Qu'a-t-on gagné en rapidité de lecture, et qu'a-t-on perdu en rigueur scientifique et pédagogique (preuves empiriques, seuils précis, exemples concrets) ?</p>
+      </div>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s2-comp-tab-1">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s2-comp-tab-3">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s2-comp-panel-3" aria-labelledby="s2-comp-tab-3" class="tabpanel" hidden>
+    
+      <p><span class="duration-badge">Version C • 352 mots (−70 %) • Écrit hiérarchisé avec tableau comparatif fixe</span></p>
+      <h3>Rendre la rétroaction écrite formative efficace à distance</h3>
+      <p>Dans un dispositif de formation à distance, la rétroaction écrite n'améliore durablement les apprentissages que si elle est <strong>structurée autour de critères explicites</strong> et <strong>orientée vers l'action future</strong>, plutôt que réduite à une note ou à un commentaire général.</p>
+      <h4>Ce que montre l'observation des pratiques</h4>
+      <p>Une analyse menée sur <strong>120 copies intermédiaires en licence d'économie</strong> illustre cet écart d'efficacité :</p>
+      <ul>
+        <li><strong>Note sur 20 + appréciation vague</strong> (<em>« Travail superficiel, approfondissez l'analyse »</em>) : <strong>72 %</strong> des étudiants reproduisent les mêmes erreurs de méthode au devoir final.</li>
+        <li><strong>Rétroaction structurée</strong> (constat précis d'écart + piste concrète de correction) : le taux de correction effective atteint <strong>64 %</strong> au devoir suivant.</li>
+      </ul>
+      <h4>Les quatre paramètres d'une rétroaction écrite opérante</h4>
+      <div class="table-wrap" role="region" aria-label="Les quatre paramètres d'une rétroaction écrite opérante" tabindex="0">
+        <table>
+          <caption>Synthèse des 4 paramètres de la rétroaction écrite formative</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width:22%;">Paramètre</th>
+              <th scope="col" style="width:38%;">Condition d'efficacité</th>
+              <th scope="col" style="width:40%;">Contre-exemple vs formulation efficace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. Délai de retour</th>
+              <td>Transmettre le retour <strong>sous 7 jours ouvrés</strong>, tant que la tâche reste présente à l'esprit (au-delà de 3 semaines, le réinvestissement chute fortement).</td>
+              <td><em>À éviter :</em> retour après un mois.<br><em>À privilégier :</em> retour dans la semaine suivant le dépôt.</td>
+            </tr>
+            <tr>
+              <th scope="row">2. Précision du diagnostic</th>
+              <td>Cibler un passage précis et décrire factuellement l'écart, sans jugement global sur la personne.</td>
+              <td><em>À éviter :</em> « Argumentation confuse. »<br><em>À privilégier :</em> « L'hypothèse économique n'est pas reliée aux données du tableau 2. »</td>
+            </tr>
+            <tr>
+              <th scope="row">3. Ancrage dans les critères</th>
+              <td>Relier chaque remarque à la grille d'évaluation communiquée avant le travail.</td>
+              <td><em>À éviter :</em> remarque perçue comme subjective.<br><em>À privilégier :</em> renvoi explicite au critère « interprétation des données ».</td>
+            </tr>
+            <tr>
+              <th scope="row">4. Piste d'action réalisable</th>
+              <td>Indiquer une action précise à effectuer lors de la révision, sans rédiger à la place de l'étudiant.</td>
+              <td><em>À éviter :</em> « Complétez votre analyse. »<br><em>À privilégier :</em> « Ajoutez une phrase reliant le taux d'inflation cité à l'évolution du pouvoir d'achat. »</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Limite d'application : prévenir la surcharge de lecture.</strong> Un commentaire exhaustif corrigeant chaque détail décourage l'apprenant. Pour rester lisible et mobilisable, limitez chaque rétroaction écrite à <strong>deux ou trois priorités d'amélioration</strong> par copie.</p>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s2-comp-tab-2">← Onglet précédent</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+
+  <h3>Auto-correction commentée par critères d'analyse (15 min)</h3>
+  <div class="accordion-controls">
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-expand-all="s2-acc">Tout déplier</button>
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-collapse-all="s2-acc">Tout replier</button>
+</div>
+<div class="accordion-group" id="s2-acc">
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s2-acc-btn-1" aria-expanded="false" aria-controls="s2-acc-panel-1">
+        <span>Critère 1 — Structure logique, hiérarchisation visuelle et repérage de l&#x27;idée directrice</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s2-acc-panel-1" role="region" aria-labelledby="s2-acc-btn-1" hidden>
+      
+      <p><strong>Version A (1 196 mots) :</strong> L'idée directrice est noyée à la fin d'un premier paragraphe de plus de 200 mots. L'absence d'intertitres oblige à parcourir sept blocs compacts pour reconstituer le plan.</p>
+      <p><strong>Version B (82 mots) :</strong> Rapide à balayer mais écrase toute progression logique en plaçant thèse, paramètres et limites sur le même plan.</p>
+      <p><strong>Version C (352 mots) :</strong> L'idée directrice est énoncée dès les trois premières lignes sous un titre explicite, suivie de trois sous-titres fonctionnels.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s2-acc-btn-2" aria-expanded="false" aria-controls="s2-acc-panel-2">
+        <span>Critère 2 — Préservation des preuves, des exemples concrets et du contexte</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s2-acc-panel-2" role="region" aria-labelledby="s2-acc-btn-2" hidden>
+      
+      <p><strong>Version A :</strong> Toutes les preuves sont présentes (120 copies en licence d'économie, 72 % vs 64 %, seuil de 7 jours ouvrés vs 3 semaines, exemple du tableau 2 et du taux d'inflation) mais diluées dans des répétitions.</p>
+      <p><strong>Version B :</strong> L'ensemble des chiffres, seuils et exemples est supprimé. La séparation des preuves et des conclusions (Bates, sect. 8.2.1.2) disparaît.</p>
+      <p><strong>Version C :</strong> Réduit le texte de <strong>70 %</strong> (1 196 → 352 mots) tout en conservant 100 % des repères empiriques et exemples concrets.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s2-acc-btn-3" aria-expanded="false" aria-controls="s2-acc-panel-3">
+        <span>Critère 3 — Pertinence du recours à un tableau ou graphique fixe</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s2-acc-panel-3" role="region" aria-labelledby="s2-acc-btn-3" hidden>
+      
+      <p>Le tableau à trois colonnes de la Version C élimine les transitions répétitives (« Le deuxième paramètre qu'il convient d'examiner… ») et permet de comparer instantanément, ligne par ligne, le contre-exemple et la formulation attendue (Bates, sect. 8.2.2).</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s2-acc-btn-4" aria-expanded="false" aria-controls="s2-acc-panel-4">
+        <span>Critère 4 — Charge de lecture, accessibilité cognitive et mobilité</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s2-acc-panel-4" role="region" aria-labelledby="s2-acc-btn-4" hidden>
+      
+      <p>Des phrases courtes, un lexique constant (<em>codification</em>), une mise en page aérée et un tableau structuré garantissent une lecture fluide sur ordinateur comme sur mobile sans nécessiter d'accompagnement oral.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s2-acc-btn-5" aria-expanded="false" aria-controls="s2-acc-panel-5">
+        <span>Conclusion — Pourquoi préférer la Version C sans en faire un dogme universel ?</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s2-acc-panel-5" role="region" aria-labelledby="s2-acc-btn-5" hidden>
+      
+      <p>Pour transmettre un cadre méthodologique en autonomie, la <strong>Version C</strong> constitue le meilleur équilibre. Toutefois, un texte long développé reste nécessaire pour l'étude critique d'un texte primaire (philosophique, juridique ou littéraire), et un format ultra-court type Version B devient utile <strong>après</strong> l'apprentissage comme liste de vérification (<em>checklist</em>).</p>
+    
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-2-4">
+  <div class="step-header">
+    <h2>Étape 2.4 — Activité 2.2 : Atelier de condensation et de hiérarchisation</h2>
+    <span class="duration-badge">30 minutes • Livrable 2</span>
+  </div>
+
+  <div class="callout callout-slate">
+    <p class="callout-title">Texte source à condenser (704 mots) — Scénariser les forums de discussion asynchrones pour soutenir l'apprentissage actif</p>
+    <p>Dans le domaine de la formation à distance et de l'enseignement supérieur médiatisé par le numérique, les forums de discussion asynchrones sont très fréquemment intégrés aux environnements numériques de travail par les équipes pédagogiques dans l'espoir de recréer une dynamique collective d'échange et de débat intellectuel entre les étudiants. Pourtant, il convient de reconnaître que la simple ouverture technique d'un espace de discussion sur une plateforme d'apprentissage ne garantit en aucune façon l'émergence d'interactions réflexives de qualité ni l'approfondissement des concepts étudiés dans le cours. En réalité, un forum de discussion asynchrone ne génère des échanges intellectuellement productifs entre les apprenants que s'il est explicitement scénarisé autour d'un problème précis à résoudre, encadré par des règles de contribution claires et ponctué d'une synthèse régulière rédigée par l'enseignant.</p>
+    <p>Pour mettre en évidence de manière concrète l'impact déterminant des choix d'organisation pédagogique sur la qualité des échanges écrits, il est particulièrement instructif de comparer trois configurations distinctes observées auprès de trois cohortes successives d'un même module de master comptant chacune quarante-cinq étudiants suivis pendant huit semaines de cours. Dans la première configuration observée, l'équipe pédagogique s'était contentée d'ouvrir un forum libre intitulé « Questions et discussions » sans proposer de question de départ ni prévoir de synthèse périodique des échanges. Dans cette première configuration caractérisée par l'absence de cadrage, quatre-vingt-quatre pour cent des messages publiés sur l'ensemble des huit semaines se sont limités à de simples questions d'ordre logistique portant sur les dates de rendu ou le format des fichiers attendus, tandis que seuls six étudiants sur les quarante-cinq inscrits ont rédigé une analyse en lien avec les notions théoriques du programme.</p>
+    <p>Dans la deuxième configuration observée auprès d'une autre cohorte de quarante-cinq étudiants sur la même durée de huit semaines, les enseignants avaient choisi à l'inverse d'imposer un cadre administratif très lourd en obligeant chaque participant à publier trois messages d'au moins trois cents mots par semaine, accompagnés de références bibliographiques normées et assortis d'une pénalité sur la note finale en cas d'oubli. Dans cette deuxième configuration marquée par une surcharge de contraintes formelles, le volume global des publications a certes atteint quatre cent dix messages sur le semestre, mais l'analyse qualitative du contenu a révélé que soixante-dix-huit pour cent des interventions consistaient en de simples paraphrases du cours juxtaposées les unes à la suite des autres, sans véritable dialogue argumenté ni réponse réelle aux propositions formulées par les autres étudiants du groupe.</p>
+    <p>Dans la troisième configuration observée auprès d'une troisième cohorte de quarante-cinq étudiants pendant huit semaines, le dispositif reposait sur une scénarisation pédagogique ciblée et équilibrée : toutes les deux semaines, l'enseignant soumettait une situation-problème authentique liée à un cas professionnel, fixait une consigne limitant chaque intervention à cent cinquante mots maximum autour d'une prise de position argumentée, et publiait en fin de quinzaine une synthèse structurée mettant en regard les points d'accord et les désaccords apparus dans le groupe. Dans cette troisième configuration fondée sur un cadrage problématisé et synthétique, trente-huit étudiants sur quarante-cinq ont participé activement aux discussions et soixante et onze pour cent des messages publiés répondaient directement à l'argument d'un pair en mobilisant avec précision les concepts théoriques du module.</p>
+    <p style="margin-bottom:0;">Ces résultats comparatifs s'expliquent par un mécanisme pédagogique simple : la contrainte d'une question ouverte précise oriente l'attention vers un problème commun, la limitation de longueur oblige l'étudiant à hiérarchiser son argument plutôt qu'à réciter le cours, et la synthèse bimensuelle de l'enseignant valorise les contributions tout en stabilisant les acquis collectifs. Il convient toutefois de préciser une limite importante à ce principe d'organisation : le forum scénarisé dédié aux débats conceptuels demeure inadapté au traitement des urgences techniques ou des demandes administratives individuelles, lesquelles doivent impérativement être orientées vers un fil d'assistance dédié séparé afin d'éviter de diluer et de polluer les discussions intellectuelles du cours.</p>
+  </div>
+
+  <div class="doctool-box" id="s2-doctool">
+    <h3>Outil de condensation guidée — Livrable 2 (Séance 2)</h3>
+
+    <div class="doctool-step">
+      <h4>Étape 1 — Dégager l'idée directrice (1 à 2 phrases, ≤ 40 mots)</h4>
+      <div class="field-group">
+        <label for="s2-e1">1. Votre formulation de l'idée directrice (sans formule introductive générale)</label>
+        <textarea id="s2-e1" class="ws-input" rows="3" data-save-key="s2_e1" data-counter="s2-c1" data-max-words="40" placeholder="Ex. : Un forum de discussion asynchrone ne favorise l'apprentissage actif que si..."></textarea>
+        <div class="counter-bar" id="s2-c1">0 mot (maximum conseillé : 40 mots)</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Étape 2 — Tri éditorial : preuves à conserver vs bruit à éliminer</h4>
+      <div class="field-group">
+        <label for="s2-e2a">2A. Preuves chiffrées, contexte (cohortes/durée), mécanisme explicatif et limite à conserver impérativement</label>
+        <textarea id="s2-e2a" class="ws-input" rows="5" data-save-key="s2_e2a" data-counter="s2-c2a" placeholder="- Contexte : ...&#10;- Chiffres des 3 configurations : ...&#10;- Mécanisme : ...&#10;- Limite : ..."></textarea>
+        <div class="counter-bar" id="s2-c2a">0 mot</div>
+      </div>
+      <div class="field-group">
+        <label for="s2-e2b">2B. Éléments répétitifs ou secondaires supprimés ou fusionnés</label>
+        <textarea id="s2-e2b" class="ws-input" rows="3" data-save-key="s2_e2b" placeholder="Ex. : Suppression des formules introductives longues, factorisation de '45 étudiants sur 8 semaines'..."></textarea>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Étape 3 — Produire une version hiérarchisée (250 à 300 mots au total, tableau inclus)</h4>
+      <div class="field-group">
+        <label for="s2-e3">3. Votre texte pédagogique hiérarchisé (titre + sous-titres + texte + données du tableau)</label>
+        <textarea id="s2-e3" class="ws-input" rows="10" data-save-key="s2_e3" data-counter="s2-c3" data-min-words="250" data-max-words="300" placeholder="Titre explicite&#10;&#10;Introduction (idée directrice)...&#10;&#10;Sous-titre 1 — Effets comparés...&#10;&#10;Sous-titre 2 — Mécanisme et limite..."></textarea>
+        <div class="counter-bar" id="s2-c3">0 mot (cible : 250 à 300 mots)</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Étape 4 — Concevoir le tableau comparatif fixe (Titre + En-têtes + 3 lignes + Légende)</h4>
+      <div class="field-group">
+        <label for="s2-e4">4. Votre tableau comparatif fixe remplaçant les descriptions répétitives</label>
+        <textarea id="s2-e4" class="ws-input" rows="7" data-save-key="s2_e4" placeholder="Titre : Comparaison de trois scénarisations de forum asynchrone (N = 3 × 45 étudiants, 8 semaines)&#10;| Configuration | Modalités de cadrage | Résultats observés |&#10;| 1. Forum libre | ... | ... |&#10;Légende : ..."></textarea>
+      </div>
+    </div>
+
+    <div class="export-toolbar">
+      <button type="button" class="btn" onclick="exportDeliverable('s2-doctool', 'Livrable2_Condensation_Seance2', 'Livrable 2 — Fiche de condensation et de hiérarchisation (Séance 2)', 's2-export-status')">Télécharger ma fiche (.doc)</button>
+      <button type="button" class="btn btn-secondary" onclick="copyDeliverable('s2-doctool', 'Livrable 2 — Fiche de condensation et de hiérarchisation (Séance 2)', 's2-export-status')">Tout copier dans le presse-papiers</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimer / PDF</button>
+      <button type="button" class="btn btn-secondary" data-toggle-target="s2-corrige-modele" aria-expanded="false">Afficher / masquer le corrigé modèle (283 mots)</button>
+    </div>
+    <p class="status-msg" id="s2-export-status" aria-live="polite"></p>
+
+    <div id="s2-corrige-modele" class="callout" style="margin-top:1rem;" hidden>
+      <p class="callout-title">Corrigé modèle intégral (283 mots — réduction de 60 % sans perte de preuve)</p>
+      <p><strong>Idée directrice (36 mots) :</strong> Un forum de discussion asynchrone ne génère des échanges intellectuellement productifs que s'il est scénarisé autour d'un problème précis à résoudre, encadré par des règles de contribution claires et ponctué d'une synthèse régulière de l'enseignant.</p>
+      <hr style="border:0;border-top:1px solid var(--border-sage);margin:0.85rem 0;">
+      <h4>Scénariser les forums asynchrones pour soutenir l'apprentissage actif</h4>
+      <p>La simple ouverture d'un espace de discussion en ligne ne suffit pas à susciter un débat intellectuel. Un forum asynchrone ne produit d'échanges réflexifs que s'il est <strong>scénarisé autour d'un problème précis</strong>, <strong>encadré par des règles claires</strong> et <strong>ponctué d'une synthèse régulière de l'enseignant</strong>.</p>
+      <p><strong>Effets comparés de trois modes d'organisation :</strong> L'observation de <strong>trois cohortes d'un module de master</strong> (45 étudiants par cohorte sur 8 semaines) montre l'impact direct du cadrage pédagogique sur la nature des contributions :</p>
+      <div class="table-wrap" role="region" aria-label="Tableau corrigé des configurations de forum" tabindex="0">
+        <table>
+          <caption>Tableau 1 — Comparaison des contributions étudiantes selon la scénarisation du forum (N = 3 × 45 étudiants, 8 semaines)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Configuration du forum</th>
+              <th scope="col">Modalités de cadrage</th>
+              <th scope="col">Résultats observés</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. Forum libre</th>
+              <td>Espace « Questions et discussions » sans question de départ ni synthèse.</td>
+              <td><strong>84 %</strong> de messages logistiques (dates, formats) ; <strong>6/45</strong> étudiants publient une analyse théorique.</td>
+            </tr>
+            <tr>
+              <th scope="row">2. Forum sur-contraint</th>
+              <td>3 messages obligatoires de 300 mots/semaine avec références normées et pénalité sur la note.</td>
+              <td><strong>410</strong> messages, mais <strong>78 %</strong> de paraphrases juxtaposées sans dialogue entre pairs.</td>
+            </tr>
+            <tr>
+              <th scope="row">3. Forum scénarisé</th>
+              <td>Situation-problème toutes les 2 semaines, plafond de 150 mots par avis argumenté, synthèse bimensuelle de l'enseignant.</td>
+              <td><strong>38/45</strong> étudiants actifs ; <strong>71 %</strong> des messages répondent à un pair en mobilisant les concepts du cours.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>Légende : Seul un cadrage équilibré (problème authentique, format court et synthèse régulière) transforme le volume de messages en dialogue argumenté.</em></p>
+      <p><strong>Mécanisme explicatif et limite d'usage :</strong> Trois leviers expliquent ce résultat : la question ouverte oriente vers un problème commun, le plafond de 150 mots impose de hiérarchiser l'argument plutôt que de réciter le cours, et la synthèse bimensuelle stabilise les acquis collectifs.</p>
+      <p style="margin-bottom:0;"><strong>Limite d'application :</strong> ce forum dédié aux débats conceptuels reste inadapté aux urgences techniques ou administratives, qui doivent être traitées dans un fil d'assistance séparé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="step-section" id="etape-2-5">
+  <div class="step-header">
+    <h2>Étape 2.5 — Synthèse de la Séance 2 : cinq règles pratiques</h2>
+    <span class="duration-badge">10 minutes</span>
+  </div>
+  <div class="callout">
+    <p class="callout-title">Cinq règles pratiques d'écriture pédagogique sobre</p>
+    <ol style="margin-bottom:0;">
+      <li>Énoncez l'idée directrice dès l'ouverture de chaque page ou section.</li>
+      <li>Découpez le texte en blocs courts guidés par des titres et sous-titres explicites.</li>
+      <li>Conservez systématiquement les preuves, les exemples concrets et les limites d'application.</li>
+      <li>Transformez toute énumération comparative répétitive en tableau ou schéma fixe légendé (Bates, sect. 8.2.2).</li>
+      <li>Vérifiez que chaque support est lisible sur mobile et compréhensible sans commentaire oral.</li>
+    </ol>
+  </div>
+  <div class="action-banner">
+    <strong>Transition vers la Séance 3 :</strong> Vous savez désormais structurer l'écrit et les graphiques fixes. En <strong>Séance 3</strong>, nous étudierons comment arbitrer entre texte, audio, vidéo et informatique (<em>computing</em>) selon le cadre analytique de Tony Bates (chapitre 8).
+  </div>
+</section>
+
+    
+    <nav class="page-pager" aria-label="Navigation entre les séances">
+      <a class="btn btn-secondary" href="seance-1.html" data-page-id="seance-1">← Séance 1 : Diagnostiquer les surcharges (2 h)</a>
+      <a class="btn" href="seance-3.html" data-page-id="seance-3">Séance 3 : Arbitrer les formats médias (2 h) →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.4rem;"><strong>Parcours :</strong> Sobriété éditoriale et éco-conception des dispositifs e-learning (10 heures • 5 séances • Accès libre sans compte).</p>
+      <p style="margin-bottom: 0;"><strong>Référence théorique principale :</strong> Bates, A. W. (Tony) (2022), <em>Teaching in a Digital Age: Third Edition – General</em>, BCcampus / Pressbooks (<a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a>), chapitres 8 et 11, sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+(function() {
+  // Optional Google Sites page URL override map (leave empty for local relative links)
+  var GSITES_URLS = {
+    "index": "",
+    "seance-1": "",
+    "seance-2": "",
+    "seance-3": "",
+    "seance-4": "",
+    "seance-5": ""
+  };
+
+  document.querySelectorAll("a[data-page-id]").forEach(function(link) {
+    var pid = link.getAttribute("data-page-id");
+    if (GSITES_URLS[pid]) {
+      link.setAttribute("href", GSITES_URLS[pid]);
+      link.setAttribute("target", "_top");
+    }
+  });
+
+  // Safe sessionStorage helper (never fails inside sandboxed iframes)
+  var store = {
+    get: function(k) {
+      try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function(k, v) {
+      try { window.sessionStorage.setItem(k, v); } catch (e) {}
+    }
+  };
+
+  // Restore saved workspace inputs
+  document.querySelectorAll(".ws-input[data-save-key]").forEach(function(el) {
+    var saved = store.get(el.getAttribute("data-save-key"));
+    if (saved !== null) {
+      el.value = saved;
+    }
+    el.addEventListener("input", function() {
+      store.set(el.getAttribute("data-save-key"), el.value);
+      updateWordCounter(el);
+    });
+    updateWordCounter(el);
+  });
+
+  function updateWordCounter(el) {
+    var counterId = el.getAttribute("data-counter");
+    if (!counterId) return;
+    var target = document.getElementById(counterId);
+    if (!target) return;
+    var txt = el.value.trim();
+    var words = txt ? txt.split(/\s+/).length : 0;
+    var minW = el.getAttribute("data-min-words");
+    var maxW = el.getAttribute("data-max-words");
+    var speak = el.getAttribute("data-speak-rate");
+    var info = words + " mot" + (words > 1 ? "s" : "");
+    if (minW && maxW) {
+      info += " (cible : " + minW + " à " + maxW + " mots)";
+    } else if (maxW) {
+      info += " (maximum conseillé : " + maxW + " mots)";
+    }
+    if (speak && words > 0) {
+      var secs = Math.round((words / parseFloat(speak)) * 60);
+      var m = Math.floor(secs / 60);
+      var s = secs % 60;
+      info += " • durée orale estimée : ~" + m + " min " + (s < 10 ? "0" : "") + s + " s";
+    }
+    target.textContent = info;
+  }
+
+  // Accessible Tabs
+  document.querySelectorAll("[data-tabs]").forEach(function(tabGroup) {
+    var tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
+    var panels = Array.from(tabGroup.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, focusTab) {
+      tabs.forEach(function(t) {
+        var selected = (t === tab);
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach(function(p) {
+        var show = (p.id === tab.getAttribute("aria-controls"));
+        if (show) {
+          p.removeAttribute("hidden");
+        } else {
+          p.setAttribute("hidden", "");
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+
+    tabs.forEach(function(tab, idx) {
+      tab.addEventListener("click", function() {
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", function(e) {
+        var newIdx = null;
+        if (e.key === "ArrowRight") newIdx = (idx + 1) % tabs.length;
+        if (e.key === "ArrowLeft") newIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") newIdx = 0;
+        if (e.key === "End") newIdx = tabs.length - 1;
+        if (newIdx !== null) {
+          e.preventDefault();
+          activateTab(tabs[newIdx], true);
+        }
+      });
+    });
+
+    tabGroup.querySelectorAll("[data-tab-jump]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetId = btn.getAttribute("data-tab-jump");
+        var targetTab = tabs.find(function(t) { return t.id === targetId; });
+        if (targetTab) {
+          activateTab(targetTab, true);
+          tabGroup.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  });
+
+  // Accessible Accordions
+  document.querySelectorAll(".accordion-trigger").forEach(function(trigger) {
+    trigger.addEventListener("click", function() {
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+      var icon = trigger.querySelector(".accordion-icon");
+      if (icon) icon.textContent = expanded ? "+" : "−";
+      if (panel) {
+        if (expanded) panel.setAttribute("hidden", "");
+        else panel.removeAttribute("hidden");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-expand-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-expand-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "true");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "−";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.removeAttribute("hidden");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-collapse-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-collapse-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "false");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "+";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.setAttribute("hidden", "");
+      });
+    });
+  });
+
+  // Toggleable reveal blocks
+  document.querySelectorAll("[data-toggle-target]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = document.getElementById(btn.getAttribute("data-toggle-target"));
+      if (!target) return;
+      var isHidden = target.hasAttribute("hidden");
+      if (isHidden) {
+        target.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        target.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Global Export / Copy Helper for Documentation Tools
+  window.exportDeliverable = function(containerId, filenameBase, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var htmlParts = [
+      "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>" + escapeHtml(docTitle) + "</title>",
+      "<style>body{font-family:Arial,sans-serif;line-height:1.5;color:#1e293b;max-width:750px;margin:20px auto;}h1{color:#1f4e43;border-bottom:2px solid #1f4e43;padding-bottom:6px;}h2{color:#1e3a5f;margin-top:18px;}.box{border:1px solid #cbd5e1;padding:10px;background:#f8fafc;white-space:pre-wrap;}</style></head><body>",
+      "<h1>" + escapeHtml(docTitle) + "</h1>",
+      "<p><em>Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning — Date : " + new Date().toLocaleDateString("fr-FR") + "</em></p>"
+    ];
+
+    var fields = container.querySelectorAll(".ws-input");
+    fields.forEach(function(f, index) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (index + 1));
+      var val = f.value.trim() || "[Non renseigné]";
+      htmlParts.push("<h2>" + escapeHtml(labelText) + "</h2>");
+      htmlParts.push("<div class='box'>" + escapeHtml(val).replace(/\n/g, "<br>") + "</div>");
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      htmlParts.push("<h2>Matrice de réallocation des modalités et médias</h2>");
+      htmlParts.push("<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;width:100%;font-size:12px;'><tr><th>Objectif / Activité</th><th>Modalité initiale</th><th>Média initial</th><th>Problème</th><th>Modalité proposée</th><th>Média proposé</th><th>Justification</th></tr>");
+      matrixRows.forEach(function(tr) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        htmlParts.push("<tr>" + cells.map(function(c) { return "<td>" + escapeHtml(c) + "</td>"; }).join("") + "</tr>");
+      });
+      htmlParts.push("</table>");
+    }
+
+    htmlParts.push("</body></html>");
+    var fullHtml = htmlParts.join("\n");
+
+    try {
+      var blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filenameBase + ".doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      if (statusEl) {
+        statusEl.textContent = "Fichier « " + filenameBase + ".doc » généré. Si votre navigateur bloque le téléchargement dans un cadre intégré, utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    } catch (e) {
+      if (statusEl) {
+        statusEl.textContent = "Téléchargement direct restreint par ce navigateur : utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    }
+  };
+
+  window.copyDeliverable = function(containerId, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var lines = [docTitle.toUpperCase(), "Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning", "===================================================================="];
+    container.querySelectorAll(".ws-input").forEach(function(f, idx) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (idx + 1));
+      lines.push("\n" + labelText + "\n" + (f.value.trim() || "[Non renseigné]"));
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      lines.push("\nMATRICE DE RÉALLOCATION :");
+      matrixRows.forEach(function(tr, rIdx) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        lines.push("Ligne " + (rIdx + 1) + " : " + cells.join(" | "));
+      });
+    }
+
+    var textToCopy = lines.join("\n");
+
+    function fallbackCopy(str) {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Impossible d'accéder automatiquement au presse-papiers. Utilisez le bouton « Imprimer / Enregistrer en PDF ».";
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(function() {
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      }).catch(function() {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();
+
+</script>
+</body>
+</html>

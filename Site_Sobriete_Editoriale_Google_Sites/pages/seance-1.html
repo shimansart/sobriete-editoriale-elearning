@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 1 : Diagnostiquer les surcharges médiatiques et les obstacles techniques — Sobriété éditoriale et éco-conception e-learning</title>
+  <style>
+:root {
+  --bg-page: #fafcfb;
+  --bg-surface: #ffffff;
+  --bg-sage: #f1f6f4;
+  --bg-sage-strong: #e1ece8;
+  --bg-slate: #f4f7fa;
+  --bg-slate-strong: #e2e8f0;
+  --bg-amber: #fefce8;
+  --border-light: #cbd5e1;
+  --border-sage: #bfd3cb;
+  --primary: #1f4e43;
+  --primary-dark: #163830;
+  --secondary: #1e3a5f;
+  --accent-teal: #0f766e;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --radius: 6px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --max-width: 1020px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid #f59e0b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--border-sage);
+  padding: 1rem 0 0.75rem 0;
+}
+
+.course-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.site-title {
+  margin: 0 0 0.35rem 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--secondary);
+  line-height: 1.25;
+}
+
+.site-subtitle {
+  margin: 0 0 0.85rem 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 76ch;
+}
+
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-nav a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 4px;
+  color: var(--text-main);
+  background-color: var(--bg-slate);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.course-nav a:hover {
+  background-color: var(--bg-sage);
+  border-color: var(--border-sage);
+}
+
+.course-nav a[aria-current="page"] {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.toc-bar {
+  background-color: var(--bg-sage);
+  border-bottom: 1px solid var(--border-sage);
+  padding: 0.6rem 0;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.toc-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.toc-list a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc-list a:hover {
+  color: var(--secondary);
+}
+
+/* Main Content & Typography */
+main {
+  padding: 1.75rem 0 3rem 0;
+}
+
+.prose {
+  max-width: 76ch;
+}
+
+section.step-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-sage);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.step-header h2 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--primary);
+}
+
+.duration-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary);
+  background-color: var(--bg-slate);
+  border: 1px solid var(--border-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+h3 {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  margin: 1.35rem 0 0.6rem 0;
+}
+
+h4 {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  margin: 1.1rem 0 0.45rem 0;
+}
+
+p {
+  margin: 0 0 0.95rem 0;
+}
+
+ul, ol {
+  margin: 0 0 1.1rem 0;
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.42rem;
+}
+
+/* Callout Boxes */
+.callout {
+  border-left: 4px solid var(--primary);
+  background-color: var(--bg-sage);
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin: 1.15rem 0;
+}
+
+.callout-slate {
+  border-left-color: var(--secondary);
+  background-color: var(--bg-slate);
+}
+
+.callout-amber {
+  border-left-color: #b45309;
+  background-color: var(--bg-amber);
+}
+
+.callout-title {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0 0 0.45rem 0;
+  font-size: 1rem;
+}
+
+.callout-slate .callout-title {
+  color: var(--secondary);
+}
+
+.callout-amber .callout-title {
+  color: #92400e;
+}
+
+.action-banner {
+  background-color: var(--bg-sage-strong);
+  border: 1px solid var(--border-sage);
+  padding: 0.85rem 1.1rem;
+  border-radius: 4px;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.source-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-light);
+  padding-top: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.card h3, .card h4 {
+  margin-top: 0;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  background-color: var(--bg-surface);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--secondary);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-slate);
+  border-bottom: 1px solid var(--border-light);
+}
+
+th, td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Interactive Tabs */
+.tabs-container {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  margin: 1.15rem 0;
+  overflow: hidden;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background-color: var(--bg-slate-strong);
+  padding: 0.5rem 0.6rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: #ffffff;
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: #ffffff;
+  color: var(--primary);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 0 #ffffff;
+}
+
+.tabpanel {
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.tab-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Interactive Accordions */
+.accordion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.accordion-group {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 0.85rem 0;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.accordion-trigger {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-slate);
+  border: 0;
+  padding: 0.85rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.accordion-trigger:hover {
+  background-color: var(--bg-sage);
+}
+
+.accordion-trigger[aria-expanded="true"] {
+  background-color: var(--bg-sage);
+  color: var(--primary-dark);
+  border-bottom: 1px solid var(--border-sage);
+}
+
+.accordion-icon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.accordion-panel {
+  padding: 1rem 1.2rem;
+  background-color: #ffffff;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.52rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-slate);
+}
+
+.btn-sm {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Interactive Documentation Tool / Form Workspace */
+.doctool-box {
+  border: 2px solid var(--border-sage);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.doctool-step {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.doctool-step h4 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.field-group {
+  margin-bottom: 0.95rem;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+textarea.ws-input, input.ws-input, select.ws-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+textarea.ws-input:focus, input.ws-input:focus, select.ws-input:focus {
+  border-color: var(--primary);
+}
+
+.counter-bar {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+.export-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  background-color: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  padding: 0.9rem 1rem;
+  border-radius: 5px;
+  margin-top: 1rem;
+}
+
+.status-msg {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: 0.5rem;
+}
+
+/* Responsive Video Wrapper */
+.video-frame {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-slate);
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  margin: 1rem 0;
+}
+
+.video-ratio {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #0f172a;
+}
+
+.video-ratio iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hotspots Mockup (Séance 1) */
+.hotspot-stage {
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #e2e8f0;
+  margin: 1rem 0;
+}
+
+.hotspot-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #1f4e43;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspot-pin:hover, .hotspot-pin[aria-pressed="true"] {
+  background-color: #b91c1c;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.hotspot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.hotspot-detail {
+  border: 2px solid var(--primary);
+  background-color: var(--bg-sage);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0.85rem 0 1.25rem 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--border-sage);
+  background-color: var(--bg-surface);
+  padding: 1.5rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.page-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 640px) {
+  section.step-section {
+    padding: 1.1rem 1rem;
+  }
+  .hotspot-pin {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .skip-link, .course-nav, .toc-bar, .export-toolbar, .accordion-controls, .tab-nav-footer, .page-pager {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  section.step-section {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .accordion-panel[hidden] {
+    display: block !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller directement au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="course-kicker">Séance 1 sur 5 • Durée : 2 heures (120 min)</span>
+      <h1 class="site-title">Séance 1 : Diagnostiquer les surcharges médiatiques et les obstacles techniques</h1>
+      <p class="site-subtitle">Observer un dispositif existant avec rigueur avant toute production (120 minutes • 5 étapes)</p>
+      <nav class="course-nav" aria-label="Navigation principale du parcours">
+        <a href="index.html" data-page-id="index" title="Présentation générale du parcours (10 h)">Accueil</a>
+        <a href="seance-1.html" data-page-id="seance-1" aria-current="page" title="Diagnostiquer les surcharges (2 h)">Séance 1</a>
+        <a href="seance-2.html" data-page-id="seance-2" title="Sobriété éditoriale (2 h)">Séance 2</a>
+        <a href="seance-3.html" data-page-id="seance-3" title="Arbitrer les formats médias (2 h)">Séance 3</a>
+        <a href="seance-4.html" data-page-id="seance-4" title="Réutiliser les REL (2 h)">Séance 4</a>
+        <a href="seance-5.html" data-page-id="seance-5" title="Atelier final de remédiation (2 h)">Séance 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Sommaire de la page">
+    <div class="container">
+      <ul class="toc-list">
+        <li class="toc-label">Accès rapide :</li>
+        <li><a href="#etape-1-1">1.1 Cadrage (15 min)</a></li><li><a href="#etape-1-2">1.2 Apports Bates (30 min)</a></li><li><a href="#etape-1-3">1.3 Activité 1.1 : Module témoin (35 min)</a></li><li><a href="#etape-1-4">1.4 Activité 1.2 : Pré-diagnostic (30 min)</a></li><li><a href="#etape-1-5">1.5 Synthèse (10 min)</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main-content" class="container">
+    
+<section class="step-section" id="etape-1-1">
+  <div class="step-header">
+    <h2>Étape 1.1 — Accueil, objectifs et mode d'emploi</h2>
+    <span class="duration-badge">15 minutes</span>
+  </div>
+  <div class="prose">
+    <p>Bienvenue dans cette première séance. Avant de chercher à produire de nouveaux contenus numériques, un concepteur pédagogique doit savoir observer un dispositif existant avec un regard critique : quels médias apportent une réelle plus-value d'apprentissage, et lesquels alourdissent inutilement le parcours pour l'apprenant comme pour les infrastructures ?</p>
+    <h3>Ce que vous saurez faire à l'issue de ces 2 heures</h3>
+    <ul>
+      <li>Repérer les usages médiatiques ajoutés « par défaut » (cours magistral filmé intégralement, éléments décoratifs, supports redondants) dans un module e-learning existant.</li>
+      <li>Questionner l'utilité pédagogique réelle d'un support numérique à l'aide des cinq questions critiques préalables et de la loi de substitution égale formulées par Tony Bates (2022).</li>
+      <li>Identifier les obstacles techniques d'accès liés aux écrans mobiles de petite taille et aux connexions à faible bande passante.</li>
+      <li>Rédiger un pré-diagnostic structuré en cinq rubriques sur une séquence de formation existante.</li>
+    </ul>
+  </div>
+  <div class="callout callout-slate">
+    <p class="callout-title">Feuille de route de la Séance 1 (120 min)</p>
+    <ol style="margin-bottom:0;">
+      <li><strong>Étape 1.1 — Cadrage du parcours (15 min) :</strong> objectifs et mode opératoire sans compte.</li>
+      <li><strong>Étape 1.2 — Apports théoriques fondateurs (30 min) :</strong> les 3 chapitres de repères de Tony Bates (2022).</li>
+      <li><strong>Étape 1.3 — Activité 1.1 : Observation critique (35 min) :</strong> inspection d'un module témoin surchargé (6 repères) et auto-correction.</li>
+      <li><strong>Étape 1.4 — Activité 1.2 : Pré-diagnostic guidé (30 min) :</strong> rédaction et export local de votre fiche en 5 rubriques (Livrable 1).</li>
+      <li><strong>Étape 1.5 — Synthèse de séance (10 min) :</strong> les 4 signaux d'alerte avant d'aborder la Séance 2.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="step-section" id="etape-1-2">
+  <div class="step-header">
+    <h2>Étape 1.2 — Apports théoriques fondateurs (Tony Bates, 2022)</h2>
+    <span class="duration-badge">30 minutes • 3 chapitres</span>
+  </div>
+  <p class="prose">Parcourez successivement les trois chapitres ci-dessous pour maîtriser les critères d'analyse de Tony Bates (chapitres 8 et 11).</p>
+  <div class="tabs-container" data-tabs id="s1-book">
+  <div class="tablist" role="tablist" aria-label="Chapitres théoriques de la Séance 1">
+    <button type="button" role="tab" id="s1-book-tab-1" aria-selected="true" aria-controls="s1-book-panel-1" tabindex="0" class="tab-btn">Chapitre 1 : Les 5 questions critiques</button>
+    <button type="button" role="tab" id="s1-book-tab-2" aria-selected="false" aria-controls="s1-book-panel-2" tabindex="-1" class="tab-btn">Chapitre 2 : Média « supplément » et substitution égale</button>
+    <button type="button" role="tab" id="s1-book-tab-3" aria-selected="false" aria-controls="s1-book-panel-3" tabindex="-1" class="tab-btn">Chapitre 3 : Obstacles mobiles et bande passante</button>
+  </div>
+  <div role="tabpanel" id="s1-book-panel-1" aria-labelledby="s1-book-tab-1" class="tabpanel">
+    
+      <h3>1. Les cinq questions critiques avant de choisir un média (Bates, 2022, ch. 8, sect. 8.1.2)</h3>
+      <p>Lorsqu'ils conçoivent ou refondent un module e-learning, de nombreux formateurs commencent par l'outil technique : « Je vais enregistrer une vidéo de mon cours » ou « Je vais déposer mes diapositives en PDF ». Or, dans le chapitre 8 de <em>Teaching in a Digital Age</em> (section 8.1.2), Tony Bates (2022) montre que le choix d'un média ne doit jamais être la première décision.</p>
+      <h4>Un processus de décision itératif en cinq questions</h4>
+      <ol>
+        <li><strong>Quelle est ma position épistémologique ?</strong> Quelle conception ai-je de la connaissance et de la manière dont elle doit être enseignée (transmission descendante d'informations ou construction active et critique par l'apprenant) ?</li>
+        <li><strong>Quels sont les résultats d'apprentissage visés (<em>desired learning outcomes</em>) ?</strong> Qu'est-ce que l'apprenant doit réellement comprendre, savoir faire ou analyser à la fin de la séquence ?</li>
+        <li><strong>Quelles méthodes pédagogiques vais-je employer ?</strong> Quelles situations d'apprentissage, exercices ou démarches d'analyse vont permettre d'atteindre ces résultats ?</li>
+        <li><strong>Quelles sont les caractéristiques éducatives uniques de chaque média ?</strong> En quoi le texte, l'image fixe, l'audio, la vidéo ou l'outil informatique répondent-ils spécifiquement aux exigences de cet apprentissage ?</li>
+        <li><strong>Quelles ressources sont disponibles ?</strong> De quel temps de conception, de quel soutien technique, de quel budget et de quelles infrastructures disposent l'enseignant et les apprenants ?</li>
+      </ol>
+      <p>Ces cinq questions ne forment pas une chaîne rigide mais un <strong>processus itératif</strong> : une contrainte de ressources (question 5) peut amener à ajuster une méthode (question 3). En revanche, inverser l'ordre des priorités en imposant un média dès le départ conduit presque toujours à produire des contenus lourds et peu efficaces.</p>
+      <div class="callout">
+        <p class="callout-title">Pause réflexive (2 min)</p>
+        <p style="margin-bottom:0;">Pensez à un module en ligne que vous avez récemment suivi ou conçu. À quelle étape le choix des formats (vidéo, PDF, diaporama) a-t-il été décidé ?</p>
+      </div>
+      <p class="source-note">Source : Bates, A. W. (2022), <em>Teaching in a Digital Age</em> (3ᵉ éd.), BCcampus, Chapitre 8, section 8.1.2 (CC BY-NC 4.0).</p>
+    
+    <div class="tab-nav-footer">
+      <span></span>
+      <button type="button" class="btn btn-sm" data-tab-jump="s1-book-tab-2">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s1-book-panel-2" aria-labelledby="s1-book-tab-2" class="tabpanel" hidden>
+    
+      <h3>2. Le média « supplément » et la loi de substitution égale</h3>
+      <h4>Première dérive : le média ajouté comme un simple « supplément »</h4>
+      <p>Dans son analyse des usages de la vidéo et des médias numériques (chapitre 8, sections 8.4.5 et 8.4.7), Tony Bates (2022) observe que les technologies sont très souvent intégrées après coup, comme un simple <strong>supplément</strong> ajouté à un cours existant (<em>an afterthought or an 'extra'</em>), sans réflexion sur leur valeur ajoutée pédagogique.</p>
+      <p>L'exemple le plus fréquent de cette dérive est la <strong>captation intégrale d'un cours magistral</strong> (<em>recording a classroom lecture</em>) : on filme un enseignant parlant pendant 45 ou 60 minutes devant un tableau ou un diaporama, puis on dépose ce fichier sur la plateforme. Ce format n'exploite aucune des caractéristiques propres de la vidéo (comme montrer un phénomène dynamique, une expérience dangereuse ou un geste technique précis) et place l'apprenant dans une posture passive, sans consigne d'analyse.</p>
+      <h4>Deuxième dérive : croire que la technologie remplace la pédagogie</h4>
+      <p>Dans le chapitre 11 (sections 11.2.2 et 11.5.2), Bates (2022) formule un principe fondamental appelé la <strong>loi de substitution égale</strong> (<em>law of equal substitution</em>) : sur le plan strictement pédagogique, la majorité des contenus peuvent être enseignés tout aussi efficacement en présence ou à distance, ou à travers différents supports, dès lors que la conception pédagogique est rigoureuse.</p>
+      <ul>
+        <li><strong>Means et al. (2010)</strong> <em>(cités par Bates, 2022, ch. 11, sect. 11.2.2)</em> : méta-analyse montrant qu'il n'existe pas de supériorité intrinsèque de l'enseignement tout en ligne sur le présentiel lorsque les méthodes pédagogiques sont identiques.</li>
+        <li><strong>Tamim et al. (2011)</strong> <em>(cités par Bates, 2022, ch. 11, sect. 11.2.2)</em> : synthèse de quarante ans de recherches concluant que ce sont les <strong>facteurs pédagogiques</strong> (clarté de la structure, engagement actif, accompagnement) et non l'outil technologique lui-même qui expliquent les différences de réussite.</li>
+        <li><strong>Wilbur Schramm (1977)</strong> <em>(cité par Bates, 2022, ch. 11, sect. 11.2.2)</em> : la bonne question n'est pas de savoir si un média est globalement « supérieur » à un autre, mais quels types d'apprentissage chaque média facilite le mieux, et dans quelles conditions.</li>
+      </ul>
+      <div class="callout">
+        <p class="callout-title">Pause réflexive (2 min)</p>
+        <p style="margin-bottom:0;">Dans votre pratique, quels contenus sont actuellement proposés en vidéo ou en fichiers lourds alors qu'un texte structuré ou un schéma fixe remplirait exactement la même fonction pédagogique ?</p>
+      </div>
+      <p class="source-note">Sources : Bates (2022), Chapitre 8 (sect. 8.4.5, 8.4.7) et Chapitre 11 (sect. 11.2.2, 11.5.2) ; citations secondaires : Means et al. (2010), Tamim et al. (2011), Schramm (1977).</p>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s1-book-tab-1">← Onglet précédent</button>
+      <button type="button" class="btn btn-sm" data-tab-jump="s1-book-tab-3">Onglet suivant →</button>
+    </div>
+  </div>
+  <div role="tabpanel" id="s1-book-panel-3" aria-labelledby="s1-book-tab-3" class="tabpanel" hidden>
+    
+      <h3>3. Les obstacles techniques : petits écrans et faible bande passante</h3>
+      <p>Un diagnostic de sobriété ne porte pas uniquement sur la valeur pédagogique des contenus : il doit aussi vérifier si tous les apprenants peuvent réellement consulter le cours dans de bonnes conditions matérielles.</p>
+      <h4>1. L'affichage sur les écrans mobiles de petite taille</h4>
+      <p>Dans le chapitre 8 (section 8.5.2, Figure 8.5.2 et section 8.5.4), Bates (2022) rappelle qu'une part croissante d'apprenants accède aux environnements numériques depuis des smartphones dotés de petits écrans plutôt que depuis un ordinateur de bureau. Lorsqu'un module repose sur des colonnes multiples figées, des textes longs non hiérarchisés, des tableaux très larges ou des simulations complexes conçues uniquement pour un grand moniteur, la lecture devient pénible et la navigation tactile source d'erreurs.</p>
+      <h4>2. Le poids des fichiers et les connexions à faible bande passante</h4>
+      <p>Dans le chapitre 8 (section 8.3.4) et le chapitre 11 (section 11.3.1.4), Bates (2022) souligne que tous les apprenants ne bénéficient pas d'une connexion fibre optique illimitée. Les personnes situées en zone rurale ou isolée, celles qui utilisent des liaisons satellitaires ou des forfaits mobiles limités subissent des temps de chargement prohibitifs face aux fichiers volumineux (vidéos HD de longue durée, diaporamas non compressés, PDF scannés lourds). À l'inverse, le texte structuré et l'audio compressé exigent beaucoup moins de bande passante (<em>far less bandwidth</em>).</p>
+      <div class="callout">
+        <p class="callout-title">Synthèse de l'Étape 1.2 : les 4 questions de diagnostic</p>
+        <ol style="margin-bottom:0;">
+          <li><strong>Utilité pédagogique unique :</strong> ce média est-il indispensable à l'objectif visé, ou n'est-il qu'un simple « supplément » ?</li>
+          <li><strong>Non-redondance :</strong> le même contenu est-il inutilement dupliqué sous plusieurs formats lourds ?</li>
+          <li><strong>Lisibilité mobile :</strong> le contenu reste-t-il clair et structuré sur un petit écran de smartphone ?</li>
+          <li><strong>Sobriété de débit :</strong> le poids des ressources permet-il une consultation fluide avec une connexion lente ?</li>
+        </ol>
+      </div>
+      <p class="source-note">Sources : Bates (2022), Chapitre 8 (sect. 8.3.4, 8.5.2 Figure 8.5.2, 8.5.4) et Chapitre 11 (sect. 11.3.1.4).</p>
+    
+    <div class="tab-nav-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-tab-jump="s1-book-tab-2">← Onglet précédent</button>
+      <span></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-1-3">
+  <div class="step-header">
+    <h2>Étape 1.3 — Activité 1.1 : Observation critique d'un module témoin surchargé</h2>
+    <span class="duration-badge">35 minutes (20 min exploration + 15 min correction)</span>
+  </div>
+  <div class="prose">
+    <p><strong>Mise en situation :</strong> Vous êtes sollicité(e) pour évaluer la première version d'un module intitulé <em>« Introduction à la gestion de projet agile »</em> avant sa mise en ligne auprès d'un public hétérogène (dont de nombreux apprenants consultant la plateforme sur smartphone ou depuis des zones à faible débit).</p>
+    <ol>
+      <li>Cliquez successivement sur les <strong>6 repères numérotés</strong> sur la maquette (ou sur les boutons Zone 1 à Zone 6 juste en dessous) pour inspecter chaque bloc.</li>
+      <li>Notez sur vos notes personnelles ce qui pose problème au regard des <strong>4 critères de diagnostic</strong> (utilité pédagogique unique, non-redondance, lisibilité mobile, sobriété de débit).</li>
+      <li>Dépliez ensuite les 6 volets de l'accordéon d'auto-correction pour confronter votre diagnostic à l'analyse appuyée sur Tony Bates (2022).</li>
+    </ol>
+  </div>
+
+  <div class="hotspot-toolbar" role="group" aria-label="Sélection directe des 6 zones de la maquette">
+    <button type="button" class="btn btn-secondary btn-sm" data-hs="1">Zone 1 : Bannière GIF</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-hs="2">Zone 2 : Vidéo 45 min</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-hs="3">Zone 3 : 3 fichiers (74 Mo)</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-hs="4">Zone 4 : Texte 3 colonnes</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-hs="5">Zone 5 : Simulateur 3D</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-hs="6">Zone 6 : Lien brut 1 h 15</button>
+  </div>
+
+  <div class="hotspot-stage">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Maquette du module témoin surchargé — Introduction à la gestion de projet agile (Séance 1)</title>
+  <desc id="svgDesc">Maquette d'un module e-learning fictif comportant six zones illustrant des surcharges médiatiques et obstacles techniques : bannière animée lourde (Zone 1), vidéo magistrale de 45 min (Zone 2), trois fichiers redondants (Zone 3), texte dense sur trois colonnes étroites (Zone 4), simulateur 3D en anglais (Zone 5) et lien vidéo externe brut de 1 h 15 (Zone 6).</desc>
+
+  <defs>
+    <!-- Motif géométrique chargé pour la Zone 1 -->
+    <pattern id="busyBannerPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#d97706"/>
+      <circle cx="15" cy="15" r="14" fill="#ec4899" opacity="0.75"/>
+      <polygon points="30,5 55,50 5,50" fill="#3b82f6" opacity="0.75"/>
+      <rect x="35" y="10" width="20" height="20" fill="#10b981" opacity="0.75"/>
+    </pattern>
+  </defs>
+
+  <!-- Fond général navigateur -->
+  <rect x="0" y="0" width="1200" height="850" fill="#e2e8f0"/>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 1 : EN-TÊTE PLEINE LARGEUR (y: 0 - 130 px) - Hotspot 1 (50%, 8%) -->
+  <!-- ===================================================================== -->
+  <rect x="0" y="0" width="1200" height="34" fill="#1e293b"/>
+  <circle cx="18" cy="17" r="5" fill="#ef4444"/>
+  <circle cx="34" cy="17" r="5" fill="#f59e0b"/>
+  <circle cx="50" cy="17" r="5" fill="#10b981"/>
+  <text x="72" y="22" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#f8fafc">Cours Moodle : Introduction à la gestion de projet agile — Séance 1</text>
+
+  <rect x="0" y="34" width="1200" height="96" fill="url(#busyBannerPattern)"/>
+  <!-- Voile clair réduisant volontairement le contraste du titre blanc -->
+  <rect x="0" y="34" width="1200" height="96" fill="#ffffff" opacity="0.32"/>
+  <text x="600" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="1">BIENVENUE DANS L'UNIVERS AGILE 360° !</text>
+  <!-- Badge GIF animé 4,2 Mo -->
+  <rect x="965" y="46" width="210" height="28" rx="4" fill="#b91c1c"/>
+  <text x="1070" y="65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">[GIF ANIMÉ • 4,2 Mo]</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 2 : COLONNE PRINCIPALE GAUCHE HAUT (x: 30-760, y: 150-440)       -->
+  <!-- Lecteur vidéo 45 min - Hotspot 2 (33%, 34%)                           -->
+  <!-- ===================================================================== -->
+  <rect x="30" y="150" width="730" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="176" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">1. Regardez le cours enregistré en amphi</text>
+
+  <!-- Cadre vidéo sombre -->
+  <rect x="48" y="188" width="694" height="196" fill="#1e293b"/>
+  <!-- Tableau blanc éloigné dans l'amphi -->
+  <rect x="275" y="212" width="240" height="95" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <line x1="290" y1="230" x2="495" y2="230" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="244" x2="460" y2="244" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="258" x2="480" y2="258" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="272" x2="430" y2="272" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="290" y1="286" x2="470" y2="286" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Silhouette minuscule de l'enseignant -->
+  <circle cx="242" cy="268" r="10" fill="#64748b"/>
+  <path d="M225,315 C225,288 259,288 259,315 Z" fill="#64748b"/>
+
+  <!-- Bouton Lecture central -->
+  <circle cx="395" cy="282" r="26" fill="#0f172a" opacity="0.82" stroke="#ffffff" stroke-width="2"/>
+  <polygon points="389,270 389,294 409,282" fill="#ffffff"/>
+
+  <!-- Badge HD 480 Mo -->
+  <rect x="575" y="198" width="155" height="24" rx="4" fill="#b91c1c"/>
+  <text x="652" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">1080p HD • 480 Mo</text>
+
+  <!-- Barre de contrôle vidéo -->
+  <rect x="48" y="354" width="694" height="30" fill="#0f172a"/>
+  <polygon points="62,362 62,376 74,369" fill="#ffffff"/>
+  <rect x="88" y="366" width="495" height="6" rx="3" fill="#475569"/>
+  <rect x="88" y="366" width="12" height="6" rx="3" fill="#ef4444"/>
+  <text x="598" y="373" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#f8fafc">00:00 / 45:18</text>
+
+  <text x="48" y="414" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#334155">Captation intégrale du cours magistral en amphithéâtre (sans découpage ni consigne)</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 3 : COLONNE LATÉRALE DROITE HAUT (x: 790-1170, y: 150-440)       -->
+  <!-- 3 fichiers redondants - Hotspot 3 (82%, 34%)                          -->
+  <!-- ===================================================================== -->
+  <rect x="790" y="150" width="380" height="290" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="808" y="178" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">Supports du cours (même contenu)</text>
+  <text x="808" y="198" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Total pièces jointes : 74 Mo</text>
+
+  <!-- Fichier 1 : PPTX -->
+  <rect x="808" y="212" width="344" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="818" y="223" width="40" height="40" rx="4" fill="#d97706"/>
+  <text x="838" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">PPTX</text>
+  <text x="870" y="239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Diaporama_brut_42_slides.pptx</text>
+  <text x="870" y="258" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">18 Mo • 42 diapositives brutes</text>
+
+  <!-- Fichier 2 : PDF scanné -->
+  <rect x="808" y="284" width="344" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="818" y="295" width="40" height="40" rx="4" fill="#b91c1c"/>
+  <text x="838" y="320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">PDF</text>
+  <text x="870" y="311" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Polycopie_scanne_24p.pdf</text>
+  <text x="870" y="330" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">14 Mo • Image non sélectionnable</text>
+
+  <!-- Fichier 3 : MP3 -->
+  <rect x="808" y="356" width="344" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="818" y="367" width="40" height="40" rx="4" fill="#2563eb"/>
+  <text x="838" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">MP3</text>
+  <text x="870" y="383" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">Audio_brut_amphi_45min.mp3</text>
+  <text x="870" y="402" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">42 Mo • Enregistrement non monté</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 4 : COLONNE PRINCIPALE GAUCHE BAS (x: 30-760, y: 465-720)        -->
+  <!-- Texte compact 3 colonnes étroites - Hotspot 4 (33%, 70%)              -->
+  <!-- ===================================================================== -->
+  <rect x="30" y="465" width="730" height="255" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="490" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">2. Cadre théorique (650 mots sans intertitre ni liste — 3 colonnes fixes)</text>
+
+  <!-- 3 colonnes étroites simulées -->
+  <rect x="48" y="502" width="220" height="202" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="285" y="502" width="220" height="202" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="522" y="502" width="220" height="202" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">
+    <!-- Colonne 1 -->
+    <text x="56" y="518">La gestion de projet agile repose sur</text>
+    <text x="56" y="532">un ensemble de principes itératifs et</text>
+    <text x="56" y="546">incrémentaux définis dans le manifeste</text>
+    <text x="56" y="560">de 2001 (voir annexe) qui privilégie</text>
+    <text x="56" y="574">les individus et leurs interactions</text>
+    <text x="56" y="588">plutôt que les processus et les outils</text>
+    <text x="56" y="602">rigides dans les organisations complexes</text>
+    <text x="56" y="616">soumises à des changements fréquents</text>
+    <text x="56" y="630">de périmètre fonctionnel (voir annexe).</text>
+    <text x="56" y="644">Contrairement au modèle en cascade</text>
+    <text x="56" y="658">séquentiel où chaque phase doit être</text>
+    <text x="56" y="672">entièrement validée avant d'engager</text>
+    <text x="56" y="686">la suivante sans retour en arrière...</text>
+
+    <!-- Colonne 2 -->
+    <text x="293" y="518">Dans le cadre méthodologique Scrum</text>
+    <text x="293" y="532">l'équipe s'organise autour de trois</text>
+    <text x="293" y="546">rôles distincts sans hiérarchie interne</text>
+    <text x="293" y="560">le Product Owner chargé de maximiser</text>
+    <text x="293" y="574">la valeur du produit et de prioriser</text>
+    <text x="293" y="588">le carnet de produit (voir annexe),</text>
+    <text x="293" y="602">le Scrum Master garant de l'application</text>
+    <text x="293" y="616">du cadre empirique et de la levée</text>
+    <text x="293" y="630">des obstacles opérationnels quotidiens,</text>
+    <text x="293" y="644">et l'équipe de réalisation pluridisci-</text>
+    <text x="293" y="658">plinaire qui livre un incrément fini</text>
+    <text x="293" y="672">à chaque itération courte de deux à</text>
+    <text x="293" y="686">quatre semaines appelée sprint...</text>
+
+    <!-- Colonne 3 -->
+    <text x="530" y="518">Les événements rituels ponctuent</text>
+    <text x="530" y="532">chaque cycle de travail afin d'assurer</text>
+    <text x="530" y="546">la transparence, l'inspection régulière</text>
+    <text x="530" y="560">et l'adaptation continue des livrables</text>
+    <text x="530" y="574">(voir annexe) : planification de sprint,</text>
+    <text x="530" y="588">mêlée quotidienne de quinze minutes,</text>
+    <text x="530" y="602">revue de sprint avec les parties</text>
+    <text x="530" y="616">prenantes et rétrospective d'équipe</text>
+    <text x="530" y="630">visant l'amélioration des pratiques.</text>
+    <text x="530" y="644">L'ensemble des indicateurs d'avancement</text>
+    <text x="530" y="658">est consolidé dans des graphiques de</text>
+    <text x="530" y="672">suivi détaillés présentés séparément</text>
+    <text x="530" y="686">dans les documents complémentaires...</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 5 : COLONNE LATÉRALE DROITE BAS (x: 790-1170, y: 465-720)        -->
+  <!-- Simulateur 3D externe en anglais - Hotspot 5 (82%, 70%)               -->
+  <!-- ===================================================================== -->
+  <rect x="790" y="465" width="380" height="255" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <rect x="790" y="465" width="380" height="32" rx="6" fill="#334155"/>
+  <text x="806" y="486" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#f8fafc">Agile Enterprise Simulator 3D (English only)</text>
+
+  <!-- Roue de chargement bloquée à 35% -->
+  <circle cx="980" cy="560" r="26" fill="none" stroke="#334155" stroke-width="6"/>
+  <path d="M980,534 A26,26 0 0,1 1004,570" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <text x="980" y="565" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#38bdf8">35%</text>
+
+  <text x="980" y="612" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#e2e8f0">Chargement des textures WebGL...</text>
+  <rect x="850" y="628" width="260" height="26" rx="4" fill="#b91c1c"/>
+  <text x="980" y="645" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">Écran 1920×1080 requis</text>
+  <text x="980" y="684" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">Application externe (iframe) • Sans consigne</text>
+
+  <!-- ===================================================================== -->
+  <!-- ZONE 6 : BANDEAU PIED DE PAGE (x: 30-1170, y: 740-825)                -->
+  <!-- Lien externe brut 1 h 15 - Hotspot 6 (50%, 92%)                       -->
+  <!-- ===================================================================== -->
+  <rect x="30" y="740" width="1140" height="85" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="50" y="766" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">Pour aller plus loin :</text>
+  <text x="50" y="790" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#2563eb" text-decoration="underline">http://perso-videos-diverses.example/conf-agile-1h15</text>
+  <text x="50" y="811" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#475569">Conférence externe de 1 h 15 (aucune question associée • hébergement personnel non pérenne)</text>
+</svg>
+    <button type="button" class="hotspot-pin" style="left:50%;top:8%;" data-hs="1" aria-label="Repère 1 : Bannière d'accueil animée" aria-pressed="true">1</button>
+    <button type="button" class="hotspot-pin" style="left:33%;top:34%;" data-hs="2" aria-label="Repère 2 : Captation intégrale du cours magistral" aria-pressed="false">2</button>
+    <button type="button" class="hotspot-pin" style="left:82%;top:34%;" data-hs="3" aria-label="Repère 3 : Empilement de trois fichiers redondants" aria-pressed="false">3</button>
+    <button type="button" class="hotspot-pin" style="left:33%;top:70%;" data-hs="4" aria-label="Repère 4 : Texte théorique compact sur trois colonnes étroites" aria-pressed="false">4</button>
+    <button type="button" class="hotspot-pin" style="left:82%;top:70%;" data-hs="5" aria-label="Repère 5 : Simulateur 3D externe en anglais" aria-pressed="false">5</button>
+    <button type="button" class="hotspot-pin" style="left:50%;top:92%;" data-hs="6" aria-label="Repère 6 : Lien brut vers une conférence externe de 1 h 15" aria-pressed="false">6</button>
+  </div>
+
+  <div class="hotspot-detail" id="hs-detail-box" aria-live="polite">
+    <h3 id="hs-title" style="margin-top:0;">Zone 1 : Bannière d'accueil animée</h3>
+    <p id="hs-nature"><strong>Nature du bloc :</strong> Image animée décorative (GIF, poids : 4,2 Mo, largeur pleine page).</p>
+    <p id="hs-content"><strong>Contenu affiché :</strong> Animation graphique abstraite accompagnée du slogan « Bienvenue dans l'univers Agile 360° ! » écrit en blanc sur fond pastel multicolore.</p>
+    <p id="hs-question"><strong>Question de diagnostic :</strong> Quel rôle pédagogique précis cette animation joue-t-elle dans la compréhension de la gestion de projet agile, et quel est son coût technique au chargement ?</p>
+    <p id="hs-criteria"><strong>Critère de diagnostic mobilisé :</strong> Utilité pédagogique unique du média vs média ajouté comme simple « supplément » décoratif ; sobriété de poids de page.</p>
+    <p id="hs-ref" style="margin-bottom:0;"><strong>Référence documentaire :</strong> Tony Bates (2022), <em>Teaching in a Digital Age</em> (3ᵉ éd.), Chapitre 8, sections 8.1.2 (Question 4) et 8.4.7.</p>
+  </div>
+
+  <h3>Auto-correction commentée : analyse des 6 zones du module témoin (15 min)</h3>
+  <div class="accordion-controls">
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-expand-all="s1-acc">Tout déplier</button>
+  <button type="button" class="btn btn-secondary btn-sm" data-accordion-collapse-all="s1-acc">Tout replier</button>
+</div>
+<div class="accordion-group" id="s1-acc">
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s1-acc-btn-1" aria-expanded="false" aria-controls="s1-acc-panel-1">
+        <span>1. Diagnostic Zone 1 : Bannière animée décorative (4,2 Mo)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s1-acc-panel-1" role="region" aria-labelledby="s1-acc-btn-1" hidden>
+      
+      <p><strong>Diagnostic :</strong> Surcharge décorative sans valeur pédagogique.</p>
+      <p><strong>Explication pédagogique :</strong> Cette bannière illustre le réflexe du média ajouté comme un simple « supplément » décoratif. L'animation de 4,2 Mo ne transmet aucune notion sur la gestion de projet agile, ralentit le chargement initial de la page et dégrade la lisibilité du titre en raison d'un contraste insuffisant entre le texte blanc et le fond pastel multicolore.</p>
+      <p><strong>Proposition de remédiation :</strong> Supprimer l'animation et la remplacer par un titre textuel clair en HTML sur fond uni contrasté (&lt; 1 Ko).</p>
+      <p class="source-note">Référence : Tony Bates (2022), Chapitre 8, sections 8.1.2 (Question 4) et 8.4.7.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s1-acc-btn-2" aria-expanded="false" aria-controls="s1-acc-panel-2">
+        <span>2. Diagnostic Zone 2 : Captation vidéo magistrale de 45 min (480 Mo)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s1-acc-panel-2" role="region" aria-labelledby="s1-acc-btn-2" hidden>
+      
+      <p><strong>Diagnostic :</strong> Usage inapproprié de la vidéo et barrière de bande passante.</p>
+      <p><strong>Explication pédagogique :</strong> La caméra fixe filmant un enseignant éloigné devant un tableau illisible n'exploite aucune propriété spécifique de la vidéo (démonstration dynamique, expérience ou geste technique) et place l'apprenant dans une posture passive sans consigne. De plus, un fichier de 480 Mo pénalise lourdement les apprenants disposant d'une connexion lente ou d'un forfait mobile limité.</p>
+      <p><strong>Proposition de remédiation :</strong> Remplacer cette captation par un texte structuré présentant les concepts clés, complété éventuellement par une capsule audio courte (3 min) commentant un schéma fixe léger.</p>
+      <p class="source-note">Référence : Tony Bates (2022), Chapitre 8, sections 8.3.4, 8.4.5, 8.4.7 et Chapitre 11, section 11.3.1.4.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s1-acc-btn-3" aria-expanded="false" aria-controls="s1-acc-panel-3">
+        <span>3. Diagnostic Zone 3 : Empilement de 3 fichiers redondants (74 Mo)</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s1-acc-panel-3" role="region" aria-labelledby="s1-acc-btn-3" hidden>
+      
+      <p><strong>Diagnostic :</strong> Redondance inutile et format PDF scanné inaccessible.</p>
+      <p><strong>Explication pédagogique :</strong> Proposer simultanément la vidéo, le diaporama brut (18 Mo), le polycopié scanné (14 Mo) et l'audio du même cours (42 Mo) relève d'une accumulation technologique sans plus-value pédagogique. En outre, un PDF scanné sous forme d'image empêche le reformatage sur mobile et la lecture par synthèse vocale.</p>
+      <p><strong>Proposition de remédiation :</strong> Sélectionner un seul support de référence léger et accessible (texte HTML structuré) et supprimer les fichiers bruts redondants.</p>
+      <p class="source-note">Référence : Tony Bates (2022), Chapitre 8, section 8.1.2 et Chapitre 11, sections 11.2.2 et 11.5.2 (loi de substitution égale).</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s1-acc-btn-4" aria-expanded="false" aria-controls="s1-acc-panel-4">
+        <span>4. Diagnostic Zone 4 : Texte compact sur 3 colonnes étroites</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s1-acc-panel-4" role="region" aria-labelledby="s1-acc-btn-4" hidden>
+      
+      <p><strong>Diagnostic :</strong> Illisibilité sur smartphone et défaut de structuration éditoriale.</p>
+      <p><strong>Explication pédagogique :</strong> Une mise en page figée sur trois colonnes étroites oblige l'utilisateur sur smartphone à zoomer et défiler horizontalement en permanence. Par ailleurs, l'absence d'intertitres, de listes et de mise en gras prive le texte écrit de sa force première : offrir une structure linéaire claire permettant de distinguer les idées directrices et les exemples.</p>
+      <p><strong>Proposition de remédiation :</strong> Adopter une mise en page fluide sur une seule colonne, découper le texte avec des intertitres explicites et remplacer les renvois obscurs « (voir annexe) » par des exemples intégrés.</p>
+      <p class="source-note">Référence : Tony Bates (2022), Chapitre 8, sections 8.2.1.2, 8.5.2 (Figure 8.5.2) et 8.5.4.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s1-acc-btn-5" aria-expanded="false" aria-controls="s1-acc-panel-5">
+        <span>5. Diagnostic Zone 5 : Simulateur 3D externe en anglais</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s1-acc-panel-5" role="region" aria-labelledby="s1-acc-btn-5" hidden>
+      
+      <p><strong>Diagnostic :</strong> Inadéquation aux objectifs d'introduction et aux équipements des apprenants.</p>
+      <p><strong>Explication pédagogique :</strong> Avant d'intégrer un outil informatique complexe, il convient de vérifier son adéquation avec les résultats d'apprentissage visés et avec les ressources matérielles réelles des apprenants. Imposer une simulation 3D en langue anglaise exigeant un écran 1920×1080 dans un module d'initiation crée un obstacle linguistique et technique injustifié.</p>
+      <p><strong>Proposition de remédiation :</strong> Supprimer ce simulateur externe et proposer une étude de cas écrite simple, en français et guidée par des questions.</p>
+      <p class="source-note">Référence : Tony Bates (2022), Chapitre 8, sections 8.1.2 (Questions 2, 4 et 5) et 8.5.2.</p>
+    
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h4 style="margin:0;font-size:inherit;">
+      <button type="button" class="accordion-trigger" id="s1-acc-btn-6" aria-expanded="false" aria-controls="s1-acc-panel-6">
+        <span>6. Diagnostic Zone 6 : Lien brut vers une conférence externe de 1 h 15</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </button>
+    </h4>
+    <div class="accordion-panel" id="s1-acc-panel-6" role="region" aria-labelledby="s1-acc-btn-6" hidden>
+      
+      <p><strong>Diagnostic :</strong> Absence d'encadrement pédagogique et risque de lien mort.</p>
+      <p><strong>Explication pédagogique :</strong> Deux écueils majeurs apparaissent lorsqu'on dépose ainsi un lien vidéo externe brut : d'une part, une ressource déposée sans mise en contexte ni question d'analyse est rarement exploitée efficacement par l'apprenant ; d'autre part, les liens vers des pages personnelles non institutionnelles deviennent fréquemment inactifs (liens morts).</p>
+      <p><strong>Proposition de remédiation :</strong> Si une ressource externe est réellement pertinente, vérifier sa pérennité et ses droits d'utilisation, indiquer un extrait minuté précis et formuler une question d'observation.</p>
+      <p class="source-note">Référence : Tony Bates (2022), Chapitre 8, sections 8.4.5 et 8.4.7 ; Chapitre 11, section 11.4.2.5.</p>
+    
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="step-section" id="etape-1-4">
+  <div class="step-header">
+    <h2>Étape 1.4 — Activité 1.2 : Atelier de pré-diagnostic guidé en 5 rubriques</h2>
+    <span class="duration-badge">30 minutes • Livrable 1</span>
+  </div>
+  <div class="prose">
+    <p><strong>Objectif de l'atelier :</strong> Transposez directement les cinq questions critiques de Tony Bates (2022, ch. 8, sect. 8.1.2) et les critères techniques d'accessibilité sur une séquence de votre choix :</p>
+    <ul>
+      <li><strong>Option A (recommandée) :</strong> un module e-learning ou une séquence numérique issue de votre propre pratique professionnelle.</li>
+      <li><strong>Option B (cas de secours) :</strong> le module témoin <em>« Introduction à la gestion de projet agile (version surchargée) »</em> étudié à l'Activité 1.1.</li>
+    </ul>
+  </div>
+
+  <div class="doctool-box" id="s1-doctool">
+    <h3>Outil de rédaction guidée — Livrable 1 : Fiche de pré-diagnostic (Séance 1)</h3>
+
+    <div class="doctool-step">
+      <h4>Identification du module analysé</h4>
+      <div class="field-group">
+        <label for="s1-meta-titre">Intitulé du module analysé et public cible</label>
+        <input type="text" id="s1-meta-titre" class="ws-input" data-save-key="s1_meta" placeholder="Ex. : Introduction à la gestion de projet agile — Public adulte en reconversion">
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Rubrique 1 : Conception pédagogique et rôle attendu du module (Bates, sect. 8.1.2, Q1)</h4>
+      <p class="field-hint"><em>Exemple fictif :</em> « Le module analysé repose exclusivement sur une transmission descendante et passive : l'apprenant visionne une captation magistrale de 45 min sans question d'analyse ni mise en situation guidée. »</p>
+      <div class="field-group">
+        <label for="s1-r1">1. Quel est le thème du module analysé, à quel public s'adresse-t-il, et quelle posture d'apprentissage sa structure actuelle favorise-t-elle ?</label>
+        <textarea id="s1-r1" class="ws-input" rows="4" data-save-key="s1_r1" data-counter="s1-c1" placeholder="Rédigez votre analyse en 3 à 5 lignes..."></textarea>
+        <div class="counter-bar" id="s1-c1">0 mot</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Rubrique 2 : Objectifs d'apprentissage réellement visés (Bates, sect. 8.1.2, Q2)</h4>
+      <p class="field-hint"><em>Exemple fictif :</em> « Définir les rôles agiles, distinguer un cycle itératif d'un cycle linéaire et repérer les étapes d'un sprint. Aucun objectif ne nécessite de voir un geste physique complexe. »</p>
+      <div class="field-group">
+        <label for="s1-r2">2. Quels sont les 2 ou 3 objectifs d'apprentissage principaux de cette séquence (comprendre, analyser, appliquer une procédure, exécuter un geste) ?</label>
+        <textarea id="s1-r2" class="ws-input" rows="4" data-save-key="s1_r2" data-counter="s1-c2" placeholder="Formulez les 2 ou 3 objectifs avec des verbes d'action précis..."></textarea>
+        <div class="counter-bar" id="s1-c2">0 mot</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Rubrique 3 : Méthodes pédagogiques et activités proposées à l'apprenant (Bates, sect. 8.1.2, Q3 &amp; sect. 11.2.2)</h4>
+      <p class="field-hint"><em>Exemple fictif :</em> « Aucune activité d'appropriation n'est proposée : vidéos et liens sont déposés sans consigne d'observation ni grille d'auto-évaluation. »</p>
+      <div class="field-group">
+        <label for="s1-r3">3. Quelles activités concrètes sont proposées à l'apprenant pour s'approprier les contenus, et quelles lacunes d'accompagnement observez-vous ?</label>
+        <textarea id="s1-r3" class="ws-input" rows="4" data-save-key="s1_r3" data-counter="s1-c3" placeholder="Décrivez les activités proposées et les manques éventuels de guidage..."></textarea>
+        <div class="counter-bar" id="s1-c3">0 mot</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Rubrique 4 : Inventaire et pertinence réelle des médias utilisés (Bates, sect. 8.1.2, Q4, 8.4.5 &amp; 11.2.2)</h4>
+      <p class="field-hint"><em>Exemple fictif :</em> « Cumul d'une bannière GIF (4,2 Mo), d'une vidéo magistrale (480 Mo), d'un PPTX, d'un PDF scanné et d'un MP3 redondants sur un contenu qu'un texte structuré et un schéma fixe suffiraient à transmettre. »</p>
+      <div class="field-group">
+        <label for="s1-r4">4. Quels médias et fichiers composent actuellement le module, et lesquels sont superflus ou redondants ?</label>
+        <textarea id="s1-r4" class="ws-input" rows="4" data-save-key="s1_r4" data-counter="s1-c4" placeholder="Listez les supports présents, leurs doublons et leur pertinence réelle..."></textarea>
+        <div class="counter-bar" id="s1-c4">0 mot</div>
+      </div>
+    </div>
+
+    <div class="doctool-step">
+      <h4>Rubrique 5 : Contraintes techniques d'accès et ressources mobilisées (Bates, sect. 8.1.2, Q5, 8.3.4, 8.5.2 &amp; 11.3.1.4)</h4>
+      <p class="field-hint"><em>Exemple fictif :</em> « Plus de 550 Mo de fichiers bloquent les connexions lentes ; les 3 colonnes étroites et le PDF scanné sont illisibles sur smartphone. »</p>
+      <div class="field-group">
+        <label for="s1-r5">5. Quels obstacles techniques ce module présente-t-il sur smartphone ou connexion lente, et quelles améliorations prioritaires retenez-vous ?</label>
+        <textarea id="s1-r5" class="ws-input" rows="4" data-save-key="s1_r5" data-counter="s1-c5" placeholder="Analysez le poids des fichiers, l'ergonomie mobile et les priorités d'allègement..."></textarea>
+        <div class="counter-bar" id="s1-c5">0 mot</div>
+      </div>
+    </div>
+
+    <div class="export-toolbar">
+      <button type="button" class="btn" onclick="exportDeliverable('s1-doctool', 'Livrable1_Prediagnostic_Seance1', 'Livrable 1 — Fiche de pré-diagnostic guidé (Séance 1)', 's1-export-status')">Télécharger ma fiche (.doc)</button>
+      <button type="button" class="btn btn-secondary" onclick="copyDeliverable('s1-doctool', 'Livrable 1 — Fiche de pré-diagnostic guidé (Séance 1)', 's1-export-status')">Tout copier dans le presse-papiers</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+    <p class="status-msg" id="s1-export-status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="step-section" id="etape-1-5">
+  <div class="step-header">
+    <h2>Étape 1.5 — Synthèse de la Séance 1 : les 4 signaux d'alerte</h2>
+    <span class="duration-badge">10 minutes</span>
+  </div>
+  <div class="prose">
+    <p>Retenez ces quatre signaux d'alerte établis à partir de Tony Bates (2022, chapitres 8 et 11) pour auditer tout dispositif numérique :</p>
+    <ol>
+      <li><strong>Le média « supplément » sans fonction pédagogique unique :</strong> lorsqu'une vidéo, une animation ou une bannière est ajoutée après coup ou reproduit passivement un cours magistral sans exploiter les propriétés propres du média <em>(Bates, 2022, ch. 8, sect. 8.1.2, 8.4.5, 8.4.7)</em>.</li>
+      <li><strong>La redondance non justifiée :</strong> lorsque le même contenu est dupliqué sous plusieurs fichiers lourds (diaporama + PDF scanné + audio brut) en oubliant que l'efficacité dépend de la qualité pédagogique et non de l'accumulation technologique <em>(loi de substitution égale — Bates, 2022, ch. 11, sect. 11.2.2, 11.5.2)</em>.</li>
+      <li><strong>L'inadaptation aux petits écrans mobiles :</strong> lorsque la mise en page impose des colonnes étroites, des textes non hiérarchisés ou des interfaces complexes illisibles sur smartphone <em>(Bates, 2022, ch. 8, sect. 8.5.2 Figure 8.5.2, 8.5.4)</em>.</li>
+      <li><strong>La barrière de la bande passante :</strong> lorsque le poids des vidéos ou documents empêche une consultation fluide sur des connexions lentes ou limitées <em>(Bates, 2022, ch. 8, sect. 8.3.4 ; ch. 11, sect. 11.3.1.4)</em>.</li>
+    </ol>
+  </div>
+  <div class="action-banner">
+    <strong>Cap sur la Séance 2 :</strong> Conservez localement votre <strong>Livrable 1</strong> (réinvesti en Séance 5) et poursuivez vers la <strong>Séance 2 — Appliquer les principes de sobriété éditoriale</strong>.
+  </div>
+</section>
+
+    
+    <nav class="page-pager" aria-label="Navigation entre les séances">
+      <a class="btn btn-secondary" href="index.html" data-page-id="index">← Accueil : Présentation générale du parcours (10 h)</a>
+      <a class="btn" href="seance-2.html" data-page-id="seance-2">Séance 2 : Sobriété éditoriale (2 h) →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.4rem;"><strong>Parcours :</strong> Sobriété éditoriale et éco-conception des dispositifs e-learning (10 heures • 5 séances • Accès libre sans compte).</p>
+      <p style="margin-bottom: 0;"><strong>Référence théorique principale :</strong> Bates, A. W. (Tony) (2022), <em>Teaching in a Digital Age: Third Edition – General</em>, BCcampus / Pressbooks (<a href="https://pressbooks.bccampus.ca/teachinginadigitalagev3m/" target="_blank" rel="noopener noreferrer">https://pressbooks.bccampus.ca/teachinginadigitalagev3m/</a>), chapitres 8 et 11, sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+(function() {
+  // Optional Google Sites page URL override map (leave empty for local relative links)
+  var GSITES_URLS = {
+    "index": "",
+    "seance-1": "",
+    "seance-2": "",
+    "seance-3": "",
+    "seance-4": "",
+    "seance-5": ""
+  };
+
+  document.querySelectorAll("a[data-page-id]").forEach(function(link) {
+    var pid = link.getAttribute("data-page-id");
+    if (GSITES_URLS[pid]) {
+      link.setAttribute("href", GSITES_URLS[pid]);
+      link.setAttribute("target", "_top");
+    }
+  });
+
+  // Safe sessionStorage helper (never fails inside sandboxed iframes)
+  var store = {
+    get: function(k) {
+      try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function(k, v) {
+      try { window.sessionStorage.setItem(k, v); } catch (e) {}
+    }
+  };
+
+  // Restore saved workspace inputs
+  document.querySelectorAll(".ws-input[data-save-key]").forEach(function(el) {
+    var saved = store.get(el.getAttribute("data-save-key"));
+    if (saved !== null) {
+      el.value = saved;
+    }
+    el.addEventListener("input", function() {
+      store.set(el.getAttribute("data-save-key"), el.value);
+      updateWordCounter(el);
+    });
+    updateWordCounter(el);
+  });
+
+  function updateWordCounter(el) {
+    var counterId = el.getAttribute("data-counter");
+    if (!counterId) return;
+    var target = document.getElementById(counterId);
+    if (!target) return;
+    var txt = el.value.trim();
+    var words = txt ? txt.split(/\s+/).length : 0;
+    var minW = el.getAttribute("data-min-words");
+    var maxW = el.getAttribute("data-max-words");
+    var speak = el.getAttribute("data-speak-rate");
+    var info = words + " mot" + (words > 1 ? "s" : "");
+    if (minW && maxW) {
+      info += " (cible : " + minW + " à " + maxW + " mots)";
+    } else if (maxW) {
+      info += " (maximum conseillé : " + maxW + " mots)";
+    }
+    if (speak && words > 0) {
+      var secs = Math.round((words / parseFloat(speak)) * 60);
+      var m = Math.floor(secs / 60);
+      var s = secs % 60;
+      info += " • durée orale estimée : ~" + m + " min " + (s < 10 ? "0" : "") + s + " s";
+    }
+    target.textContent = info;
+  }
+
+  // Accessible Tabs
+  document.querySelectorAll("[data-tabs]").forEach(function(tabGroup) {
+    var tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
+    var panels = Array.from(tabGroup.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, focusTab) {
+      tabs.forEach(function(t) {
+        var selected = (t === tab);
+        t.setAttribute("aria-selected", selected ? "true" : "false");
+        t.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach(function(p) {
+        var show = (p.id === tab.getAttribute("aria-controls"));
+        if (show) {
+          p.removeAttribute("hidden");
+        } else {
+          p.setAttribute("hidden", "");
+        }
+      });
+      if (focusTab) tab.focus();
+    }
+
+    tabs.forEach(function(tab, idx) {
+      tab.addEventListener("click", function() {
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", function(e) {
+        var newIdx = null;
+        if (e.key === "ArrowRight") newIdx = (idx + 1) % tabs.length;
+        if (e.key === "ArrowLeft") newIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") newIdx = 0;
+        if (e.key === "End") newIdx = tabs.length - 1;
+        if (newIdx !== null) {
+          e.preventDefault();
+          activateTab(tabs[newIdx], true);
+        }
+      });
+    });
+
+    tabGroup.querySelectorAll("[data-tab-jump]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var targetId = btn.getAttribute("data-tab-jump");
+        var targetTab = tabs.find(function(t) { return t.id === targetId; });
+        if (targetTab) {
+          activateTab(targetTab, true);
+          tabGroup.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  });
+
+  // Accessible Accordions
+  document.querySelectorAll(".accordion-trigger").forEach(function(trigger) {
+    trigger.addEventListener("click", function() {
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+      var icon = trigger.querySelector(".accordion-icon");
+      if (icon) icon.textContent = expanded ? "+" : "−";
+      if (panel) {
+        if (expanded) panel.setAttribute("hidden", "");
+        else panel.removeAttribute("hidden");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-expand-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-expand-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "true");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "−";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.removeAttribute("hidden");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-accordion-collapse-all]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var group = document.getElementById(btn.getAttribute("data-accordion-collapse-all"));
+      if (!group) return;
+      group.querySelectorAll(".accordion-trigger").forEach(function(tr) {
+        tr.setAttribute("aria-expanded", "false");
+        var ic = tr.querySelector(".accordion-icon");
+        if (ic) ic.textContent = "+";
+        var p = document.getElementById(tr.getAttribute("aria-controls"));
+        if (p) p.setAttribute("hidden", "");
+      });
+    });
+  });
+
+  // Toggleable reveal blocks
+  document.querySelectorAll("[data-toggle-target]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = document.getElementById(btn.getAttribute("data-toggle-target"));
+      if (!target) return;
+      var isHidden = target.hasAttribute("hidden");
+      if (isHidden) {
+        target.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        target.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  // Global Export / Copy Helper for Documentation Tools
+  window.exportDeliverable = function(containerId, filenameBase, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var htmlParts = [
+      "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>" + escapeHtml(docTitle) + "</title>",
+      "<style>body{font-family:Arial,sans-serif;line-height:1.5;color:#1e293b;max-width:750px;margin:20px auto;}h1{color:#1f4e43;border-bottom:2px solid #1f4e43;padding-bottom:6px;}h2{color:#1e3a5f;margin-top:18px;}.box{border:1px solid #cbd5e1;padding:10px;background:#f8fafc;white-space:pre-wrap;}</style></head><body>",
+      "<h1>" + escapeHtml(docTitle) + "</h1>",
+      "<p><em>Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning — Date : " + new Date().toLocaleDateString("fr-FR") + "</em></p>"
+    ];
+
+    var fields = container.querySelectorAll(".ws-input");
+    fields.forEach(function(f, index) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (index + 1));
+      var val = f.value.trim() || "[Non renseigné]";
+      htmlParts.push("<h2>" + escapeHtml(labelText) + "</h2>");
+      htmlParts.push("<div class='box'>" + escapeHtml(val).replace(/\n/g, "<br>") + "</div>");
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      htmlParts.push("<h2>Matrice de réallocation des modalités et médias</h2>");
+      htmlParts.push("<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;width:100%;font-size:12px;'><tr><th>Objectif / Activité</th><th>Modalité initiale</th><th>Média initial</th><th>Problème</th><th>Modalité proposée</th><th>Média proposé</th><th>Justification</th></tr>");
+      matrixRows.forEach(function(tr) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        htmlParts.push("<tr>" + cells.map(function(c) { return "<td>" + escapeHtml(c) + "</td>"; }).join("") + "</tr>");
+      });
+      htmlParts.push("</table>");
+    }
+
+    htmlParts.push("</body></html>");
+    var fullHtml = htmlParts.join("\n");
+
+    try {
+      var blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filenameBase + ".doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      if (statusEl) {
+        statusEl.textContent = "Fichier « " + filenameBase + ".doc » généré. Si votre navigateur bloque le téléchargement dans un cadre intégré, utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    } catch (e) {
+      if (statusEl) {
+        statusEl.textContent = "Téléchargement direct restreint par ce navigateur : utilisez le bouton « Tout copier dans le presse-papiers » ci-contre.";
+      }
+    }
+  };
+
+  window.copyDeliverable = function(containerId, docTitle, statusId) {
+    var container = document.getElementById(containerId);
+    var statusEl = document.getElementById(statusId);
+    if (!container) return;
+
+    var lines = [docTitle.toUpperCase(), "Parcours : Sobriété éditoriale et éco-conception des dispositifs e-learning", "===================================================================="];
+    container.querySelectorAll(".ws-input").forEach(function(f, idx) {
+      var labelEl = container.querySelector("label[for='" + f.id + "']");
+      var labelText = labelEl ? labelEl.textContent.trim() : ("Rubrique " + (idx + 1));
+      lines.push("\n" + labelText + "\n" + (f.value.trim() || "[Non renseigné]"));
+    });
+
+    var matrixRows = container.querySelectorAll(".matrix-row");
+    if (matrixRows.length > 0) {
+      lines.push("\nMATRICE DE RÉALLOCATION :");
+      matrixRows.forEach(function(tr, rIdx) {
+        var cells = Array.from(tr.querySelectorAll("input, textarea")).map(function(inp) { return inp.value.trim() || "-"; });
+        lines.push("Ligne " + (rIdx + 1) + " : " + cells.join(" | "));
+      });
+    }
+
+    var textToCopy = lines.join("\n");
+
+    function fallbackCopy(str) {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Impossible d'accéder automatiquement au presse-papiers. Utilisez le bouton « Imprimer / Enregistrer en PDF ».";
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(function() {
+        if (statusEl) statusEl.textContent = "Contenu copié dans le presse-papiers ! Collez-le (Ctrl+V ou Cmd+V) dans votre document local.";
+      }).catch(function() {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();
+
+
+(function() {
+  var hotspots = {
+    "1": {
+      title: "Zone 1 : Bannière d'accueil animée",
+      nature: "Image animée décorative (GIF, poids : 4,2 Mo, largeur pleine page).",
+      content: "Animation graphique abstraite accompagnée du slogan « Bienvenue dans l'univers Agile 360° ! » écrit en blanc sur fond pastel multicolore.",
+      question: "Quel rôle pédagogique précis cette animation joue-t-elle dans la compréhension de la gestion de projet agile, et quel est son coût technique au chargement ?",
+      criteria: "Utilité pédagogique unique du média vs média ajouté comme simple « supplément » décoratif ; sobriété de poids de page.",
+      ref: "Tony Bates (2022), Teaching in a Digital Age (3ᵉ éd.), Chapitre 8, sections 8.1.2 (Question 4) et 8.4.7."
+    },
+    "2": {
+      title: "Zone 2 : Captation intégrale du cours magistral",
+      nature: "Fichier vidéo haute définition (1080p, durée : 45 min 18 s, poids : 480 Mo).",
+      content: "Enregistrement continu d'un cours en amphithéâtre filmé à distance fixe, sans chapitrage, sans transcription ni question guide.",
+      question: "Pourquoi le fait de filmer intégralement un cours magistral de 45 minutes contredit-il les recommandations de Tony Bates sur l'usage de la vidéo et l'accessibilité technique ?",
+      criteria: "Critique de la captation magistrale par défaut ; règle des séquences courtes et ciblées ; respect des contraintes de bande passante.",
+      ref: "Tony Bates (2022), Chapitre 8, sections 8.3.4, 8.4.5, 8.4.7 et Chapitre 11, section 11.3.1.4."
+    },
+    "3": {
+      title: "Zone 3 : Empilement de trois fichiers redondants",
+      nature: "Trois pièces jointes à télécharger (18 Mo + 14 Mo + 42 Mo = 74 Mo) couvrant le même propos que la vidéo de la Zone 2.",
+      content: "Diaporama brut de 42 vues (PPTX), polycopié PDF scanné en mode image (texte non sélectionnable) et enregistrement audio brut de 45 minutes (MP3).",
+      question: "Quel problème pose cette accumulation de fichiers redondants au regard de la loi de substitution égale et de l'accessibilité numérique ?",
+      criteria: "Non-redondance des supports ; analyse des propriétés propres de chaque média ; loi de substitution égale.",
+      ref: "Tony Bates (2022), Chapitre 8, section 8.1.2 et Chapitre 11, sections 11.2.2 et 11.5.2."
+    },
+    "4": {
+      title: "Zone 4 : Texte théorique compact sur trois colonnes étroites",
+      nature: "Texte continu de 650 mots affiché en 3 colonnes parallèles fixes sans intertitres ni listes.",
+      content: "Définitions théoriques enchaînées sans hiérarchie visuelle ni séparation entre principes et exemples, ponctuées de renvois non expliqués « (voir annexe) ».",
+      question: "Que se passe-t-il lorsqu'un apprenant ouvre ce bloc sur un écran de smartphone, et comment le texte devrait-il être structuré ?",
+      criteria: "Ergonomie et lisibilité sur petits écrans mobiles ; structuration linéaire et claire du texte écrit.",
+      ref: "Tony Bates (2022), Chapitre 8, sections 8.2.1.2, 8.5.2 (Figure 8.5.2) et 8.5.4."
+    },
+    "5": {
+      title: "Zone 5 : Simulateur 3D externe en anglais",
+      nature: "Application interactive externe intégrée (iframe) exigeant un grand écran (1920×1080) et une connexion rapide.",
+      content: "Simulateur complexe en langue anglaise (« Agile Enterprise Simulator 3D ») bloqué à 35 % de chargement, sans consigne préalable ni lien avec les objectifs d'introduction.",
+      question: "Quelles questions préalables de Tony Bates ont été oubliées avant d'intégrer cet outil ?",
+      criteria: "Adéquation aux objectifs d'apprentissage visés et aux ressources/équipements réels des apprenants.",
+      ref: "Tony Bates (2022), Chapitre 8, sections 8.1.2 (Questions 2, 4 et 5) et 8.5.2."
+    },
+    "6": {
+      title: "Zone 6 : Lien brut vers une conférence externe de 1 h 15",
+      nature: "URL brute non contextualisée pointant vers une vidéo longue hébergée sur un site personnel.",
+      content: "Aucune présentation de l'auteur, aucune consigne d'observation ni activité associée.",
+      question: "Quels sont les deux risques majeurs identifiés par Tony Bates lorsqu'on dépose ainsi un lien vidéo externe brut dans un cours ?",
+      criteria: "Nécessité d'encadrer pédagogiquement toute ressource externe ; vigilance sur la pérennité des liens et les droits.",
+      ref: "Tony Bates (2022), Chapitre 8, sections 8.4.5 et 8.4.7 ; Chapitre 11, section 11.4.2.5."
+    }
+  };
+
+  function selectHotspot(id) {
+    var data = hotspots[id];
+    if (!data) return;
+    document.querySelectorAll(".hotspot-pin").forEach(function(pin) {
+      pin.setAttribute("aria-pressed", pin.getAttribute("data-hs") === id ? "true" : "false");
+    });
+    document.getElementById("hs-title").textContent = data.title;
+    document.getElementById("hs-nature").innerHTML = "<strong>Nature du bloc :</strong> " + data.nature;
+    document.getElementById("hs-content").innerHTML = "<strong>Contenu affiché :</strong> " + data.content;
+    document.getElementById("hs-question").innerHTML = "<strong>Question de diagnostic :</strong> " + data.question;
+    document.getElementById("hs-criteria").innerHTML = "<strong>Critère de diagnostic mobilisé :</strong> " + data.criteria;
+    document.getElementById("hs-ref").innerHTML = "<strong>Référence documentaire :</strong> " + data.ref;
+  }
+
+  document.querySelectorAll("[data-hs]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      selectHotspot(btn.getAttribute("data-hs"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
